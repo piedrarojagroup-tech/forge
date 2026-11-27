@@ -4,6 +4,16 @@ FORGE helps game artists, designers, and small teams turn ideas and existing art
 
 [Try a blank project board](https://piedrarojagroup-tech.github.io/forge/site/try/) · [Quickstart](docs/QUICKSTART.md) · [Preview test and feedback](docs/TESTING.md)
 
+## Install the FORGE Skill in Codex
+
+Paste this into Codex and approve the download if prompted.
+
+```text
+$skill-installer install https://github.com/piedrarojagroup-tech/forge/tree/main/skills/forge-creative-partner
+```
+
+In your project, say **$forge-creative-partner** and describe what you want help with. The Skill works in your existing Codex conversation and project. The FORGE workspace and optional native canvas use the separate local preview setup below.
+
 ## How it works
 
 1. **Bring what you have.** Share a drawing, a gameplay idea, a design question, or an asset folder. Tell FORGE what you want to make or decide.
@@ -14,7 +24,7 @@ FORGE helps game artists, designers, and small teams turn ideas and existing art
 
 ## Start in Codex
 
-1. If you have the local preview ZIP, extract it. Install **Node.js 24** and **Git**. Sign in to the **Codex desktop app**.
+1. If you already have the local preview ZIP, extract it. Install **Node.js 24** and **Git**. Sign in to the **Codex desktop app**.
 2. Open the extracted or cloned folder as a Codex project. For an editable side-panel canvas, enable **Codex-Canvas** if you have access to it. The plugin is supplied separately. Project chat and file-based handoffs are available through Codex without the plugin.
 3. In Codex, say **Start FORGE Creative Partner** and describe your own project or task. The [Quickstart](docs/QUICKSTART.md) also shows how to prepare your files from the terminal and reopen saved work. English and Simplified Chinese are supported.
 
@@ -28,4 +38,4 @@ Try asking, “I’m making a side-scrolling platformer. Help me plan the first 
 
 ## License
 
-FORGE source and documentation are available under the [MIT License](LICENSE). Branding and third-party software retain their own rights and licenses.
+FORGE source, documentation, and original text workflows are available under the [MIT License](LICENSE). Branding and third-party software retain their own rights and licenses.

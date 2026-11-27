@@ -1,6 +1,8 @@
 # Try FORGE on a real task
 
-This guide is for testers who already have a local FORGE preview. Use the [Quickstart](QUICKSTART.md) for setup and the [online walkthrough](https://piedrarojagroup-tech.github.io/forge/site/) for an example. The walkthrough runs in your browser; the agent runs in Codex.
+Start with the [Rainpost workflow](https://piedrarojagroup-tech.github.io/forge/site/try/). Change the camera or asset reuse decision, add a reference you can share, and download a handoff. Refresh the page and find your change. Then start a separate project using your own material. You can export a JSON copy to open the project in another browser.
+
+If you have the local FORGE preview, use the [Quickstart](QUICKSTART.md) to try the same task with the Agent in Codex.
 
 ## Your first session
 

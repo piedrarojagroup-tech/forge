@@ -1,13 +1,13 @@
 # Try FORGE on a real task
 
-Start with the [Rainpost workflow](https://piedrarojagroup-tech.github.io/forge/site/try/). Change the camera or asset reuse decision, add a reference you can share, and download a handoff. Refresh the page and find your change. Then start a separate project using your own material. You can export a JSON copy to open the project in another browser.
+Bring your own game, design question, artwork, or asset library to the [blank project board](https://piedrarojagroup-tech.github.io/forge/site/try/). Save one decision and download a handoff for your task. Reload and check that you can continue. Export a project JSON file if you want to try opening it in another browser.
 
 If you have the local FORGE preview, use the [Quickstart](QUICKSTART.md) to try the same task with the Agent in Codex.
 
 ## Your first session
 
 1. Open a fresh project in Codex and start FORGE. Bring a sketch, a gameplay idea, or an asset list from a project you know. You can use anonymous sample material.
-2. Pick one decision. For example, decide what clue a player should see first, or which parts you can reuse in a second scene.
+2. Pick one decision that matters in your project, such as the first platforming section, combat readability, or which assets you can reuse in a second scene.
 3. Create a handoff someone else could use. Find the written task, the source reference, the expected file and the check for when the work is done.
 4. Close the session, reopen the same project and conversation, and try to find the decision and the next task. If you have the optional canvas, also try reopening the same board.
 

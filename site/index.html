@@ -19,38 +19,40 @@
       <div>
         <p class="kicker">A creative partner for game development</p>
         <h1 id="hero-title">Give your idea a way forward.</h1>
-        <p class="intro">Bring a sketch, a mechanic, or a folder of assets. FORGE helps you decide what to make, see what you can reuse, and hand off the next piece of work.</p>
-        <a class="button" href="./try/">Try the Rainpost workflow <span aria-hidden="true">→</span></a>
+        <p class="intro">Bring your own game idea, sketch, or asset library. FORGE helps you explore a direction, decide what to build or reuse, and give your team a concrete next task.</p>
+        <a class="button" href="./try/">Try a blank project board <span aria-hidden="true">→</span></a>
       </div>
-      <figure>
-        <img src="../docs/forge-workflow.webp" width="1536" height="1024" alt="An illustrated game production board with rain-soaked reference photos, a stable and cart, modular props, and team task cards.">
-        <figcaption>Illustrated workflow inspired by the Rainpost project board.</figcaption>
-      </figure>
+      <aside>
+        <p class="kicker">Start with your own words</p>
+        <p class="intro">“I’m making a side-scrolling platformer. Help me plan the first jump sequence.”</p>
+        <p class="intro">“I’m making a realistic Souls-like. Help me make the first encounter readable from my third-person camera.”</p>
+        <p class="intro">“Here’s my asset library. Help me decide what to reuse for the next level.”</p>
+      </aside>
     </section>
     <section class="workflow" id="workflow" aria-labelledby="workflow-title">
       <div class="wrap">
         <h2 id="workflow-title">From idea to handoff</h2>
-        <p class="lede">In Rainpost, the player looks into the past to find where a cart went. <a href="./try/">Open the example</a>, change one decision, and download a handoff a teammate can use.</p>
+        <p class="lede">Bring your own project and keep the decisions you have already made. The next step can be a design comparison, an asset inventory, or a task for a teammate.</p>
         <div class="steps">
           <details open>
             <summary><span class="step-no">01</span><span>Start with what you have</span></summary>
-            <div class="detail"><p>Give FORGE a question, sketch, mechanic, or set of files. Decide what you want a player to see and do. Save the choice on your board.</p><p class="example">Rainpost starts with one question. Which way did the cart go?</p></div>
+            <div class="detail"><p>Give FORGE a question, sketch, mechanic, or set of files. Keep the genre, art direction, and decisions you already have. Pick the next question that matters to your project.</p></div>
           </details>
           <details>
             <summary><span class="step-no">02</span><span>Add references and choose a view</span></summary>
-            <div class="detail"><p>Put images beside the decision they support. Say what to borrow from each one. Use your gameplay camera to check what the player can read.</p><p class="example">Use the angled view for navigation and a close-up to read the wheel.</p></div>
+            <div class="detail"><p>Put images beside the decision they support. For gameplay, check what the player can read from your chosen camera.</p><p class="example">In a side-scroller, check the landing and the next obstacle from the side view.</p></div>
           </details>
           <details>
             <summary><span class="step-no">03</span><span>Count the work and find what to reuse</span></summary>
-            <div class="detail"><p>See which drawings, models, and interactions you need. List the existing pieces you can keep and the parts you need to adapt.</p><p class="example">Reuse the cart and stable. Make one copy of the wheel with a missing spoke.</p></div>
+            <div class="detail"><p>See which drawings, models, and interactions you need. List the existing pieces you can keep and the parts you need to adapt.</p></div>
           </details>
           <details>
             <summary><span class="step-no">04</span><span>Give each person a clear task</span></summary>
-            <div class="detail"><p>Put the owner, reference, quantity, output, and acceptance check in the task. A concept artist, 3D artist, and level designer each get different instructions.</p><p class="example">Draw the wheel close-up. Build an editable wheel mesh. Wire the click and camera return.</p></div>
+            <div class="detail"><p>Put the owner, reference, quantity, output, and acceptance check in the task. A concept artist, 3D artist, and level designer each get different instructions.</p></div>
           </details>
           <details>
             <summary><span class="step-no">05</span><span>Test, review, and pick up later</span></summary>
-            <div class="detail"><p>Check the shot in Blender or test the route in your game editor. Keep the result with your design notes and files. When a choice changes, keep the earlier version and review the tasks that depend on it.</p><p class="example">If the wheel clue changes, check the close-up, wheel mesh, and click feedback.</p></div>
+            <div class="detail"><p>Check the result in the right editor for your work. Keep it with your notes and files. When a choice changes, keep the earlier version and review the tasks that depend on it.</p></div>
           </details>
         </div>
       </div>
@@ -58,7 +60,7 @@
     <section class="start wrap" id="start" aria-labelledby="start-title">
       <div>
         <h2 id="start-title">Try it in Codex</h2>
-        <p>FORGE runs on your computer through Codex. The editable side panel uses the separate Codex-Canvas plugin.</p>
+        <p>The FORGE Agent runs on your computer through Codex. The browser board is a hands-on preview. The Codex side panel uses the separate Codex-Canvas plugin.</p>
         <p><a href="https://github.com/piedrarojagroup-tech/forge">View the quickstart on GitHub</a></p>
         <p><a href="https://github.com/piedrarojagroup-tech/forge/blob/main/docs/TESTING.md">Try a real task and send feedback</a></p>
       </div>
@@ -69,7 +71,7 @@
           <li>Confirm a direction, open the board, and pick the next task.</li>
         </ol>
         <div class="prompt">
-          <code id="starter-text">Start FORGE Creative Partner</code>
+          <code id="starter-text">Start FORGE Creative Partner. Help me with my own project. I’m working on [describe your game, artwork, or production task].</code>
           <button type="button" id="copy-starter">Copy prompt</button>
         </div>
         <p id="copy-status" class="status" role="status"></p>

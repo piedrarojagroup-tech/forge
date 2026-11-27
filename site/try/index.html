@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111916">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>FORGE — Try the workflow</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101815;--panel:#18231e;--field:#111a16;--line:#3b4b41;--ink:#f4f0e3;--muted:#bdc6b9;--gold:#edbd79;font:16px/1.52 system-ui,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink)}
+    a{color:var(--gold);text-underline-offset:.22em}
+    a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    .wrap{width:min(1120px,calc(100% - 3rem));margin:auto}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-block:1.3rem}
+    .top a{font-size:.875rem}
+    .logo{color:var(--ink);text-decoration:none;font-weight:850;letter-spacing:.22em}
+    h1,h2,p{margin:0}
+    h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08}
+    h1{font-size:clamp(2.8rem,8vw,5.15rem);letter-spacing:-.045em}
+    h2{font-size:clamp(1.72rem,3vw,2.2rem);letter-spacing:-.035em}
+    .intro{padding:clamp(2.4rem,6vw,5.15rem) 0 1.65rem}
+    .intro p,.description{color:var(--muted);margin-top:.75rem}
+    .intro p{max-width:56ch}
+    .toolbar,.actions,.files{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+    button,select,input,textarea{font:inherit;color:inherit}
+    button{appearance:none;min-height:44px;border:1px solid var(--line);border-radius:.32rem;padding:.48rem .8rem;background:var(--panel);cursor:pointer}
+    button:hover{border-color:var(--gold)}
+    .primary{background:var(--gold);border-color:var(--gold);color:#1c1b12;font-weight:750}
+    .primary:hover{background:#f9d6a4}
+    select,input:not([type=file]),textarea{background:var(--field);border:1px solid var(--line);border-radius:.32rem;padding:.58rem .68rem}
+    select{max-width:100%;min-height:44px}
+    .status{min-height:1.8rem;color:var(--muted);font-size:.85rem;margin:.55rem 0}
+    .board{padding:1.15rem 0 2rem;background:radial-gradient(circle,#54705b38 .8px,transparent .8px) 0 0/16px 16px}
+    .title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-bottom:1rem}
+    .title-row .field{flex:1;min-width:min(230px,100%)}
+    .title-row input{font-size:1.2rem;font-weight:700}
+    .group{display:grid;grid-template-columns:1.1fr 1fr;gap:.8rem}
+    .card{border:1px solid var(--line);border-radius:.55rem;background:var(--panel);padding:clamp(.9rem,3vw,1.45rem);min-width:0}
+    .card.wide{grid-column:1/-1}
+    .field{display:grid;gap:.32rem;margin-top:.78rem;min-width:0;color:var(--ink);font-size:.91rem;font-weight:650}
+    .field:first-child{margin-top:0}
+    .field input,.field textarea{width:100%;font-weight:400;min-width:0}
+    textarea{resize:vertical;min-height:4rem}
+    .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:.9rem}
+    .roles textarea{min-height:7.5rem}
+    .roles label{margin-top:0}
+    .route-art{
+      display:grid;grid-template-columns:1fr 1fr;min-height:150px;margin:.9rem 0 .65rem;
+      background:radial-gradient(ellipse at 15% 20%,#4a6353,#263c31 48%,#141f19);
+      border:1px solid #536456;border-radius:.35rem;overflow:hidden
+    }
+    .art-piece{display:grid;place-content:center;justify-items:center;gap:.7rem;padding:.85rem .3rem}
+    .art-piece+ .art-piece{border-left:1px solid #8793844d}
+    .art-piece span{font-size:.72rem;color:#ece4d1;text-align:center}
+    .layout{height:58px;width:80px;transform:rotateX(49deg) rotateZ(-31deg);background:#607267;border:2px solid #d2c094;box-shadow:7px 9px #1c2e238c;position:relative}
+    .layout i{position:absolute;display:block}
+    .layout .path{width:65px;height:10px;top:24px;left:4px;background:#d6aa6c}
+    .layout .post{width:13px;height:13px;border:2px solid #e9dfbf;top:22px;left:3px}
+    .layout .cart{width:22px;height:29px;transform:rotate(18deg);right:1px;top:13px;background:#27433a;border:3px solid #e9dfbf}
+    .wheel{width:65px;height:65px;border:5px solid #d6aa6c;border-radius:50%;position:relative}
+    .wheel i{position:absolute;height:48%;width:3px;left:50%;top:50%;background:#d6aa6c;transform-origin:50% 0}
+    .wheel i:nth-child(2){transform:rotate(60deg)}
+    .wheel i:nth-child(3){transform:rotate(120deg)}
+    .wheel i:nth-child(4){transform:rotate(180deg)}
+    .wheel i:nth-child(5){transform:rotate(240deg)}
+    .wheel:after{content:"";position:absolute;height:45%;left:50%;top:50%;border-left:2px dashed #f2e7cb;transform:rotate(300deg);transform-origin:50% 0}
+    .reference-preview{display:block;max-width:100%;width:auto;max-height:270px;margin:.9rem auto .65rem;border-radius:.35rem;object-fit:contain;background:#0d1512}
+    .muted{color:var(--muted);font-size:.84rem}
+    .files{margin-top:.55rem}
+    .foot{border-top:1px solid var(--line);padding:1.2rem 0 2.5rem;color:var(--muted);font-size:.875rem}
+    [hidden]{display:none!important}
+    @media(max-width:750px){.group,.roles{grid-template-columns:1fr}.roles textarea{min-height:5rem}.wrap{width:calc(100% - 1.35rem)}.top{gap:.6rem}.intro{padding-top:2rem}.title-row{display:grid}.actions button{flex:1}}
+  </style>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="logo" href="../index.html">FORGE</a>
+    <a href="https://github.com/piedrarojagroup-tech/forge/blob/main/docs/QUICKSTART.md">Run the agent in Codex</a>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Try a production board</h1>
+      <p>Start with Rainpost or bring your own sketch. Make a production decision, decide what to reuse, and download a handoff for your team.</p>
+    </div>
+    <div class="toolbar" aria-label="Project controls">
+      <button type="button" class="primary" id="new-sample">Open a Rainpost copy</button>
+      <button type="button" id="new-own">Start with my material</button>
+      <button type="button" id="import-board">Import template</button>
+      <input type="file" id="template-file" accept=".json,application/json" hidden>
+      <select id="projects" aria-label="Open a local project"></select>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <section class="board" aria-label="Editable production board">
+      <div class="title-row">
+        <label class="field" for="title">Project name<input id="title" maxlength="80" placeholder="Name your project"></label>
+        <div class="actions">
+          <button type="button" class="primary" id="export-handoff">Download handoff</button>
+          <button type="button" id="export-template">Download template</button>
+        </div>
+      </div>
+      <div class="group">
+        <section class="card" aria-labelledby="decision">
+          <h2 id="decision">Player decision</h2>
+          <label class="field" for="task">What should the player do?<textarea id="task" maxlength="1200" rows="3" placeholder="Describe one action and the result it should reveal."></textarea></label>
+          <label class="field" for="camera">What should the camera show?<textarea id="camera" maxlength="1200" rows="3" placeholder="Pick a route view and what needs a closer look."></textarea></label>
+        </section>
+        <section class="card" aria-labelledby="reference">
+          <h2 id="reference">Reference</h2>
+          <div id="route-art" class="route-art" role="img" aria-label="The Rainpost schematic shows a diagonal route from the gate to the cart. A close-up marks the empty space where a wheel spoke should be.">
+            <div class="art-piece"><div class="layout"><i class="path"></i><i class="post"></i><i class="cart"></i></div><span>45° route view</span></div>
+            <div class="art-piece"><div class="wheel"><i></i><i></i><i></i><i></i><i></i></div><span>Wheel clue close-up</span></div>
+          </div>
+          <img id="reference-preview" class="reference-preview" alt="" hidden>
+          <p id="reference-note" class="muted"></p>
+          <div class="files">
+            <button type="button" id="replace-reference">Choose image</button>
+            <button type="button" id="download-reference" hidden>Download image</button>
+            <input type="file" id="reference-file" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+        </section>
+        <section class="card wide" aria-labelledby="asset-plan">
+          <h2 id="asset-plan">Asset decisions</h2>
+          <div class="group">
+            <label class="field" for="reuse">Reuse as-is<textarea id="reuse" maxlength="1200" rows="2" placeholder="List pieces already suitable for the shot."></textarea></label>
+            <label class="field" for="adapt">Adapt or make<textarea id="adapt" maxlength="1200" rows="2" placeholder="List what needs to change and why."></textarea></label>
+          </div>
+        </section>
+        <section class="card wide" aria-labelledby="handoff">
+          <h2 id="handoff">Team handoff</h2>
+          <p class="description">For each role, specify the output and a check that tells the team when it is done.</p>
+          <div class="roles">
+            <label class="field" for="concept">Concept art<textarea id="concept" maxlength="1200" rows="4" placeholder="View, quantity, output, and check."></textarea></label>
+            <label class="field" for="model">3D art<textarea id="model" maxlength="1200" rows="4" placeholder="Asset, file format, and check."></textarea></label>
+            <label class="field" for="level">Level design<textarea id="level" maxlength="1200" rows="4" placeholder="Interaction, target view, and check."></textarea></label>
+          </div>
+        </section>
+      </div>
+    </section>
+    <footer class="foot">The preview saves projects in this browser. Images stay local. A template carries the attached image when you choose to share it.</footer>
+  </main>
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const keyPrefix = 'forge.try.v1.';
+    const fields = {
+      title: 80, task: 1200, camera: 1200, reuse: 1200, adapt: 1200, concept: 1200, model: 1200, level: 1200
+    };
+    const empty = Object.fromEntries(Object.keys(fields).map(field => [field, '']));
+    const sample = {
+      title: 'Rainpost',
+      task: 'At the gate, compare a cart’s shadow from the past with the cart in the present. Use the missing spoke to decide which way the cart went.',
+      camera: 'Use a 45° view for the route from the gate to the cart. On inspect, cut to a close-up where the empty spoke slot reads at final display size. Return to the same route view.',
+      reuse: '1 cart body, 1 stable shell, and existing intact wheels. Keep their scale and placement.',
+      adapt: '1 duplicate wheel with a missing spoke. Add 1 close-up camera and 1 inspect hotspot. Keep the intact wheel as the source.',
+      concept: 'Draw 1 wheel close-up and mark the empty spoke slot. Deliver a PNG with the clue legible at gameplay crop.',
+      model: 'Deliver 1 editable wheel mesh and a GLB export. Confirm the empty slot is visible without changing the original wheel.',
+      level: 'Wire 1 cart inspect hotspot to the close-up. Verify the player can read the clue and return to the unchanged 45° view.'
+    };
+    const memory = new Map();
+    let storageAvailable = true;
+    let activeId;
+
+    function status(message) {
+      const suffix = storageAvailable ? '' : ' Browser storage is unavailable. Download the template to keep your changes.';
+      $('status').textContent = message + suffix;
+    }
+
+    function readStore(name) {
+      try {
+        const saved = localStorage.getItem(keyPrefix + name);
+        return memory.get(name) ?? JSON.parse(saved);
+      } catch {
+        storageAvailable = false;
+        return memory.get(name);
+      }
+    }
+
+    function writeStore(name, value) {
+      memory.set(name, value);
+      try {
+        localStorage.setItem(keyPrefix + name, JSON.stringify(value));
+      } catch {
+        storageAvailable = false;
+      }
+    }
+
+    function validate(value) {
+      if (!value || typeof value !== 'object' || !['rainpost', 'custom'].includes(value.kind)) {
+        throw new Error('This is not a FORGE project.');
+      }
+      const project = { kind: value.kind };
+      for (const [name, limit] of Object.entries(fields)) {
+        if (typeof value[name] !== 'string' || value[name].length > limit) {
+          throw new Error('The template has a missing or oversized field.');
+        }
+        project[name] = value[name];
+      }
+      if (value.reference === null) {
+        project.reference = null;
+      } else {
+        const image = value.reference;
+        if (!image || typeof image.label !== 'string' || image.label.length > 120 ||
+            typeof image.data !== 'string' || image.data.length > 700000 ||
+            !/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(image.data) ||
+            (image.data.length - 'data:image/jpeg;base64,'.length) % 4 !== 0) {
+          throw new Error('The template has an unsupported image.');
+        }
+        project.reference = { label: image.label, data: image.data };
+      }
+      return project;
+    }
+
+    function listProjects() {
+      const ids = new Set(memory.keys());
+      try {
+        for (let n = 0; n < localStorage.length; n++) {
+          const key = localStorage.key(n);
+          if (key?.startsWith(keyPrefix)) ids.add(key.slice(keyPrefix.length));
+        }
+      } catch {
+        storageAvailable = false;
+      }
+      return [...ids].filter(id => id !== 'active' && readStore(id));
+    }
+
+    function projectName(project) {
+      return project.title.trim() || 'Untitled project';
+    }
+
+    function showProjects() {
+      const options = listProjects().map(id => {
+        const project = readStore(id);
+        const option = document.createElement('option');
+        option.value = id;
+        option.textContent = projectName(project);
+        return option;
+      });
+      $('projects').replaceChildren(...options);
+      $('projects').value = activeId;
+    }
+
+    function showReference(project) {
+      $('route-art').hidden = Boolean(project.reference) || project.kind !== 'rainpost';
+      const img = $('reference-preview');
+      img.hidden = !project.reference;
+      if (project.reference) {
+        img.src = project.reference.data;
+        img.alt = 'Attached project reference: ' + project.reference.label;
+      } else {
+        img.removeAttribute('src');
+        img.alt = '';
+      }
+      $('reference-note').textContent = project.reference?.label ??
+        (project.kind === 'rainpost' ? 'Rainpost camera study built into this template.' : 'Choose a JPG, PNG, or WebP from your device.');
+      $('replace-reference').textContent = project.reference ? 'Replace image' : 'Choose image';
+      $('download-reference').hidden = !project.reference;
+    }
+
+    function openProject(id) {
+      const project = validate(readStore(id));
+      activeId = id;
+      writeStore('active', id);
+      for (const key of Object.keys(fields)) $(key).value = project[key];
+      showProjects();
+      showReference(project);
+      status('Opened ' + projectName(project) + '.');
+    }
+
+    function addProject(project) {
+      const id = 'project-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+      writeStore(id, validate(project));
+      openProject(id);
+    }
+
+    function addRainpost() {
+      addProject({ ...sample, kind: 'rainpost', reference: null });
+    }
+
+    for (const key of Object.keys(fields)) {
+      $(key).addEventListener('input', () => {
+        const project = readStore(activeId);
+        project[key] = $(key).value;
+        writeStore(activeId, project);
+        if (key === 'title') showProjects();
+        status(storageAvailable ? 'Changes saved in this browser.' : 'Changes kept for this visit.');
+      });
+    }
+    $('projects').addEventListener('change', event => openProject(event.target.value));
+    $('new-sample').addEventListener('click', addRainpost);
+    $('new-own').addEventListener('click', () => {
+      addProject({ ...empty, title: 'My production board', kind: 'custom', reference: null });
+      $('title').focus();
+      $('title').select();
+    });
+
+    async function loadImage(source) {
+      const image = new Image();
+      image.src = source;
+      try {
+        await image.decode();
+      } catch {
+        throw new Error('The reference image could not be opened.');
+      }
+      if (!image.naturalWidth || !image.naturalHeight || image.naturalWidth * image.naturalHeight > 40000000) {
+        throw new Error('Choose an image under 40 megapixels.');
+      }
+      return image;
+    }
+
+    async function imageData(file) {
+      if (file.size > 12000000 || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+        throw new Error('Choose a JPG, PNG, or WebP smaller than 12 MB.');
+      }
+      const source = URL.createObjectURL(file);
+      try {
+        const image = await loadImage(source);
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(1, 960 / Math.max(image.naturalWidth, image.naturalHeight));
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+        const ctx = canvas.getContext('2d', { alpha: false });
+        ctx.fillStyle = '#f0ede4';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+        return canvas.toDataURL('image/jpeg', .8);
+      } finally {
+        URL.revokeObjectURL(source);
+      }
+    }
+
+    $('replace-reference').addEventListener('click', () => $('reference-file').click());
+    $('reference-file').addEventListener('change', async event => {
+      const file = event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      const id = activeId;
+      try {
+        const data = await imageData(file);
+        const project = readStore(id);
+        project.reference = { label: file.name.replace(/[\r\n\u0000-\u001f]/g, ' ').slice(0, 120), data };
+        writeStore(id, validate(project));
+        if (id === activeId) showReference(project);
+        status('Reference saved to ' + projectName(project) + '.');
+      } catch (error) {
+        status(error.message || 'The image could not be opened.');
+      }
+    });
+
+    $('import-board').addEventListener('click', () => $('template-file').click());
+    $('template-file').addEventListener('change', async event => {
+      const file = event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      try {
+        if (file.size > 800000) throw new Error('Choose a FORGE template smaller than 800 KB.');
+        const payload = JSON.parse(await file.text());
+        if (payload?.format !== 'forge-project-template' || payload.version !== 1) {
+          throw new Error('Choose a FORGE template exported from this preview.');
+        }
+        const project = validate(payload.project);
+        if (project.reference) {
+          const image = await loadImage(project.reference.data);
+          if (Math.max(image.naturalWidth, image.naturalHeight) > 960) {
+            throw new Error('The template image exceeds the supported size.');
+          }
+        }
+        addProject(project);
+        status('Template imported as a separate project.');
+      } catch (error) {
+        status(error instanceof SyntaxError ? 'The template could not be read as JSON.' : error.message);
+      }
+    });
+
+    function download(href, filename) {
+      const link = document.createElement('a');
+      link.href = href;
+      link.download = filename;
+      document.body.append(link);
+      link.click();
+      link.remove();
+    }
+
+    function downloadText(text, mime, filename) {
+      const url = URL.createObjectURL(new Blob([text], { type: mime }));
+      download(url, filename);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function filename(project) {
+      return project.title.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'forge-project';
+    }
+
+    function markdown(project) {
+      const escapeHtml = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const value = key => escapeHtml(project[key].trim()) || 'To decide.';
+      const sections = [
+        ['Player decision', value('task')],
+        ['Camera', value('camera')],
+        ['Reference', project.reference ? 'Use the attached image ' + filename(project) + '-reference.jpg. ' +
+          'It was imported as ' + escapeHtml(project.reference.label) + '.' :
+          (project.kind === 'rainpost' ? 'The Rainpost camera study shows the 45° route and the missing wheel spoke.' : 'Add a reference.')]
+      ];
+      const sub = [
+        ['Asset decisions', [['Reuse as-is', value('reuse')], ['Adapt or make', value('adapt')]]],
+        ['Team handoff', [['Concept art', value('concept')], ['3D art', value('model')], ['Level design', value('level')]]]
+      ];
+      const heading = '# ' + escapeHtml(projectName(project).replace(/[\r\n]/g, ' '));
+      return [heading, ...sections.map(([label, body]) => '## ' + label + '\n\n' + body),
+        ...sub.map(([label, parts]) => '## ' + label + '\n\n' +
+          parts.map(([name, body]) => '### ' + name + '\n\n' + body).join('\n\n'))].join('\n\n') + '\n';
+    }
+
+    $('download-reference').addEventListener('click', () => {
+      const project = readStore(activeId);
+      if (project.reference) download(project.reference.data, filename(project) + '-reference.jpg');
+    });
+    $('export-template').addEventListener('click', () => {
+      const project = readStore(activeId);
+      const content = { format: 'forge-project-template', version: 1, project };
+      downloadText(JSON.stringify(content, null, 2) + '\n', 'application/json', filename(project) + '-forge.json');
+    });
+    $('export-handoff').addEventListener('click', () => {
+      const project = readStore(activeId);
+      downloadText(markdown(project), 'text/markdown;charset=utf-8', filename(project) + '-handoff.md');
+    });
+
+    const previous = readStore('active');
+    try {
+      openProject(previous);
+    } catch {
+      const [existing] = listProjects();
+      if (existing) {
+        try { openProject(existing); } catch { addRainpost(); }
+      } else {
+        addRainpost();
+      }
+    }
+  </script>
+</body>
+</html>

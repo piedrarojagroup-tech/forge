@@ -2,6 +2,16 @@
 
 Bring your own idea, artwork, game prototype, or asset library. FORGE starts from your goal and carries forward choices you have already made.
 
+## Install the FORGE Skill in Codex
+
+Send Codex this message.
+
+```text
+$skill-installer install https://github.com/piedrarojagroup-tech/forge/tree/main/skills/forge-creative-partner
+```
+
+Open your project after installation and say **$forge-creative-partner** followed by the task you want help with. For example, “Help me compare the two routes in these level sketches.” The Skill runs in Codex. The setup below is for the separate local workspace and optional native canvas.
+
 ## Try the workflow first
 
 Open the [blank project board](https://piedrarojagroup-tech.github.io/forge/site/try/). Add your own project goal, decision, or reference. Download a Markdown handoff when you want to share one. The board saves work in this browser, and you can export a project JSON file to open it elsewhere. The FORGE Agent runs in Codex.

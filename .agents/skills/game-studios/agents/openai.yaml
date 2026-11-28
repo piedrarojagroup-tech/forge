@@ -1,0 +1,12 @@
+interface:
+  display_name: Game Studios for Codex
+  short_description: Game studio workflows and specialist roles for Codex
+  default_prompt: Use $game-studios with my current project and FORGE to complete
+    one concrete game production task.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  allow_implicit_invocation: true

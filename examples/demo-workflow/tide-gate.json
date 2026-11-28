@@ -1,0 +1,45 @@
+{
+  "title": "潮门 · 一段可玩切片",
+  "pitch": "你夜巡旧水闸，读懂水位标记，选一条干路把闸关上。",
+  "goal": "玩家在岔口辨认安全路线，转动手轮后看到水位下降，能说出为什么先前的近路走不通。",
+  "cameraMode": "tactical",
+  "camera": "45° 斜俯视，手轮与水尺需在游戏机位读清",
+  "engine": "web",
+  "routeId": "close-gate",
+  "route": [
+    {"id":"entry","name":"值班门","action":"进入巡查区","outcome":"先看到闸门和水尺","x":12,"y":66},
+    {"id":"mark","name":"水尺岔口","action":"切到较近机位看读数，决定走上或下","outcome":"低路被水淹，栈道可通过","x":37,"y":58},
+    {"id":"wet","name":"低位通道","action":"试走湿路","outcome":"碰到积水边界，能返回岔口","x":62,"y":81},
+    {"id":"deck","name":"干栈道","action":"向高处走到手轮旁","outcome":"看到手轮交互提示","x":62,"y":28},
+    {"id":"wheel","name":"闸门手轮","action":"转轮关闸","outcome":"水位下降，切片完成","x":86,"y":40}
+  ],
+  "links": [
+    {"from":"entry","to":"mark","label":"走近看"},
+    {"from":"mark","to":"wet","label":"试低路"},
+    {"from":"wet","to":"mark","label":"折返"},
+    {"from":"mark","to":"deck","label":"走高处"},
+    {"from":"deck","to":"wheel","label":"到手轮"}
+  ],
+  "interactions": [
+    {"id":"read-mark","at":"mark","input":"查看水尺","feedback":"露出水位标记和低路位置","changes":"玩家判断可通行方向"},
+    {"id":"operate-wheel","at":"wheel","input":"按住互动转轮","feedback":"轮柄转动，闸位落下","changes":"水位下降，显示完成"}
+  ],
+  "references": [
+    {"axis":"feeling","meaning":"潮湿低照度与值班灯的孤立感。保留岔口可辨识的明暗层次。","keywords":["水闸 值班 夜巡","sluice gate night inspection"],"source":null},
+    {"axis":"form","meaning":"看实际导墙、干栈道和手轮如何装配成低路与高路。","keywords":["水闸 栈道 手轮 结构","sluice gate handwheel mounting"],"source":null},
+    {"axis":"texture","meaning":"让盐渍、漆层剥落与湿面高光共同说明水位变化。","keywords":["水位线 盐渍 铸铁","waterline stains cast iron wet"],"source":null}
+  ],
+  "productionNeeds": ["lighting"],
+  "assets": {
+    "contentLocale":"zh-Hans",
+    "selectedRoutes":null,
+    "routes":[{"id":"close-gate","name":"看水尺、选干路、关闸"}],
+    "items":[
+      {"id":"deck-kit","name":"栈道母件","kind":"module","owner":"team","method":"基础灰块直接复用","uses":["干栈道","值班门门台"],"routes":[],"treatment":"reuse","reason":"路径读感先验宽度与高度","source":"现有白盒基础立方体","check":null,"stepIds":["entry","deck"]},
+      {"id":"gauge-sheet","name":"水尺判读设计图","kind":"2d","owner":"creator","method":"一张同机位前后对照，标出读数和低路","uses":["岔路选择"],"routes":["close-gate"],"treatment":"original","reason":"玩家要用水位证据选路","source":null,"check":"缩到游戏画幅仍能读到水位线","stepIds":["mark"]},
+      {"id":"wheel-kit","name":"可转手轮组","kind":"3d","owner":"team","method":"把底座和手轮拆开，用同一套灰模验证旋转轴","uses":["手轮触发"],"routes":["close-gate"],"treatment":"adapt","reason":"清楚表现手轮转动与关闸因果","source":"基础柱和圆环白盒占位","check":"导入后手轮能绕自身轴转动，底座保持位置","stepIds":["wheel"]},
+      {"id":"boat","name":"过场船只","kind":"3d","owner":"unassigned","method":null,"uses":[],"routes":["close-gate"],"treatment":"skip","reason":"这段体验只需要看水位、选路和关闸","source":null,"check":null,"stepIds":[]}
+    ],
+    "references":[]
+  }
+}

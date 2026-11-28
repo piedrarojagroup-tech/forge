@@ -1,0 +1,7 @@
+# Concept art and image review
+
+1. Start from the creator's selected revision and approved references. Give each reference one specific job in Feeling, Form or Texture. State fixed camera, silhouette, proportions, parts, appearance and format. Name which one or two choices the artist wants to explore. Agree what must be readable at gameplay size.
+2. For authorized generation use the available image tool. Carry the approved source into edits. For a state variant preserve the base and describe the exact delta. Prefer a mask for a local edit. Use a compatible line, depth or pose control workflow if the installed generator supports it and visual alignment requires it.
+3. Inspect the actual result at gameplay size and up close. Reject wrong angle, silhouette, missing parts or wrong required format before judging visual quality. Compare value hierarchy, readability and material cues against the references. Attach the reviewed image, source revision and reason for any correction. Use approved art for the modeling handoff.
+
+Methods: [Game Image Generation Rules](https://github.com/Yuki001/game-dev-skills/blob/main/skills/game-image-generation-rules/SKILL.md), [Scenario Multi-Reference](https://github.com/scenario-labs/skills/blob/main/skills/scenario-multi-reference/SKILL.md), [Scenario Consistency](https://github.com/scenario-labs/skills/blob/main/skills/scenario-consistency/SKILL.md).

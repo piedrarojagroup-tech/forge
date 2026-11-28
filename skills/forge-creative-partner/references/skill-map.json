@@ -1,0 +1,303 @@
+[
+  {
+    "capability": "从已有内容开始",
+    "methods": [
+      {
+        "task": "thinking",
+        "local": [
+          "ideation",
+          "creative-collaboration"
+        ],
+        "source": "https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md",
+        "when": "接手一个想法或恢复旧项目",
+        "action": "先读已有图、规则、记录和确认过的决定。只问一个答案会改变制作范围的问题。"
+      }
+    ]
+  },
+  {
+    "capability": "卖点和 Demo",
+    "methods": [
+      {
+        "task": "gameplay",
+        "local": [
+          "prototype-fast"
+        ],
+        "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/workflows/prototype-fast/SKILL.md",
+        "when": "还有一个关键玩法判断要验证",
+        "action": "一句话写下要验证的问题，做一段最小白盒，定义保留、调改和取消的观察条件。把真人反馈与估时分开。"
+      },
+      {
+        "task": "gameplay",
+        "local": [
+          "game-feel"
+        ],
+        "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/disciplines/game-feel/SKILL.md",
+        "when": "玩家动作与结果已经明确",
+        "action": "把一句话卖点落到一段可试玩的动作和选择。手感附在可观察的游戏事件上，先验动作是否成立，再调反馈。"
+      }
+    ]
+  },
+  {
+    "capability": "世界观、故事和角色",
+    "methods": [
+      {
+        "task": "narrative",
+        "local": [
+          "writing-clearly-and-concisely"
+        ],
+        "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/disciplines/dialogue-systems/SKILL.md",
+        "when": "剧情或对话会改变玩家判断",
+        "action": "把信息、条件、选择和后果画成可走的路径。逐支检查线索出现顺序、孤立分支和无法收束的结局。"
+      }
+    ]
+  },
+  {
+    "capability": "设计目的和形制",
+    "methods": [
+      {
+        "task": "art",
+        "local": [],
+        "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/disciplines/create-game-assets/SKILL.md",
+        "when": "要说明一个设计是否值得做",
+        "action": "先锁定原有形式、玩法用途和目标画幅。说明保留什么、缺哪一处和怎么验，能沿用的件移出出图清单。"
+      }
+    ]
+  },
+  {
+    "capability": "参考检索与配图",
+    "methods": [
+      {
+        "task": "art",
+        "local": [
+          "image-reference-extractor"
+        ],
+        "source": "https://github.com/scenario-labs/skills/blob/main/skills/scenario-multi-reference/SKILL.md",
+        "when": "挑实物、真实游戏画面或整理用户已有图",
+        "action": "按感受、形式、材质找中英关键词。每张实图写明出处、借哪一点和要排除的干扰。处理用户图时先保留原有比例和识别特征。"
+      }
+    ]
+  },
+  {
+    "capability": "精确出图与审图",
+    "methods": [
+      {
+        "task": "art",
+        "local": [
+          "game-image-generation-rules",
+          "scenario-multi-reference",
+          "scenario-consistency"
+        ],
+        "source": "https://github.com/Yuki001/game-dev-skills/blob/main/skills/game-image-generation-rules/SKILL.md",
+        "when": "需要概念图、变体或受控改图",
+        "action": "出图前写清镜头、必须保留的部件、状态差异和交付格式。改图优先圈定局部，按目标尺寸检查轮廓、材质、透明边缘和一致性。"
+      }
+    ]
+  },
+  {
+    "capability": "盘资产与复用",
+    "methods": [
+      {
+        "task": "assets",
+        "local": [
+          "blender-environment-kits"
+        ],
+        "source": "https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-environment-kits/SKILL.md",
+        "when": "现有组件要摆到另一处或替换来源",
+        "action": "按组件母件、摆放和状态分别计数。优先核格点、接缝、枢轴和摆放截图。把版次、授权及格式挂在具体资产上。"
+      }
+    ]
+  },
+  {
+    "capability": "智能自由画布",
+    "methods": [
+      {
+        "task": "thinking",
+        "local": [
+          "product-design-and-ux",
+          "visual-communication"
+        ],
+        "source": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md",
+        "when": "组织板上的信息和反馈",
+        "action": "让实图、决策和下游任务同屏可对照。重点分组由内容决定，身份、服装和适配逐项列，优先显示本次变化。"
+      },
+      {
+        "task": "gameplay",
+        "local": [
+          "game-ui-ux"
+        ],
+        "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/disciplines/game-ui-ux/SKILL.md",
+        "when": "设计游戏内 HUD 或可操作菜单",
+        "action": "检查不同画幅、安全区、键鼠和手柄焦点，反馈对齐实际游戏状态。"
+      }
+    ]
+  },
+  {
+    "capability": "制作专项",
+    "methods": [
+      {
+        "task": "model",
+        "local": [],
+        "source": "https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-asset-qa/SKILL.md",
+        "when": "概念图要变成可编辑模型",
+        "action": "拆开共享母件和变化件，先验比例与轮廓，再查法线、尺度、UV、材质和贴图，交线框与游戏机位证据。"
+      },
+      {
+        "task": "rig",
+        "local": [],
+        "source": "https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-character-rigging/SKILL.md",
+        "when": "3D 角色需要骨骼或动作",
+        "action": "按活动部位定关节轴和权重。用极限姿态验变形，再对目标引擎骨架和导出。"
+      },
+      {
+        "task": "sprite",
+        "local": [
+          "sprite-gen"
+        ],
+        "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/disciplines/create-game-assets/SKILL.md",
+        "when": "纯 2D、帧动画或 Spine 交接",
+        "action": "先定分层、部件枢轴、可动遮挡和帧锚点。交透明图集或分层包，并在实际 Spine 编辑器和目标运行时验证绑定。"
+      },
+      {
+        "task": "lighting",
+        "local": [],
+        "source": "https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-rendering/SKILL.md",
+        "when": "要比较两个时间或材质状态",
+        "action": "锁定机位、曝光和输出设置做前后对照。先验线索明暗，再做精渲染和多机位出图。"
+      },
+      {
+        "task": "vfx",
+        "local": [],
+        "source": "https://github.com/scenario-labs/skills/blob/main/skills/game-engines/unreal/scenario-unreal-vfx/SKILL.md",
+        "engine": "ue5",
+        "when": "UE5 项目需要 Niagara 或破碎预览",
+        "action": "写清触发、结束、能见范围和资源成本。优先用可实测模板暴露参数，再验线索没有被粒子挡掉。"
+      },
+      {
+        "task": "vfx",
+        "local": [],
+        "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/disciplines/game-feel/SKILL.md",
+        "when": "给已成立的动作加视觉反馈",
+        "action": "由真实动作事件触发，分别检查时机、反馈强度、可读性和结束清理。"
+      },
+      {
+        "task": "rig",
+        "engine": "unity",
+        "local": [
+          "unity-animation"
+        ],
+        "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/unity/unity-animation/SKILL.md",
+        "when": "角色交给 Unity Animator",
+        "action": "核对 Animator 参数、状态跳转、Avatar 和 Root Motion。先跑出待机、移动和主要动作，再验混合与脚滑。"
+      }
+    ]
+  },
+  {
+    "capability": "引擎接入与试玩",
+    "methods": [
+      {
+        "task": "level",
+        "engine": "ue5",
+        "local": [],
+        "source": "https://github.com/scenario-labs/skills/blob/main/skills/game-engines/unreal/scenario-unreal-world-building/SKILL.md",
+        "when": "用 UE5 接关卡",
+        "action": "简单切片先验可编辑布置、碰撞与视线。只有关卡规模需要时才考虑数据层和分区。"
+      },
+      {
+        "task": "engine",
+        "engine": "unity",
+        "local": [
+          "unity-input-system"
+        ],
+        "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/unity/unity-input-system/SKILL.md",
+        "when": "用 Unity 接试玩并接入玩家动作",
+        "action": "核对工程版本、现有输入包与 Action Maps。优先沿用已有移动和交互绑定，进实际场景验菜单与玩法输入切换。"
+      },
+      {
+        "task": "level",
+        "engine": "unity",
+        "local": [
+          "unity-tilemap-2d"
+        ],
+        "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/unity/unity-tilemap-2d/SKILL.md",
+        "when": "Unity 关卡由 2D 图块组成",
+        "action": "先检查项目 Grid 和 Tilemap，再核对层次、网格摆放与拼接碰撞。实际读回放好的图块。"
+      },
+      {
+        "task": "engine",
+        "engine": "godot",
+        "local": [
+          "godot-3d-essentials"
+        ],
+        "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/godot/godot-3d-essentials/SKILL.md",
+        "when": "用 Godot 接 3D 切片",
+        "action": "先读 project.godot 的版本与渲染器，检查活动相机、节点变换和导入材质。用目标版本打开场景，不把几何读回当可玩验收。"
+      },
+      {
+        "task": "engine",
+        "engine": "web",
+        "local": [
+          "develop-web-game"
+        ],
+        "source": "https://github.com/openai/plugins/blob/main/plugins/game-studio/skills/web-game-foundations/SKILL.md",
+        "when": "目标是浏览器原型",
+        "action": "把输入、核心状态、渲染和 UI 拆清楚，小步修改后走真实输入，同时查看画面和状态。仅 Three.js 项目用对应专长。"
+      },
+      {
+        "task": "playtest",
+        "engine": "web",
+        "local": [
+          "develop-web-game",
+          "playwright"
+        ],
+        "source": "https://github.com/openai/plugins/blob/main/plugins/game-studio/skills/game-playtest/SKILL.md",
+        "when": "浏览器切片可启动",
+        "action": "验首个可操作画面、正常和绕过路线、失败重试。分别查 HUD、画面截图和日志。自动结果和真人试玩分别记。"
+      }
+    ]
+  },
+  {
+    "capability": "作品集与交接",
+    "methods": [
+      {
+        "task": "release",
+        "local": [
+          "game-docs"
+        ],
+        "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/workflows/game-docs/SKILL.md",
+        "when": "需要 GDD 或更新已有 GDD",
+        "action": "用一页概要和分项机制说明把状态、相机、输入、反馈与可玩证据对上。改了实现后回查引用和状态。"
+      },
+      {
+        "task": "release",
+        "local": [
+          "taste-skill"
+        ],
+        "source": "https://github.com/Leonxlnx/taste-skill/blob/main/README.md",
+        "when": "制作作品集页面或排项目展示",
+        "action": "用项目画面、设计演变与真实 Demo 定视觉层级，优先让读者找到能玩的入口和作者的具体贡献。"
+      },
+      {
+        "task": "release",
+        "local": [
+          "deck-architect",
+          "writing-plans"
+        ],
+        "source": "https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md",
+        "when": "打包送审、交工程或整理作品集",
+        "action": "每个结论用同版的真实截图、可玩包和交付路径支持。讲清创作者决定、FORGE 实现、可复查的结果。"
+      }
+    ]
+  },
+  {
+    "capability": "反馈回查与复测",
+    "methods": [
+      {
+        "task": "playtest",
+        "local": [],
+        "source": "https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md",
+        "when": "恢复旧项目或更新过 FORGE 能力",
+        "action": "复查原始问题和旧版证据，修完跑原场景复测。把失败条件、修复结果和待实测项写回原板。"
+      }
+    ]
+  }
+]

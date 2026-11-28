@@ -1,0 +1,7 @@
+# Asset planning and reuse
+
+1. Use [Design purpose and handoff](design-purpose.md) to recover the whole assignment and count design items, images/views and final boards separately. Open existing assets and source drawings before claiming reuse; record what was inspected, what it proves and what remains unverified. Check their rights and the approved camera and interaction. Link the exact source version to a stable asset ID. Report unique original masters, adapted assets and direct reuse separately. Count placements, assemblies and authored states separately from those totals.
+2. Name what the player must notice or do per asset. Reuse a master across placements and states when scale, pivot, connections and material interfaces still fit. Document geometry, material, animation or logic changes against the baseline. Use a thumbnail or assembled preview for unchanged stock parts.
+3. For a revision, identify its direct and downstream dependencies and keep unrelated outputs. Compare drawing effort, modeling, integration and validation. Report estimates separately from actual time, calls and cost. Use the existing asset summary and revision history.
+
+Methods: [Create Game Assets](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/disciplines/create-game-assets/SKILL.md), [Environment Kits](https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-environment-kits/SKILL.md).

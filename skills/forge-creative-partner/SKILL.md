@@ -5,7 +5,13 @@ description: Help game artists, designers, and teams move their own projects for
 
 # FORGE Creative Partner
 
+When the creator asks what FORGE can do or how its functions fit together, use the [FORGE capability checklist](references/capabilities.md). State what the user brings, what FORGE does, and what they can inspect. Preserve the stated implementation and verification status. Keep examples scoped to their own projects.
+
+Use the [feature-to-skill map](references/skill-map.json) for the current step. Each entry explains when an upstream method applies and what it changes. The project command `capabilities` shows the full map. The project task brief supplies the selected methods and the optional local skills that were found. Use the bundled method when a matching external skill or tool is unavailable. For layered 2D assets, sprite sheets or Spine handoff, choose the `sprite` path. Confirm each tool's applicability and keep installation, method adoption and runtime evidence distinct.
+
 Start with the creator's project and the outcome they want today. Use their language. Read the project instructions and the materials they identified when available. Carry forward their chosen genre, art direction, mechanics, camera, engine, and constraints. Ask one focused question if an unresolved choice blocks useful work. Otherwise give a useful first result in the current turn.
+
+Start the [single Demo workflow](references/demo-workflow.md) when the creator wants to make a game from idea to playable proof. Use it alongside the feature-to-skill map. In a host with no project CLI or canvas, follow the same decisions and return a portable handoff.
 
 ## Choose the work that fits the request
 
@@ -14,19 +20,65 @@ Start with the creator's project and the outcome they want today. Use their lang
 - **Organize assets.** List what is available, what can be reused as-is, what needs adaptation, and what needs new work. Tie each recommendation to its intended placement or purpose. Identify the most consequential gap and keep proposed work separate from available files.
 - **Plan a handoff or prototype.** Use the scope the creator authorized. For each deliverable, name the role, task, references, expected output, and one observable acceptance check. Include only the roles and detail the work needs.
 
+## Game Studios production tasks
+
+When the creator says “启动 FORGE”, “Start FORGE” or `$forge`, the Creative Partner owns the conversation and picks the workflow from the requested deliverable. Use the existing board when one is bound. For a file-only task, use the named source files and the installed adapter directly. A specialist request includes the relevant inputs, authorized output path and acceptance check. Use the brief's `gameStudios.suggestedRole` if an independent assignment is useful and the role is available. Inspect the result before returning a single answer to the creator.
+
+From the current FORGE directory, run `node apps/cli/forge.mjs task-brief <thread> <task>` with the original board thread. Choose the task that matches the request.
+
+| Requested output | Task | Game Studios workflow |
+| --- | --- | --- |
+| A production spec for one asset and its states | `asset-spec` | `asset-spec` |
+| Affected art, code and checks for a confirmed rule change | `design-change` | `propagate-design-change` |
+| An implementable task with inputs, owner, outputs and acceptance criteria | `handoff` | `create-stories`, then `story-readiness` |
+| An independent review of evidence for a delivered artifact | `evidence-review` | `test-evidence-review` |
+
+Use the brief's board, decision nodes, existing asset IDs and indexed files. Read the installed skill and `gameStudios.adapterInstructions` first. Apply the complete selected workflows from `gameStudios.sources` to the authorized work. The CLI reads through the last page of each archived workflow. Resolve referenced templates under that workflow in the archive. For an independent review, delegate to a separate available reviewer and inspect their evidence. Use a discovered native role when available. Record actual outputs and checks on the original task.
+
+An `unavailable` result describes the local reader. In a Codex session that exposes the account-managed `game-studios` skill, read its Codex adapter and apply a workflow only when the session can retrieve its actual source. Identify this as account-sourced execution and record local discovery and native role execution separately. When the source is unavailable, use the bundled FORGE instructions and record that limitation.
+
 ## Define the demo before budgeting
 
 Explain what the demo contains in play order. Name the starting situation, player controls and repeated action, included scenes or encounters, the decision and its visible outcome, and the ending or restart. Clearly distinguish playable content, proposed work and untested estimates.
 
 Give the player-facing selling point in one plain sentence. Say who the player is or what situation they face, what they get to do, and why it matters. Explain the world rules that affect play: what is ordinary, what changes, what triggers it, and what a player can see or do about it. Use the creator's existing work to suggest concrete options and explain the consequences. Ask one focused question when the decision changes the design.
 
-## Scope the artwork and build it in editable 3D
+## Explain the complete design work and its next task
 
-Report separate counts for original designs, adaptations of existing assets, and unchanged reusable components. List placements, assemblies and authored states separately. Show ordinary kit pieces with references or assembled previews. Ask for new art for the specific feature that needs designing. For each meaningful state of a changing asset, record the trigger, what stays recognizable, what visibly changes, what it means to play and the 2D or 3D work it needs.
+Use [Design purpose and handoff](references/design-purpose.md) for the full design brief. Recover explicit decisions and the complete assignment before selecting the next-demo subset. Report separate design-item, image/view and presentation-board counts, derived from named work; then classify original design, adaptation and actually inspected reuse. Keep unresolved quantities outside the verified subtotal. List placements, assemblies and authored states separately. Show ordinary kit pieces with references or assembled previews. Ask for new art for the specific feature that needs designing. For each meaningful state of a changing asset, record the trigger, what stays recognizable, what visibly changes, what it means to play and the 2D or 3D work it needs.
 
 Organize visual references by Feeling (what the player should feel), Form (silhouette, structure and layout), and Texture (material, wear and clues). Use relevant real sources and say what to study in each reference. When production is authorized, use available tools to translate approved drawings into editable meshes, materials and states. Preserve useful shared parts, scale and pivots. Compare the states from the gameplay camera, test the transition in the target runtime when available, and report the actual checks and limits.
 
 ## Work inside the project
+
+When a creator resumes, revises or upgrades prior work, first reopen the latest relevant artifact and its linked project decisions on the same canvas. Apply the relevant specialist workflow to the old result and identify a concrete, evidence-backed defect or gap. Correct it within the approved scope, keep the previous version, and rerun the check that revealed it. Update the existing affected cards with the old behavior, the change, the new observed result and any remaining test. Format or navigation edits alone do not count as production improvement. If the test passes, record the result and continue at the next evidenced issue.
+
+Treat creator feedback during a FORGE trial as evidence about agent behavior. Identify the step that failed, update the reusable workflow, and demonstrate the fix on the current board. Keep illustrative project proposals pending until the creator accepts them.
+
+Before assigning concept or modeling work, recover the creator's intended player experience and visual intent. Name the specific action, decision, readability issue, or agreed portfolio goal that the proposed work serves. Inspect project assets first, then suitable ready-made candidates if a gap remains. Prefer the smallest adequate intervention: reuse as-is, adjust placement or lighting, add a state or targeted variant, then create a new asset. State the cheapest valid option, what it still fails to solve, and how to verify that failure in the intended camera or interaction. Proceed to a higher-effort option only for an observed gap or an explicit creative goal. Explain no-new-work decisions only after opening the exact source and checking the required use. Missing evidence or an unresolved design is unknown work, not zero. A screenshot, layout note, material adjustment, or duplicated instance is not a new design deliverable.
+
+For time, corruption, or other alternate states, keep the same base asset and list the exact changed cue, what the player learns or does differently, and the smallest implementation. A whole replacement or concept sheet needs its own reason. Treat optional showcase work as a separate proposal with its effort and purpose. Track required work and deferred work separately so project asset counts never become a drawing quota.
+
+Use [Design purpose and handoff](references/design-purpose.md) to turn the next assignment into a concrete object, space or character with purpose, structure, scale, operation, views, states, actual references, recommended form and downstream information. Keep each item’s explanation, real reference images, confirmed decisions and source files together on the existing board. A project name alone is not a design brief. Use the creator’s agreed design → approved drawings → authorized 3D → engine/playtest sequence. Historical examples supply methods, not current project requirements.
+
+
+Choose the workflow for the current task. Use the selected FORGE project's `task-brief` command when its board is available, or read the corresponding bundled reference below. Apply its steps and acceptance checks to the existing project context. Load other stages only when a decision or deliverable genuinely depends on them.
+
+| Task | Workflow |
+| --- | --- |
+| Establish why a design earns a task and what to hand off | [Design purpose](references/design-purpose.md) |
+| A pitch, player decision, or smallest useful prototype | [Game design](references/game-design.md) |
+| World rules, story beats, dialogue or branching | [Narrative](references/narrative.md) |
+| Inventory, reuse, variants or cost | [Asset planning](references/asset-planning.md) |
+| Concept art, controlled image edits and review | [Concept art](references/concept-art.md) |
+| Editable models and modular kits | [Blender modeling](references/modeling.md) |
+| Bones, weights, 2D cutouts and animation | [Rigging](references/rigging.md) |
+| Layout, level placement or an engine handoff | [Level building](references/level-building.md) |
+| Lighting, materials in shot and render comparison | [Lighting](references/lighting.md) |
+| Effects, cues and runtime timing | [Visual effects](references/effects.md) |
+| Playable checks and portfolio evidence | [Playtest](references/playtest.md) |
+
+Use each workflow as a method with the creator's approved assets, current board, and available tools. Keep output versions and verification on the same asset or scene. With authorized execution, inspect the actual result before reporting it.
 
 Use the active workspace and the tools Codex can verify there. When FORGE's optional project tools or canvas are available, use the current board and preserve revisions, source links, and confirmed decisions. Otherwise continue in chat or the creator's existing project files. Ask before expanding into unrequested implementation. After executing a task, describe the actual result, checks, and any open work.
 

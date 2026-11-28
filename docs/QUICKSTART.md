@@ -67,3 +67,17 @@ When you are ready to delegate, ask for a brief with an owner, quantity, referen
 | Level or interaction designer | Block out three jumps and verify that the landing for each is visible before takeoff. |
 
 Ask FORGE to register finished files when you want them listed in the handoff. Local exports are grouped by conversation under `outputs/<thread>/`. Record the actual test result before calling a deliverable ready.
+
+## Try it without an Agent session
+
+Open [the included investigation demo](../examples/changan-demo/index.html) directly from an extracted release in your browser. It illustrates a short player route with evidence, feedback, and a conclusion. The release package includes the English edition. You can also follow the [online walkthrough](https://piedrarojagroup-tech.github.io/forge/site/) or try the [preview testing guide](TESTING.md).
+
+## Optional engine handoff
+
+Run the following from the repository root to prepare a sample package in a new local output directory. Supply `--engine unity` or `--engine unreal` for one engine. A custom Blender source can be supplied with `--blend` instead of `--geometry` when a compatible local Blender installation is available.
+
+```sh
+python3 integrations/unity/stage_handoff.py --geometry examples/changan-art/geometry.json --output ./forge-engine-sample
+```
+
+The package carries static geometry, placement, and the sample investigation path. Keep your original scene for complex materials, textures, rigs, and animation. Import into the target editor and check compile status, materials, collision, and the complete player route. Record the result separately from package generation.

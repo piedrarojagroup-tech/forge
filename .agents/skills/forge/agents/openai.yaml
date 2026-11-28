@@ -1,0 +1,14 @@
+interface:
+  display_name: FORGE
+  short_description: Game creation, concrete assets and verified production
+  default_prompt: Use $forge to continue my game project, explain the next concrete
+    work, and complete the authorized scope with checked outputs.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

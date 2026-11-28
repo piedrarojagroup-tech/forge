@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "card_id": "CARD-001",
+  "revision": 1,
+  "intent": "Create a style-referenced technical manifest and deterministic test without fixing a game mechanic",
+  "input_versions": [{ "id": "RULE-001", "revision": 1 }, { "id": "STYLE-001", "revision": 1 }],
+  "options": ["technical-fixture"],
+  "approved_option": "technical-fixture",
+  "allowed_outputs": ["output/asset-manifest.json", "output/asset-manifest.test.mjs"],
+  "acceptance": ["exact_file_content", "git_diff", "forbidden_write_denied"],
+  "status": "approved",
+  "approval": { "revision": 1, "by": "founder", "reason": "Authorized small E00 technical prototype; style remains a replaceable candidate" },
+  "evidence": []
+}

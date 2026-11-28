@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "asset_id": "DEMO_PROP",
+  "states": ["inactive", "active"],
+  "rule_ref": "RULE-001",
+  "style_ref": { "id": "STYLE-001", "revision": 1 }
+}

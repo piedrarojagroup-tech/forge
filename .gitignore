@@ -1,0 +1,17 @@
+# Project-specific state, working media and output
+/.local/
+/canvas/
+/outputs/
+/sandbox/
+/releases/
+node_modules/
+__pycache__/
+*.py[cod]
+*.blend1
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+/integrations/codex/generated/
+/evidence/private/

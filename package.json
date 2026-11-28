@@ -1,0 +1,13 @@
+{
+  "name": "forge-local-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "start": "node apps/cli/forge.mjs",
+    "web": "node apps/web/server.mjs",
+    "build:standalone": "node apps/web/build-standalone.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

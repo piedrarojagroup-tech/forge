@@ -1,0 +1,27 @@
+name: FORGE checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - name: Build the reviewed source package
+        run: python3 release/prepare.py "$RUNNER_TEMP/FORGE-source-ci"
+      - name: Verify a fresh installation from the ZIP
+        run: |
+          python3 -m zipfile -e "$RUNNER_TEMP/FORGE-source-ci.zip" "$RUNNER_TEMP/forge-unpack"
+          cd "$RUNNER_TEMP/forge-unpack/FORGE"
+          shasum -a 256 -c SHA256SUMS
+          npm ci --ignore-scripts --no-audit --no-fund
+          node apps/cli/forge.mjs check-card
+          npm test

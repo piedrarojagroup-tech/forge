@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chang’an · The Missing Cargo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#172221;color:#efe8d7;font:16px/1.55 system-ui,sans-serif}main{width:min(1080px,100%);margin:auto;padding:clamp(14px,4vw,40px)}header,.top,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font:500 clamp(26px,5vw,44px)/1.2 Georgia,serif;letter-spacing:.08em;margin:0}header{margin-bottom:20px}.brand,small{color:#c3c7b5;font-size:13px}button{background:#2c3e37;color:#f3efdf;border:1px solid #617364;border-radius:5px;font:inherit;padding:8px 14px;cursor:pointer}button:hover,button:focus-visible{outline:2px solid #e8bb71;outline-offset:2px}button.primary{color:#1a2821;background:#e5be78;border-color:#e5be78}canvas{width:100%;height:auto;display:block;background:#9fa992;border-radius:6px 6px 0 0}.scene{position:relative}.zone{position:absolute;left:3%;top:4%;background:#1a2c29e8;padding:4px 14px;border-left:3px solid #e5be78;color:#f4edda;letter-spacing:.1em}.card{background:#24332f;border:1px solid #45584e;padding:clamp(14px,3vw,26px);border-radius:0 0 6px 6px}.bar{align-items:flex-start}.bar h2{font:550 24px/1.25 Georgia,serif;margin:6px 0}.story{margin:8px 0 14px;max-width:52em;color:#ede8dc}.options{display:flex;gap:10px;flex-wrap:wrap}.ledger{margin:12px 0 0}.ledger summary{cursor:pointer}ul{padding-left:24px}.objective{color:#eac78c;margin:12px 0 7px}.help{margin-bottom:0;color:#c3c7b5;font-size:13px}@media(max-width:600px){main{padding:12px}.zone{font-size:12px}.brand{display:none}.options button{min-height:44px}.bar h2{font-size:21px}}
+</style>
+<main>
+<header><h1>Chang’an · The Missing Cargo</h1><span class="brand">FORGE · PLAYABLE EXAMPLE</span></header>
+<section class="scene"><canvas width="1000" height="360" role="img" aria-label="The investigation scene. Location and actions are listed below."></canvas><span class="zone" id="zone"></span></section>
+<section class="card" aria-label="Investigation actions"><div class="bar"><h2 id="speaker"></h2><small id="count"></small></div><p id="story" class="story" aria-live="polite"></p><div class="options" id="actions"></div><p class="objective" id="goal"></p><p class="help">Choose an action or press a number from 1 to 9. Use arrow keys to move between actions and Enter to select.</p></section>
+<details class="ledger"><summary>Case notes</summary><ul id="notes"></ul></details>
+</main>
+<script>
+'use strict';
+const scenes={gate:'District Gate',market:'West Market',yard:'Relay Yard'};
+const evidence={
+ order:'Cargo manifest · The third crate arrived this morning. The gate guard has not stamped its exit.',
+ tracks:'Torn strap · Drag marks turn into the side passage. The red thread matches the manifest.',
+ witness:'Driver’s account · “I stood beside the west pillar and saw the third crate loaded onto the cart.”',
+ sight:'Sightline check · From beside the west pillar, the loading platform is completely hidden.'
+};
+const initial=()=>({place:'gate',view:'normal',notes:[],title:'Gate guard',text:'The gate is about to open, but a crate of silk went missing overnight. The guard holds an unfinished cargo manifest.',ending:''});
+let state=initial(), options=[];
+const el=id=>document.getElementById(id);
+const has=id=>state.notes.includes(id);
+function say(title,text,view='normal'){Object.assign(state,{title,text,view})}
+function note(id){if(!has(id))state.notes.push(id)}
+function go(place){state.place=place;const lines={
+ gate:['District Gate','The guard is waiting for your conclusion.'],
+ market:['West Market','Hoofprints follow the stone road to the yard. Drag marks turn past the stalls into a side alley.'],
+ yard:['Relay Yard','The driver waits by the door. The west pillar, doorway, and loading platform line up.']};say(...lines[place])}
+function end(id,title,text){state.ending=id;say(title,text)}
+function choices(){
+ if(state.ending)return [['Start again',()=>{state=initial()}]];
+ if(state.view==='report')return [
+ ['The cart carried the silk away',()=>say('Your conclusion needs more evidence','The manifest has no exit stamp. The guard hands it back. You can keep investigating or try another conclusion.')],
+ ...(has('sight')?[['The driver could not see the crate. Search the side passage.',()=>has('tracks')?end('full','Case closed · Cargo found','You show the torn red strap and point out the blind spot. The guard follows the drag marks and finds the missing crate.'):end('partial','Case closed · Cargo still missing','The guard calls off the search for the cart. You challenged the driver’s account, but there is still no physical clue to locate the crate.')]]:[]),
+ ['Keep investigating',()=>say('District Gate','You fold the manifest and return to the scene.')]
+ ];
+ if(state.view==='sight')return [
+ ['Record the blocked sightline',()=>{note('sight');say('Sightline recorded','You sketch the spot in your notes. From here the driver can see the cart, but the pillar hides the place where the crate would have been loaded.')}],
+ ['Return to the yard',()=>go('yard')]];
+ if(state.place==='gate')return [
+ [has('order')?'Read the manifest again':'Take the case from the guard',()=>{note('order');say('Cargo manifest','“Third crate, red-thread strap. Exit stamp required.” The last box is empty. The guard sends you to the market.')}],
+ ...(has('order')?[['Go down to the market',()=>go('market')]]:[]),
+ ...(has('witness')?[['Report to the guard',()=>say('What happened?','The guard lays out the manifest and asks where the crate went.','report')]]:[])];
+ if(state.place==='market')return [
+ ['Follow the hoofprints to the yard',()=>go('yard')],
+ ['Follow the drag marks into the alley',()=>{note('tracks');say('Side alley · Torn red strap','The crate left drag marks through the mud toward the side passage. You pick up a torn red strap from beneath the rack and note where you found it.','strap')}],
+ ['Return to the gate',()=>go('gate')]];
+ return [
+ ['Question the driver',()=>{note('witness');say('Driver','“Before dawn I stood by the west pillar. I saw them load the third crate onto the cart. It was still dark, but I saw it clearly.”')}],
+ ...(has('witness')?[['Stand where the driver stood',()=>say('The driver’s viewpoint','The west pillar fills the center of the view. You can see the cart wheel and door frame at either side, but the loading platform is hidden.','sight')]]:[]),
+ ['Return to the market',()=>go('market')]];
+}
+function goal(){
+ if(state.ending)return 'Case filed';
+ if(!has('order'))return 'Goal · Get the manifest and find out where the cargo went.';
+ if(!has('witness'))return 'Goal · Follow the hoofprints to the last person who saw the crate.';
+ if(!has('sight'))return 'Goal · Check the driver’s account from the spot he described.';
+ if(!has('tracks'))return 'Goal · Report what you know or look for physical evidence at the market.';
+ return 'Goal · Bring the physical evidence and your sightline notes to the guard.';
+}
+const c=document.querySelector('canvas'),g=c.getContext('2d');
+function poly(points,color){g.fillStyle=color;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()}
+function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+function line(x,y,u,v,col,width=2){g.strokeStyle=col;g.lineWidth=width;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()}
+function oval(x,y,rx,ry,col,angle=0){g.fillStyle=col;g.beginPath();g.ellipse(x,y,rx,ry,angle,0,Math.PI*2);g.fill()}
+function roof(x,y,w,h){poly([[x-12,y],[x+w*.12,y-h*.45],[x+w*.22,y-h],[x+w*.77,y-h],[x+w*.89,y-h*.45],[x+w+12,y],[x+w,y+7],[x,y+7]],'#304942');line(x,y+6,x+w,y+6,'#d6ac76',3)}
+function house(x,y,w,h){rect(x,y,w,h,'#c4aa88');roof(x,y,w,h*.48);for(let i=0;i<3;i++)rect(x+w*(i+.25)/3,y,w*.055,h,'#675444');rect(x+w*.46,y+h*.27,w*.25,h*.73,'#5d6250')}
+function human(x,y,scale,color){g.save();g.translate(x,y);g.scale(scale,scale);oval(0,2,14,3,'#766f58');line(-3,-10,-5,0,'#3e4440',4);line(4,-9,6,0,'#3e4440',4);poly([[-6,-32],[6,-32],[12,-8],[-11,-8]],color);oval(0,-36,5,7,'#d6ad80');rect(-6,-42,12,4,'#363f38');g.restore()}
+function label(x,y,t){g.font='16px system-ui, sans-serif';const w=g.measureText(t).width+16;rect(x-w/2,y-17,w,23,'#24352fee');g.textAlign='center';g.fillStyle='#ffe8bd';g.fillText(t,x,y)}
+function paint(){
+ const sky=g.createLinearGradient(0,0,0,220);sky.addColorStop(0,'#89a3a1');sky.addColorStop(1,'#e6cd9e');g.fillStyle=sky;g.fillRect(0,0,1000,360);
+ oval(814,68,27,27,'#efd49a');
+ poly([[0,140],[105,93],[145,109],[218,75],[284,120],[408,87],[506,125],[622,94],[705,119],[806,84],[877,102],[960,77],[1000,100],[1000,240],[0,240]],'#82978a');
+ for(let i=0;i<9;i++){const x=i*125-30;rect(x,145,125,43,'#9b9f87');poly([[x-8,145],[x+20,129],[x+93,129],[x+131,145]],'#687d70')}
+ rect(0,188,1000,172,'#b3aa87');
+ poly([[390,187],[560,187],[932,360],[38,360]],'#d4be94');
+ for(let i=0;i<7;i++){const y=195+i*i*4;line(0,y,1000,y+2,'#a59c7f',1)}
+ if(state.place==='gate'){
+ house(70,149,192,70);house(744,152,216,72);rect(282,120,429,76,'#a78c69');rect(418,119,155,78,'#48594c');roof(257,120,485,53);for(const x of [295,398,569,680])rect(x,110,15,95,'#725945');
+ for(let i=0;i<4;i++){const y=200+i*11;poly([[339-i*19,y],[643+i*19,y],[656+i*19,y+7],[326-i*19,y+7]],'#a09477')}
+ human(612,251,1.36,'#586e70');human(437,296,1.45,'#8f6253');label(620,275,'Guard');
+ }else if(state.place==='market'){
+ house(19,127,223,91);house(680,122,258,89);
+ for(const x of [138,610]){rect(x,185,10,69,'#74563e');rect(x+118,180,9,70,'#74563e');poly([[x-12,185],[x+19,155],[x+111,151],[x+142,182]],'#9e6750');rect(x+5,221,116,11,'#8a7152')}
+ for(let i=0;i<8;i++){oval(520+i*28,300-i*12,4,7,'#796f55',.38);oval(537+i*28,306-i*12,3,6,'#796f55',.38)}
+ line(480,306,278,227,'#8b7c5b',3);line(492,311,290,230,'#8b7c5b',2);human(481,289,1.2,'#8f6253');
+ label(225,274,'Alley · Drag marks');label(747,246,'Yard · Hoofprints');
+ if(state.view==='strap'){poly([[295,240],[316,251],[334,243],[341,246],[319,261],[289,248]],'#994f40');label(321,284,'Torn red strap')}
+ }else if(state.view==='sight'){
+ house(195,143,560,112);rect(383,163,244,103,'#48594c');rect(438,181,150,74,'#9d724c');rect(414,40,201,290,'#625343');rect(425,40,20,290,'#78644d');rect(404,318,217,25,'#80735a');
+ line(495,175,505,175,'#f0d190',2);line(500,170,500,180,'#f0d190',2);label(518,300,'West pillar');
+ }else{
+ house(305,117,365,110);house(757,142,178,74);
+ rect(527,177,68,52,'#ac8056');line(528,178,594,226,'#674c3a',3);
+ for(const x of [225,467,706]){rect(x,126,27,128,'#725945');rect(x-5,250,37,12,'#9a8b70')}
+ roof(198,128,545,43);human(363,269,1.25,'#5b7370');human(495,307,1.4,'#8f6253');
+ label(371,298,'Driver');label(485,240,'West pillar');label(592,173,'Loading platform');
+ }
+}
+function draw(focus=false){el('zone').textContent=scenes[state.place];el('speaker').textContent=state.title;el('story').textContent=state.text;el('goal').textContent=goal();el('count').textContent='Clues '+state.notes.length+' / 4';options=choices();const actions=el('actions');actions.replaceChildren();
+ options.forEach(([caption,action],i)=>{const button=document.createElement('button');button.textContent=caption;if(i===0)button.className='primary';button.onclick=()=>{action();draw(true)};actions.append(button)});
+ const list=el('notes');list.replaceChildren();for(const n of state.notes.length?state.notes:['empty']){const item=document.createElement('li');item.textContent=evidence[n]||'No clues recorded yet';list.append(item)}
+ paint();if(focus)actions.firstElementChild.focus({preventScroll:true});
+}
+document.addEventListener('keydown',e=>{if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;const buttons=[...el('actions').children];if(/^[1-9]$/.test(e.key)){const b=buttons[Number(e.key)-1];if(b){e.preventDefault();b.click()}}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const i=buttons.indexOf(document.activeElement);e.preventDefault();buttons[(Math.max(i,0)+(e.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length].focus()}});
+draw();
+</script>
+</html>

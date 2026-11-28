@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FORGE Production Card v1",
+  "type": "object",
+  "required": ["schema_version", "card_id", "revision", "intent", "input_versions", "options", "allowed_outputs", "acceptance", "status"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "card_id": { "type": "string", "pattern": "^CARD-[0-9]+$" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "intent": { "type": "string", "minLength": 1 },
+    "input_versions": { "type": "array", "items": { "type": "object", "required": ["id", "revision"], "properties": { "id": { "type": "string" }, "revision": { "type": "integer", "minimum": 1 } } } },
+    "options": { "type": "array", "items": { "type": "string" } },
+    "approved_option": { "type": ["string", "null"] },
+    "allowed_outputs": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "acceptance": { "type": "array", "items": { "type": "string" } },
+    "status": { "enum": ["draft", "reviewed", "approved", "running", "verified", "accepted", "rejected", "blocked", "failed"] },
+    "approval": { "type": ["object", "null"] },
+    "evidence": { "type": "array" }
+  }
+}

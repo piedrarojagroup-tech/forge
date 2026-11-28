@@ -1,0 +1,356 @@
+{
+  "routes": [
+    {
+      "id": "A",
+      "name": "复验证词"
+    },
+    {
+      "id": "B",
+      "name": "追踪物证"
+    }
+  ],
+  "items": [
+    {
+      "id": "player",
+      "name": "玩家",
+      "kind": "character",
+      "owner": "team"
+    },
+    {
+      "id": "guard",
+      "name": "守门人",
+      "kind": "character",
+      "owner": "team"
+    },
+    {
+      "id": "coachman",
+      "name": "车夫",
+      "kind": "character",
+      "owner": "team"
+    },
+    {
+      "id": "gate",
+      "name": "坊门",
+      "kind": "location",
+      "owner": "team"
+    },
+    {
+      "id": "market",
+      "name": "街市",
+      "kind": "location",
+      "owner": "team"
+    },
+    {
+      "id": "station",
+      "name": "驿院",
+      "kind": "location",
+      "owner": "team"
+    },
+    {
+      "id": "wall",
+      "name": "墙段",
+      "kind": "module",
+      "owner": "team",
+      "uses": [
+        "坊门",
+        "驿院"
+      ]
+    },
+    {
+      "id": "door",
+      "name": "门洞",
+      "kind": "module",
+      "owner": "team",
+      "uses": [
+        "坊门",
+        "驿院"
+      ]
+    },
+    {
+      "id": "column",
+      "name": "廊柱",
+      "kind": "module",
+      "owner": "team",
+      "uses": [
+        "街市",
+        "驿院"
+      ]
+    },
+    {
+      "id": "roof",
+      "name": "屋顶",
+      "kind": "module",
+      "owner": "team",
+      "uses": [
+        "坊门",
+        "街市",
+        "驿院"
+      ]
+    },
+    {
+      "id": "floor",
+      "name": "路面",
+      "kind": "module",
+      "owner": "team",
+      "uses": [
+        "坊门",
+        "街市",
+        "驿院"
+      ]
+    },
+    {
+      "id": "plinth",
+      "name": "台基",
+      "kind": "module",
+      "owner": "team",
+      "uses": [
+        "坊门",
+        "驿院"
+      ]
+    },
+    {
+      "id": "steps",
+      "name": "台阶",
+      "kind": "module",
+      "owner": "team",
+      "uses": [
+        "坊门",
+        "驿院"
+      ]
+    },
+    {
+      "id": "stall",
+      "name": "摊架",
+      "kind": "module",
+      "owner": "team",
+      "uses": [
+        "街市"
+      ]
+    },
+    {
+      "id": "coach-costume",
+      "name": "车夫服装",
+      "kind": "variant",
+      "owner": "team"
+    },
+    {
+      "id": "guard-costume",
+      "name": "守门人服装",
+      "kind": "variant",
+      "owner": "team"
+    },
+    {
+      "id": "waybill",
+      "name": "货单",
+      "kind": "prop",
+      "owner": "team"
+    },
+    {
+      "id": "seal",
+      "name": "封签",
+      "kind": "prop",
+      "owner": "team",
+      "routes": [
+        "B"
+      ]
+    },
+    {
+      "id": "strap",
+      "name": "断带",
+      "kind": "prop",
+      "owner": "team",
+      "routes": [
+        "B"
+      ]
+    },
+    {
+      "id": "hooves",
+      "name": "蹄印",
+      "kind": "decal",
+      "owner": "team",
+      "routes": [
+        "B"
+      ]
+    },
+    {
+      "id": "drag",
+      "name": "拖痕",
+      "kind": "decal",
+      "owner": "team",
+      "routes": [
+        "B"
+      ]
+    },
+    {
+      "id": "route-map",
+      "name": "路线与高差图",
+      "kind": "2d",
+      "owner": "team"
+    },
+    {
+      "id": "zone-view",
+      "name": "分区透视图",
+      "kind": "2d",
+      "owner": "team"
+    },
+    {
+      "id": "gate-key",
+      "name": "坊门氛围图",
+      "kind": "2d",
+      "owner": "team"
+    },
+    {
+      "id": "market-key",
+      "name": "街市氛围图",
+      "kind": "2d",
+      "owner": "team"
+    },
+    {
+      "id": "yard-key",
+      "name": "驿院氛围图",
+      "kind": "2d",
+      "owner": "team"
+    },
+    {
+      "id": "outfits",
+      "name": "角色换装板",
+      "kind": "2d",
+      "owner": "creator"
+    },
+    {
+      "id": "clues",
+      "name": "道具单体板",
+      "kind": "2d",
+      "owner": "team",
+      "routes": [
+        "B"
+      ]
+    },
+    {
+      "id": "kit",
+      "name": "建筑模块拆解板",
+      "kind": "2d",
+      "owner": "team"
+    },
+    {
+      "id": "coach-model",
+      "name": "精做车夫",
+      "kind": "3d",
+      "owner": "creator",
+      "method": "adapt"
+    },
+    {
+      "id": "guard-model",
+      "name": "守门人换装",
+      "kind": "3d",
+      "owner": "team",
+      "method": "adapt"
+    },
+    {
+      "id": "kit-block",
+      "name": "地编套件灰盒组装",
+      "kind": "3d",
+      "owner": "team",
+      "method": "blockout"
+    },
+    {
+      "id": "strap-model",
+      "name": "断带近景模型",
+      "kind": "3d",
+      "owner": "team",
+      "routes": [
+        "B"
+      ],
+      "method": "original"
+    },
+    {
+      "id": "testimony",
+      "name": "听取证词",
+      "kind": "interaction",
+      "owner": "team"
+    },
+    {
+      "id": "viewpoint",
+      "name": "原位查证",
+      "kind": "interaction",
+      "owner": "team",
+      "routes": [
+        "A"
+      ]
+    },
+    {
+      "id": "trace",
+      "name": "追踪物证",
+      "kind": "interaction",
+      "owner": "team",
+      "routes": [
+        "B"
+      ]
+    },
+    {
+      "id": "close",
+      "name": "结案反馈",
+      "kind": "interaction",
+      "owner": "team"
+    },
+    {
+      "id": "gesture",
+      "name": "车夫指认",
+      "kind": "animation",
+      "owner": "creator",
+      "routes": [
+        "A"
+      ]
+    },
+    {
+      "id": "gdd",
+      "name": "游戏设计文档",
+      "kind": "document",
+      "owner": "team"
+    },
+    {
+      "id": "deck",
+      "name": "演示提案",
+      "kind": "document",
+      "owner": "team"
+    }
+  ],
+  "references": [
+    {
+      "id": "ref-sight",
+      "name": "实拍眼高和遮挡测试",
+      "targetIds": [
+        "column",
+        "route-map"
+      ],
+      "keywords": [
+        "马厩 柱距",
+        "timber stable aisle sightline"
+      ]
+    },
+    {
+      "id": "ref-strap",
+      "name": "皮带受力断口照片",
+      "targetIds": [
+        "strap",
+        "strap-model"
+      ],
+      "keywords": [
+        "torn leather strap",
+        "断口 纤维"
+      ]
+    },
+    {
+      "id": "ref-clothes",
+      "name": "唐代服装与头饰形制",
+      "targetIds": [
+        "outfits",
+        "coach-model"
+      ],
+      "keywords": [
+        "唐 俑 服饰",
+        "Tang dynasty groom figurine"
+      ]
+    }
+  ]
+}

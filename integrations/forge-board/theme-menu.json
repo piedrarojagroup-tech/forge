@@ -1,0 +1,83 @@
+{
+  "question": "你想做一个什么样的游戏？",
+  "contentLocale": "zh-Hans",
+  "options": [
+    {
+      "label": "暗黑奇幻",
+      "description": "危险的魔法与诅咒，《暗黑破坏神 IV》",
+      "contentLocale": "zh-Hans"
+    },
+    {
+      "label": "现代",
+      "description": "熟悉的当代城市，《GTA V》",
+      "contentLocale": "zh-Hans"
+    },
+    {
+      "label": "赛博朋克",
+      "description": "高科技与街头生活并存，《赛博朋克 2077》",
+      "contentLocale": "zh-Hans"
+    },
+    {
+      "label": "战争",
+      "description": "冲突中的战场与前线，《战地 1》",
+      "contentLocale": "zh-Hans"
+    },
+    {
+      "label": "东方奇幻",
+      "description": "神话、山川与精怪，《黑神话：悟空》",
+      "contentLocale": "zh-Hans"
+    },
+    {
+      "label": "太空科幻",
+      "description": "星际航行与陌生星球，《无人深空》",
+      "contentLocale": "zh-Hans"
+    },
+    {
+      "label": "灾后废土",
+      "description": "在旧文明的遗迹中重新生活，《辐射 4》",
+      "contentLocale": "zh-Hans"
+    },
+    {
+      "label": "诡异悬疑",
+      "description": "日常场所出现难以解释的异象，《控制》",
+      "contentLocale": "zh-Hans"
+    },
+    {
+      "label": "田园",
+      "description": "小镇、四季与乡间生活，《星露谷物语》",
+      "contentLocale": "zh-Hans"
+    },
+    {
+      "label": "历史",
+      "description": "以真实时代的风貌为底色，《天国：拯救 II》",
+      "contentLocale": "zh-Hans"
+    }
+  ],
+  "nodes": [],
+  "messages": [],
+  "translations": {
+    "en": {
+      "你想做一个什么样的游戏？": "What kind of game would you like to make?",
+      "暗黑奇幻": "Dark fantasy",
+      "危险的魔法与诅咒，《暗黑破坏神 IV》": "Dangerous magic and curses, as in Diablo IV.",
+      "现代": "Modern day",
+      "熟悉的当代城市，《GTA V》": "A recognizable contemporary city, as in GTA V.",
+      "赛博朋克": "Cyberpunk",
+      "高科技与街头生活并存，《赛博朋克 2077》": "High technology alongside street life, as in Cyberpunk 2077.",
+      "战争": "War",
+      "冲突中的战场与前线，《战地 1》": "Front lines and battlefields, as in Battlefield 1.",
+      "东方奇幻": "Eastern fantasy",
+      "神话、山川与精怪，《黑神话：悟空》": "Mythic landscapes and spirits, as in Black Myth: Wukong.",
+      "太空科幻": "Space science fiction",
+      "星际航行与陌生星球，《无人深空》": "Interstellar journeys and unfamiliar planets, as in No Man’s Sky.",
+      "灾后废土": "Post-apocalyptic wasteland",
+      "在旧文明的遗迹中重新生活，《辐射 4》": "Life among the remains of civilization, as in Fallout 4.",
+      "诡异悬疑": "Uncanny mystery",
+      "日常场所出现难以解释的异象，《控制》": "Unexplained phenomena in familiar places, as in Control.",
+      "田园": "Pastoral",
+      "小镇、四季与乡间生活，《星露谷物语》": "Seasons and small-town rural life, as in Stardew Valley.",
+      "历史": "Historical",
+      "以真实时代的风貌为底色，《天国：拯救 II》": "A setting grounded in a historical period, as in Kingdom Come: Deliverance II."
+    }
+  }
+}

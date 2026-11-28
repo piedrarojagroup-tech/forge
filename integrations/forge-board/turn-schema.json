@@ -1,0 +1,866 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "reply": {
+      "type": "string"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "description"
+        ]
+      }
+    },
+    "translations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "value"
+        ]
+      }
+    },
+    "intent": {
+      "type": "string",
+      "enum": [
+        "commit",
+        "edit",
+        "compare",
+        "more",
+        "discuss"
+      ]
+    },
+    "decisionText": {
+      "type": "string"
+    },
+    "decisionAxis": {
+      "type": "string"
+    },
+    "confirmedAnswers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "axis": {
+            "type": "string",
+            "enum": [
+              "direction",
+              "art",
+              "gameplay",
+              "camera",
+              "platform",
+              "audience",
+              "goal"
+            ]
+          },
+          "choice": {
+            "type": "string"
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "axis",
+          "choice",
+          "parts"
+        ]
+      }
+    },
+    "decisionParts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "synthesisParts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "part": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "part",
+          "purpose"
+        ]
+      }
+    },
+    "assetSummaryPatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "upsert": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "reusable",
+                  "focus",
+                  "undecided"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "proposed",
+                  "confirmed",
+                  "verified"
+                ]
+              },
+              "stage": {
+                "type": "string",
+                "enum": [
+                  "direction",
+                  "art",
+                  "gameplay",
+                  "camera",
+                  "platform",
+                  "audience",
+                  "goal",
+                  "brief",
+                  "keywords",
+                  "references",
+                  "supplement",
+                  "level",
+                  "assets",
+                  "blender",
+                  "engine",
+                  "demo",
+                  "coding",
+                  "gdd",
+                  "pitch"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "uses": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "contentLocale": {
+                "type": "string",
+                "enum": [
+                  "en",
+                  "zh-Hans"
+                ]
+              },
+              "sourcing": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "provider": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "license": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "licenseUrl": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "decision": {
+                        "type": "string",
+                        "enum": [
+                          "candidate",
+                          "adapt",
+                          "adopt"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "url",
+                      "license",
+                      "licenseUrl",
+                      "decision"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "category",
+              "status",
+              "stage",
+              "reason",
+              "source",
+              "uses",
+              "contentLocale",
+              "sourcing"
+            ]
+          }
+        },
+        "remove": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "demoPlan": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "contentLocale": {
+                  "type": "string",
+                  "enum": [
+                    "en",
+                    "zh-Hans"
+                  ]
+                },
+                "selectedRoutes": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                "routes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ]
+                  }
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "character",
+                          "location",
+                          "module",
+                          "prop",
+                          "variant",
+                          "decal",
+                          "2d",
+                          "3d",
+                          "animation",
+                          "interaction",
+                          "document"
+                        ]
+                      },
+                      "routes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "owner": {
+                        "type": "string",
+                        "enum": [
+                          "creator",
+                          "team",
+                          "unassigned"
+                        ]
+                      },
+                      "method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "uses": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "kind",
+                      "routes",
+                      "owner",
+                      "method",
+                      "uses"
+                    ]
+                  }
+                },
+                "references": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "targetIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "keywords": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "source": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "targetIds",
+                      "keywords",
+                      "source"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "contentLocale",
+                "selectedRoutes",
+                "routes",
+                "items",
+                "references"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "upsert",
+        "remove",
+        "demoPlan"
+      ]
+    },
+    "workFocus": {
+      "type": "string",
+      "enum": [
+        "game",
+        "thinking",
+        "assets"
+      ]
+    },
+    "demoProduction": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "pitch": {
+              "type": "string"
+            },
+            "goal": {
+              "type": "string"
+            },
+            "cameraMode": {
+              "type": "string",
+              "enum": [
+                "tactical",
+                "first",
+                "third",
+                "top",
+                "side",
+                "sequence"
+              ]
+            },
+            "camera": {
+              "type": "string"
+            },
+            "engine": {
+              "type": "string",
+              "enum": [
+                "web",
+                "ue5",
+                "unity",
+                "godot",
+                "undecided"
+              ]
+            },
+            "routeId": {
+              "type": "string"
+            },
+            "route": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "action": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": "string"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "action",
+                  "outcome",
+                  "x",
+                  "y"
+                ]
+              }
+            },
+            "links": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "from": {
+                    "type": "string"
+                  },
+                  "to": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "from",
+                  "to",
+                  "label"
+                ]
+              }
+            },
+            "interactions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "at": {
+                    "type": "string"
+                  },
+                  "input": {
+                    "type": "string"
+                  },
+                  "feedback": {
+                    "type": "string"
+                  },
+                  "changes": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "at",
+                  "input",
+                  "feedback",
+                  "changes"
+                ]
+              }
+            },
+            "references": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "axis": {
+                    "type": "string",
+                    "enum": [
+                      "feeling",
+                      "form",
+                      "texture"
+                    ]
+                  },
+                  "meaning": {
+                    "type": "string"
+                  },
+                  "keywords": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "source": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "axis",
+                  "meaning",
+                  "keywords",
+                  "source"
+                ]
+              }
+            },
+            "assets": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "contentLocale": {
+                  "type": "string",
+                  "enum": [
+                    "zh-Hans",
+                    "en"
+                  ]
+                },
+                "selectedRoutes": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "routes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ]
+                  }
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "character",
+                          "location",
+                          "module",
+                          "prop",
+                          "variant",
+                          "decal",
+                          "2d",
+                          "3d",
+                          "animation",
+                          "interaction",
+                          "document"
+                        ]
+                      },
+                      "routes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "owner": {
+                        "type": "string",
+                        "enum": [
+                          "creator",
+                          "team",
+                          "unassigned"
+                        ]
+                      },
+                      "method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "uses": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "treatment": {
+                        "type": "string",
+                        "enum": [
+                          "reuse",
+                          "adapt",
+                          "original",
+                          "skip"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "check": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "stepIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "kind",
+                      "routes",
+                      "owner",
+                      "method",
+                      "uses",
+                      "treatment",
+                      "reason",
+                      "source",
+                      "check",
+                      "stepIds"
+                    ]
+                  }
+                },
+                "references": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "targetIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "keywords": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "source": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "targetIds",
+                      "keywords",
+                      "source"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "contentLocale",
+                "selectedRoutes",
+                "routes",
+                "items",
+                "references"
+              ]
+            },
+            "productionNeeds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "vfx",
+                  "lighting",
+                  "sprite"
+                ]
+              }
+            }
+          },
+          "required": [
+            "title",
+            "pitch",
+            "goal",
+            "cameraMode",
+            "camera",
+            "engine",
+            "routeId",
+            "route",
+            "links",
+            "interactions",
+            "references",
+            "assets",
+            "productionNeeds"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "reply",
+    "options",
+    "translations",
+    "intent",
+    "decisionText",
+    "decisionAxis",
+    "confirmedAnswers",
+    "decisionParts",
+    "synthesisParts",
+    "assetSummaryPatch",
+    "workFocus",
+    "demoProduction"
+  ]
+}

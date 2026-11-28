@@ -1,0 +1,41 @@
+{
+  "question": "你想做一个什么样的游戏？",
+  "options": [
+    {
+      "label": "科幻探索",
+      "description": "像《星际拓荒》，去陌生星球调查遗迹，弄懂这个世界。"
+    },
+    {
+      "label": "都市怪谈",
+      "description": "像《控制》，在一栋熟悉的大楼里追查反常现象。"
+    },
+    {
+      "label": "奇幻生活",
+      "description": "像《星露谷物语》，在小镇经营自己的地方，慢慢认识居民。"
+    },
+    {
+      "label": "暗黑奇幻",
+      "description": "危险的魔法改变了普通人的生活，像《暗黑破坏神 IV》。"
+    },
+    {
+      "label": "东方奇幻",
+      "description": "从山路、古庙和传说里寻找异象，像《黑神话：悟空》。"
+    },
+    {
+      "label": "灾后废土",
+      "description": "到损毁的聚落寻找资源，在废墟里重建生活，像《辐射 4》。"
+    }
+  ],
+  "nodes": [],
+  "messages": [],
+  "translations": {
+    "en": {
+      "暗黑奇幻": "Dark fantasy",
+      "危险的魔法改变了普通人的生活，像《暗黑破坏神 IV》。": "Dangerous magic shapes everyday life, as in Diablo IV.",
+      "东方奇幻": "Eastern fantasy",
+      "从山路、古庙和传说里寻找异象，像《黑神话：悟空》。": "Follow mountain trails and temple legends, as in Black Myth: Wukong.",
+      "灾后废土": "Post-apocalyptic wasteland",
+      "到损毁的聚落寻找资源，在废墟里重建生活，像《辐射 4》。": "Scavenge ruined settlements and rebuild, as in Fallout 4."
+    }
+  }
+}

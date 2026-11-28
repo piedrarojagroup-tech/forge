@@ -1,0 +1,817 @@
+<style>
+#forge-workspace{position:relative;isolation:isolate;width:100%;height:600px;max-height:800px;overflow:hidden;background:#111211;color:#f2f2ec;color-scheme:dark;--bg:#111211;--card:#1c1e1c;--ink:#f2f2ec;--muted:#a5a9a1;--edge:#414540;--lime:#d4f3ad;font:15px/1.55 Inter,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}button,textarea,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}button:disabled{opacity:.48;cursor:wait}
+header{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;gap:13px;height:62px;padding:0 5%;pointer-events:none;background:linear-gradient(var(--bg),transparent)}header strong{font:800 22px/1.1 "Archivo Black",Arial,sans-serif;letter-spacing:-1.5px}header span{font-size:12px;color:var(--muted);border-left:1px solid var(--edge);padding-left:13px}
+#surface{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;background-image:radial-gradient(#333630 1px,transparent 1px);background-size:26px 26px}#surface.grabbing{cursor:grabbing}#world{position:absolute;inset:0 auto auto 0;transform-origin:0 0}#wires{position:absolute;width:1px;height:1px;overflow:visible;pointer-events:none}#wires path{fill:none;stroke:#82936e;stroke-width:1.6}
+.node{position:absolute;width:228px;padding:14px 16px;border:1px solid #474c43;background:#222520;border-radius:9px;box-shadow:0 5px 15px #0003;cursor:default}.node-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--lime);font-size:11px;cursor:grab}.node-head button{background:none;border:0;color:var(--muted);font-size:12px;padding:1px 4px}.node p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.node img{display:block;width:100%;max-height:190px;object-fit:contain;background:#171917;margin-top:8px}.node.reference{background:#202020}.reference .node-head{color:#cbc9c2}
+#conversation{position:absolute;top:13%;left:50%;transform:translateX(-50%);width:min(660px,calc(100% - 40px));max-height:calc(82% - 98px);overflow:auto;scrollbar-width:thin;padding:18px 22px 22px;background:var(--bg);border:1px solid #343832;border-radius:14px;box-shadow:0 18px 50px #0004}
+#conversation.active{top:76px;left:20px;transform:none;width:min(420px,calc(100% - 40px));max-height:calc(100% - 216px)}#conversation.folded{width:auto;padding:9px 12px}.folded #body{display:none}
+.partner{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.spark{display:inline-grid;place-items:center;border-radius:5px;background:var(--lime);color:#1c2417;width:23px;height:23px;font-size:15px}.partner button{margin-left:auto;border:0;background:none;color:var(--muted);font-size:12px}h1{font-size:clamp(23px,4.5vw,36px);line-height:1.3;letter-spacing:-1px;margin:18px 0}.active h1{font-size:22px}#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.choice{text-align:left;padding:12px 14px;background:var(--card);border:1px solid #373a35;border-radius:8px}.choice:hover,.choice:focus-visible{background:#262b24;border-color:#81926e}.choice b,.choice small{display:block}.choice small{color:var(--muted);font-size:12px;line-height:1.5;margin-top:3px}#more{margin-top:12px;padding:4px 0;border:0;background:transparent;color:var(--lime);font-size:13px}#history{margin:12px 0 0;color:var(--muted);font-size:13px}#history summary{cursor:pointer}#history p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}.active #choices{grid-template-columns:1fr}
+#composer{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(660px,calc(100% - 28px));z-index:5}#status{color:var(--lime);font-size:13px;text-align:center;background:var(--bg);width:fit-content;max-width:100%;margin:0 auto 5px;white-space:pre-wrap}#status.error{color:#ffbfaa}.inputbox{display:flex;align-items:flex-end;gap:9px;background:#252724;border:1px solid #4f544b;border-radius:14px;padding:10px;box-shadow:0 8px 22px #0005}.inputbox textarea{flex:1;min-width:0;border:0;background:none;color:var(--ink);resize:none;height:44px;padding:10px 2px;line-height:1.4}.inputbox button{flex:none;width:40px;height:40px;border-radius:9px;border:1px solid var(--edge);background:#30332e;font-size:21px}.inputbox #send{background:var(--lime);color:#1e2915;border-color:var(--lime)}
+#view{position:absolute;right:16px;top:20px;z-index:4;display:flex;align-items:center;gap:4px}#view button{background:#20221f;border:1px solid #393d36;border-radius:6px;padding:3px 9px;color:#d1d4cc;font-size:13px}#language{background:#20221f;color:var(--ink);border:1px solid #393d36;border-radius:6px;font-size:12px;padding:4px;max-width:95px}#language:focus-visible{outline:2px solid var(--lime)}#translate{font-size:12px;color:var(--lime);border:0;background:none;padding:4px 0;margin-left:12px}#zoom{font:11px monospace;color:var(--muted);min-width:32px;text-align:center}
+@media(max-width:460px){#brand-caption{display:none}#view{right:10px;gap:2px}#view button{padding:3px 6px}}
+@media(max-width:560px){#conversation{top:68px;padding:14px;max-height:calc(100% - 174px)}#conversation.active{left:14px;width:calc(100% - 28px)}#choices{grid-template-columns:1fr}.choice{padding:9px 12px}header{padding-left:16px}h1{margin:12px 0}.active #body{max-height:46vh;overflow:auto}}
+#forge-workspace.live,#forge-workspace:fullscreen,#forge-workspace.expanded{height:100dvh;max-height:none}
+#demo-production{margin:10px 0;color:var(--muted)}#demo-preview{color:var(--lime);text-underline-offset:3px}#reply{white-space:pre-wrap;overflow-wrap:anywhere;color:#d2d6ce;margin:14px 0 5px}#pending{max-width:100%;margin:0 0 6px;background:#22261f;border:1px solid var(--edge);border-radius:10px;padding:10px 12px}
+#pending p{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:80px;overflow:auto}#pending button,#cancel-edit{border:1px solid var(--edge);background:#30352c;color:var(--ink);border-radius:6px;padding:3px 11px;margin-right:6px;font-size:12px}#confirm-answer{color:var(--lime)!important}#cancel-edit{display:block;margin:0 auto 5px}#cancel-edit[hidden]{display:none}
+#review{border-top:1px solid var(--edge);margin-top:10px;padding-top:12px;font-size:13px}#review h2,#review h3{margin:4px 0 6px}#review h2{font-size:18px}#review h3{font-size:14px;margin-top:12px}#review p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}#review-scroll{overflow-x:auto}#review table{border-collapse:collapse;width:100%;font-size:12px;text-align:left}#review th,#review td{border-bottom:1px solid #363931;padding:4px 6px;vertical-align:top}#review .component{white-space:nowrap;text-align:center}#review .score-reason{color:var(--muted);font-size:11px}#review .score-notice{color:var(--muted)}
+#mix-panel{border:1px solid #42473e;border-radius:9px;padding:9px 12px;margin-bottom:12px;background:#20231e}
+#mix-bar,#mix-custom,#mix-chips{display:flex;align-items:center;gap:7px}#mix-bar{justify-content:space-between}#mix-hint{font-size:12px;color:var(--muted)}#mix-confirm{border:0;background:var(--lime);color:#16210d;padding:5px 10px;border-radius:6px;font-size:12px}#mix-confirm:disabled{cursor:default}
+#mix-chips{flex-wrap:wrap;margin-top:6px}#mix-chips:empty{margin:0}#mix-chips button{font-size:12px;border:1px solid #68785b;border-radius:99px;background:#323b2e;padding:2px 8px;color:#e3f0d9;max-width:100%;overflow-wrap:anywhere}
+#mix-custom{margin-top:7px}#mix-custom input{width:100%;min-width:0;background:#171a16;border:1px solid var(--edge);border-radius:5px;padding:3px 8px;color:var(--ink);font-size:12px}#mix-custom button{border:1px solid var(--edge);background:#2c302a;border-radius:5px;padding:3px 8px;white-space:nowrap;font-size:12px}
+.choice[aria-pressed]{position:relative;padding-right:27px}.choice[aria-pressed=true]{border-color:var(--lime);background:#2c3426}.choice[aria-pressed=true]::after{content:'✓';position:absolute;right:9px;top:8px;color:var(--lime)}#synthesis{font-size:14px;margin:12px 0 6px;color:#dceaca;white-space:pre-wrap;overflow-wrap:anywhere}
+#conversation.active.folded{width:max-content;max-width:calc(100% - 28px);border-radius:24px}
+#conversation.folded .partner button{color:var(--lime)}
+#review .score-toggle{display:block;margin:10px 0 4px;padding:5px 10px;background:var(--card);border:1px solid var(--edge);border-radius:6px;color:var(--lime)}
+#review[data-breakdown="closed"] :is(#review-scroll,.score-notice,.review-extra){display:none}
+.choice b[data-option-letter]::before{content:attr(data-option-letter) " · ";opacity:.72}
+</style>
+<section id="forge-workspace" aria-label="FORGE 创意路线板">
+
+
+<main id="surface" aria-label="无限画布"><div id="world"><svg id="wires" aria-hidden="true"></svg><div id="nodes"></div></div></main>
+<header><strong>FORGE</strong><span id="brand-caption">创意画布</span></header>
+<nav id="view" aria-label="画布视图"><select id="language" aria-label="语言"><option value="auto">自动</option><option value="zh-Hans" lang="zh-Hans">中文</option><option value="en" lang="en">English</option></select><button id="out" aria-label="缩小">−</button><span id="zoom">100%</span><button id="in" aria-label="放大">＋</button><button id="home" aria-label="回到路线板">归位</button><button type="button" id="fullscreen" hidden>⛶</button></nav>
+<section id="conversation" aria-label="画布对话"><div class="partner"><span class="spark" aria-hidden="true">✦</span><span id="partner-name">创意伙伴</span><button id="fold" type="button" aria-expanded="true">收起</button></div><div id="body"><p id="reply" hidden></p><p id="demo-production" hidden><a id="demo-preview" href="./demo-preview" target="_blank" rel="noopener"></a><br><small id="demo-counts"></small></p><p id="synthesis" aria-live="polite" hidden></p><h1 id="question" aria-live="polite">正在打开画布…</h1><section id="review" hidden aria-live="polite"></section><div id="mix-panel" hidden><div id="mix-bar"><span id="mix-hint"></span><button type="button" id="mix-confirm" disabled></button></div><div id="mix-chips" aria-live="polite"></div><div id="mix-custom"><input id="mix-input" type="text" autocomplete="off"><button id="mix-add" type="button"></button></div></div><div id="choices"></div><button type="button" id="more" hidden>↻ 再来几个</button><button id="translate" type="button" hidden></button><details id="history" hidden><summary id="history-title">之前的对话</summary><div id="messages"></div></details></div></section>
+<form id="composer"><p id="status" role="status"></p><div id="pending" hidden><p id="pending-answer"></p><button id="confirm-answer" type="button"></button><button id="revise-answer" type="button"></button></div><button type="button" id="cancel-edit" hidden></button><div class="inputbox"><button id="add" type="button" aria-label="添加画布参考图" title="添加画布参考图">＋</button><input id="files" type="file" accept="image/*" multiple hidden><textarea id="input" rows="1" aria-label="给创意伙伴留言" placeholder="说说你的想法，或贴入文案…"></textarea><button id="send" type="submit" aria-label="发送">↑</button></div></form>
+</section>
+<script type="application/json" id="forge-state">{"boardId":"forge","question":"你想做什么样的游戏？","options":[{"label":"暗黑奇幻","description":"危险的魔法世界，像《暗黑破坏神 IV》。"},{"label":"东方奇幻","description":"把神话与志怪化成可探索的世界，像《黑神话：悟空》。"},{"label":"赛博朋克","description":"在先进科技和街头生活的落差里寻找故事，像《赛博朋克 2077》。"},{"label":"太空科幻","description":"离开母星，在陌生星球之间探索，像《无人深空》。"}],"nodes":[],"messages":[]}</script>
+<script>
+(()=>{
+'use strict';
+/* forge-prepared-flow */
+const $ = id => document.getElementById(id);
+let state = {}, stateKey = '', storage = null, busy = false, closed = false;
+let layout = {positions:{}, references:[], view:{x:0,y:0,z:1}};
+let drag = null, statusTimer;
+const assets = new Map();
+const ui = {
+  en: {
+    workspace:'FORGE creative board', surface:'Infinite canvas', brand:'Creative canvas', view:'Canvas view',
+    language:'Language', auto:'Auto', out:'Zoom out', in:'Zoom in', fit:'Fit to board', home:'Fit',
+    conversation:'Canvas conversation', partner:'Creative partner', collapse:'Collapse', expand:'Conversation',
+    more:'More options', history:'Previous turns', input:'Message your creative partner',
+    placeholder:'Share an idea or paste your brief…', add:'Add reference images', send:'Send',
+    fallback:'Tell me more about your idea', you:'You', ref:'Reference', confirmed:'Confirmed', remove:'Remove', edit:'Edit',
+    local:'Reference added to this board', saveFail:'Your browser could not save this layout.',
+    memory:'The layout will stay available while this board is open.', thinking:'Your creative partner is thinking…',
+    sendFail:'Could not send. Please try again.', translate:'Translate board text', translating:'Translating this board…', saving:'Saving the language choice…', settings:'Save language choice', original:'Original text', full:'Fullscreen', exitFull:'Exit fullscreen',
+    mixHint:'Choose one or combine several', mixConfirm:'Confirm choices', mixCustom:'Your own option', mixAdd:'Add', mixRemove:'Remove', mixSelected:'Selected options',
+    mixMore:'More worlds · Dark fantasy, Eastern fantasy, wasteland', added:'Added to your choices. Confirm when ready.',
+    questionHint:'This preview can compare the descriptions on this board. Open-ended questions need a live board connection. Your question stays in the input.',
+    limit:'The next step needs a live board connection. Your work is saved here.', all:'Browse all options',
+    seen:'These are all the prepared options for this question. You can also enter your own answer.',
+    confirm:'Confirm this answer', confirmEdit:'Save this edit', revise:'Keep editing', cancelEdit:'Cancel node edit',
+    draft:'Use this as your answer?', draftEdit:'Replace the node text?', editing:'Edit the node text in the input below.',
+    menu:'Choose an action on the board to continue.', brief:'Project brief', review:'Project review', area:'Decision',
+    appeal:'Appeal /4', fitScore:'Fit /4', feas:'Feasibility /2', score:'Score', weakest:'First to test',
+    next:'Next step', suggestions:'Changes to try', confidence:'Confidence', projected:'Projected score', changed:'The board changed in another view. It has been refreshed; please review your choice.',
+    samePage:'Board updated.', fullFail:'Fullscreen is unavailable in this view.', inlineSaved:'Language updated on this board.'
+  },
+  'zh-Hans': {
+    workspace:'FORGE 创意路线板', surface:'无限画布', brand:'创意画布', view:'画布视图',
+    language:'语言', auto:'自动', out:'缩小', in:'放大', fit:'回到路线板', home:'归位',
+    conversation:'画布对话', partner:'创意伙伴', collapse:'收起', expand:'展开对话',
+    more:'再来几个', history:'之前的对话', input:'给创意伙伴留言',
+    placeholder:'说说你的想法，或贴入文案…', add:'添加画布参考图', send:'发送',
+    fallback:'继续说说你的想法', you:'你', ref:'参考图', confirmed:'已确认', remove:'移除', edit:'编辑',
+    local:'参考图已加入本地画布', saveFail:'浏览器未能保存本地布局。',
+    memory:'本机布局将在本次画布打开期间保留。', thinking:'创意伙伴正在思考…',
+    sendFail:'未能发送，请再试一次。', translate:'翻译画布内容', translating:'正在翻译这张画布…', saving:'正在保存语言选择…', settings:'保存语言选择', original:'原文', full:'全屏', exitFull:'退出全屏',
+    mixHint:'可以多选，也可以混搭', mixConfirm:'确认选择', mixCustom:'写一个自己的选项', mixAdd:'添加', mixRemove:'移除', mixSelected:'已选选项',
+    mixMore:'更多题材 · 暗黑奇幻、东方奇幻、灾后废土', added:'已加入待选组合，选好后点「确认选择」。',
+    questionHint:'你可以在这张预览画布里比较各选项的说明。开放式追问需要连接实时模型；你的问题保留在输入框内。',
+    limit:'这个步骤需要连接实时模型。已有选择保留在画布里。', all:'查看全部选项',
+    seen:'这是这道题目前整理的全部选项。你也可以直接写自己的答案。',
+    confirm:'确认这个答案', confirmEdit:'保存这次修改', revise:'继续编辑', cancelEdit:'取消编辑节点',
+    draft:'把它作为这道题的答案？', draftEdit:'用这段文字替换节点？', editing:'在下方输入框修改这个节点的文字。',
+    menu:'请在画布中选择下一步操作。', brief:'项目简报', review:'项目评估', area:'决策项',
+    appeal:'吸引力 /4', fitScore:'匹配度 /4', feas:'可行性 /2', score:'评分', weakest:'优先验证', next:'下一步',
+    suggestions:'可尝试的调整', confidence:'依据强度', projected:'预计总分', changed:'这张画布已在别处更新，已同步。请查看新内容再选择。',
+    samePage:'画布已更新。', fullFail:'当前视图不支持全屏。', inlineSaved:'已更新这张画布的语言。'
+  }
+};
+const starterText = [
+  ['你想做什么样的游戏？','What kind of game would you like to make?'],
+  ['你想做一个什么样的游戏？','What kind of game would you like to make?'],
+  ['你想做什么风格的游戏？','What kind of game world would you like to create?'],
+  ['暗黑奇幻','Dark fantasy'],['危险的魔法世界，像《暗黑破坏神 IV》。','A dangerous world of magic, like Diablo IV.'],
+  ['东方奇幻','Eastern fantasy'],['把神话与志怪化成可探索的世界，像《黑神话：悟空》。','Explore myths and strange tales, like Black Myth: Wukong.'],
+  ['赛博朋克','Cyberpunk'],['在先进科技和街头生活的落差里寻找故事，像《赛博朋克 2077》。','Explore the gap between high tech and street life, like Cyberpunk 2077.'],
+  ['太空科幻','Space science fiction'],['离开母星，在陌生星球之间探索，像《无人深空》。','Leave your home planet and explore unfamiliar worlds, like No Man’s Sky.'],
+  ['科幻探索','Sci-fi exploration'],['像《星际拓荒》，去陌生星球调查遗迹，弄懂这个世界。','Like Outer Wilds, investigate ruins on unfamiliar planets to understand the world.'],
+  ['都市怪谈','Urban mystery'],['像《控制》，在一栋熟悉的大楼里追查反常现象。','Like Control, investigate strange events inside a familiar building.'],
+  ['奇幻生活','Fantasy life sim'],['像《星露谷物语》，在小镇经营自己的地方，慢慢认识居民。','Like Stardew Valley, build a life in a small town and get to know its residents.']
+];
+const builtins = {en:new Map(starterText), 'zh-Hans':new Map(starterText.map(([zh,en])=>[en,zh]))};
+const validPref = value => ['auto','zh-Hans','en'].includes(value);
+const languageOf = value => /^zh(?:[-_]|$)/i.test(value || '') ? 'zh-Hans' : /^en(?:[-_]|$)/i.test(value || '') ? 'en' : null;
+let preference='auto', locale='zh-Hans', untranslated=new Set(), statusCode='';
+let live=false, retry=null, pending=null, seedKey='', events=[], draftNodeId=null;
+let mix={key:'',parts:[]};
+let wasResult=false, scoreDetails=false;
+const t = key => ui[locale][key];
+function preferenceKey(){return 'forge.language.' + String(state.boardId || state.threadId || 'forge');}
+function applyPreference(){
+  locale = preference==='auto'
+    ? languageOf(state.hostLocaleHint) || languageOf(window.openai?.locale) || languageOf(navigator.language) || languageOf(state.resolvedLocale) || languageOf(state.contentLocale) || 'en'
+    : preference;
+  $('forge-workspace').lang=locale;
+  $('language').value=preference;
+  $('language').options[0].textContent=t('auto');
+  for(const [id,key] of Object.entries({'forge-workspace':'workspace',surface:'surface',view:'view',language:'language',out:'out',in:'in',home:'fit',conversation:'conversation',input:'input',send:'send',add:'add'})){
+    $(id).setAttribute('aria-label',t(key));
+  }
+  for(const [id,key] of Object.entries({'brand-caption':'brand','partner-name':'partner','history-title':'history',home:'home',translate:'translate','revise-answer':'revise','cancel-edit':'cancelEdit'})){
+    $(id).textContent=t(key);
+  }
+  $('more').textContent=!live && !(state.optionBatches||[]).length ? t('all') : '↻ '+t('more');
+  renderPending();
+  $('mix-hint').textContent=t('mixHint');$('mix-add').textContent=t('mixAdd');
+  $('mix-input').placeholder=t('mixCustom');$('mix-input').setAttribute('aria-label',t('mixCustom'));
+  $('mix-chips').setAttribute('aria-label',t('mixSelected'));
+  $('input').placeholder=t('placeholder');$('add').title=t('add');
+  refreshFullscreen();
+  if(statusCode) $('status').textContent=t(statusCode);
+}
+function displayText(source){
+  if(typeof source !== 'string' || !source) return source;
+  const saved=state.translations?.[locale];
+  if(saved && Object.hasOwn(saved,source) && typeof saved[source] === 'string' && saved[source])return saved[source];
+  const known=builtins[locale].get(source);
+  if(known) return known;
+  if(builtins[locale==='en'?'zh-Hans':'en'].has(source)) return source;
+  const sourceLocale=languageOf(state.contentLocale) || (/[\u3400-\u9fff]/u.test(source)?'zh-Hans':'en');
+  if(sourceLocale!==locale)untranslated.add(source);
+  return source;
+}
+function showTranslate(){
+  $('translate').hidden=!untranslated.size;
+  $('translate').disabled=busy;
+}
+function renderAll(){
+  untranslated.clear();
+  const result=Boolean(!state.workFocus && state.review && state.nodes?.length && ['result','complete'].includes(state.preparedStage));
+  const enteringResult=result && !wasResult;
+  wasResult=result;
+  if(enteringResult){closed=true;scoreDetails=false;}
+  applyPreference();renderPrompt();renderReview();renderBoard();showTranslate();
+  if(enteringResult)fitBoard();
+}
+
+const make = (tag, text, className) => {
+  const el = document.createElement(tag);
+  if (text != null) el.textContent = text;
+  if (className) el.className = className;
+  return el;
+};
+function feedback(key, error = false){
+  statusCode = key;
+  const text = t(key) || key;
+  clearTimeout(statusTimer);
+  $('status').textContent = text;
+  $('status').classList.toggle('error',error);
+  if (text && !error) statusTimer = setTimeout(() => { if (!busy){$('status').textContent = '';statusCode='';} },4000);
+}
+function lock(value){
+  busy = value;
+  $('mix-confirm').disabled=value || !mix.parts.length;
+  for (const control of document.querySelectorAll('.choice,#send,#more,#translate,#language,#mix-add,#mix-input,#mix-chips button,.edit')) control.disabled = value;
+}
+function storeBoard(values){
+  if (!storage || !stateKey) return;
+  const tx = storage.transaction('boards','readwrite');
+  tx.objectStore('boards').put(values || layout,stateKey);
+  tx.onerror = () => feedback('saveFail',true);
+}
+async function initStorage(key){
+  if (stateKey === key) return;
+  stateKey = key;
+  if (!storage){
+    storage = await new Promise((resolve,reject) => {
+      const open = indexedDB.open('forge-creative-boards',1);
+      open.onupgradeneeded = () => open.result.createObjectStore('boards');
+      open.onsuccess = () => resolve(open.result);
+      open.onerror = () => reject(open.error);
+    });
+  }
+  const saved = await new Promise((resolve,reject) => {
+    const req = storage.transaction('boards').objectStore('boards').get(key);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+  if (saved) layout = saved;
+}
+function showConversation(){
+  $('conversation').classList.toggle('active',Boolean(state.nodes?.length || layout.references.length));
+  $('conversation').classList.toggle('folded',closed);
+  $('fold').textContent = closed ? t('expand') : t('collapse');
+  if(closed && wasResult){
+    $('partner-name').textContent=t('review')+' · '+(state.review.total ?? '—')+'/100';
+    $('fold').textContent=locale==='en'?'View & continue':'查看并继续';
+  }else $('partner-name').textContent=t('partner');
+  $('fold').setAttribute('aria-expanded',String(!closed));
+}
+function refreshFullscreen(){
+  const host=window.openai;
+  const webAllowed=Boolean(document.fullscreenEnabled && $('forge-workspace').requestFullscreen);
+  const available=webAllowed || typeof host?.requestDisplayMode==='function';
+  const expanded=Boolean(document.fullscreenElement || host?.displayMode==='fullscreen');
+  $('fullscreen').hidden=!available;
+  $('fullscreen').setAttribute('aria-label',t(expanded?'exitFull':'full'));
+  $('fullscreen').title=t(expanded?'exitFull':'full');
+  $('forge-workspace').classList.toggle('expanded',expanded);
+}
+$('fullscreen').onclick=async()=>{
+  try{
+    if(typeof window.openai?.requestDisplayMode==='function'){
+      await window.openai.requestDisplayMode({mode:window.openai.displayMode==='fullscreen'?'inline':'fullscreen'});
+    }else if(document.fullscreenElement)await document.exitFullscreen();
+    else await $('forge-workspace').requestFullscreen();
+    refreshFullscreen();
+  }catch{feedback('fullFail',true);}
+};
+document.addEventListener('fullscreenchange',refreshFullscreen);
+window.addEventListener?.('openai:set_globals',refreshFullscreen);
+function mixStage(){
+  if(state.workFocus)return '';
+  const stage=state.preparedStage || (/你想做.*游戏|what kind of game/i.test(state.question)?'direction':'');
+  return ['direction','art','gameplay','camera'].includes(stage)?stage:'';
+}
+function mixStorageKey(){return 'forge.pending.choices.'+(state.boardId || state.threadId || 'forge');}
+function hydrateMix(){
+  const stage=mixStage();
+  const key=stage?JSON.stringify([state.boardId || '',stage,state.revisingStage || '',state.answers || {}]):'';
+  if(mix.key===key)return;
+  const previousKey=mix.key;
+  if(previousKey && stage!==JSON.parse(previousKey)[1]){
+    try{
+      const stored=JSON.parse(localStorage.getItem(mixStorageKey()));
+      if(stored?.key===previousKey)localStorage.removeItem(mixStorageKey());
+    }catch{}
+  }
+  let saved;
+  try{saved=JSON.parse(localStorage.getItem(mixStorageKey()));}catch{}
+  if(saved?.key!==key)saved=window.openai?.widgetState?.pendingChoices;
+  const previous=state.revisingStage===stage && stage ? (state.answerParts?.[stage] || [state.answers?.[stage]]) : [];
+  const parts=saved?.key===key && Array.isArray(saved.parts)?saved.parts:previous.filter(Boolean).map(label=>({label,custom:false}));
+  mix={key,parts:stage?parts.filter(x=>x && typeof x.label==='string' && x.label.trim()):[]};
+  $('mix-input').value='';
+}
+function persistMix(){
+  try{localStorage.setItem(mixStorageKey(),JSON.stringify(mix));}catch{}
+  saveFlow();
+}
+function updateMix(){
+  $('mix-panel').hidden=!mixStage();
+  $('mix-confirm').textContent=t('mixConfirm')+(mix.parts.length?' ('+mix.parts.length+')':'');
+  $('mix-confirm').disabled=busy || !mix.parts.length;
+  $('mix-chips').replaceChildren();
+  for(const part of mix.parts){
+    const label=part.custom?part.label:displayText(part.label);
+    const chip=make('button',label+' ×');chip.type='button';chip.disabled=busy;
+    chip.setAttribute('aria-label',t('mixRemove')+' '+label);
+    chip.onclick=()=>{
+      toggleMix(part.label,part.custom);
+      ($('mix-chips').children[0] || $('mix-input')).focus();
+    };
+    $('mix-chips').append(chip);
+  }
+  for(const button of $('choices').children){
+    if(button.dataset.mixLabel!==undefined)button.setAttribute('aria-pressed',String(mix.parts.some(p=>p.label===button.dataset.mixLabel)));
+  }
+}
+function toggleMix(label,custom=false,addOnly=false){
+  if(busy || !mixStage() || !label?.trim())return;
+  const i=mix.parts.findIndex(p=>p.label===label);
+  if(i<0)mix.parts.push({label,custom});
+  else if(!addOnly)mix.parts.splice(i,1);
+  persistMix();updateMix();
+}
+function addCustomChoice(){
+  const input=$('mix-input').value.trim();
+  if(!input)return;
+  const known=(state.options || []).find(opt=>{
+    const label=opt.label || opt;
+    return displayText(label).toLowerCase()===input.toLowerCase() || label===input;
+  });
+  toggleMix(known?(known.label || known):input,!known,true);
+  $('mix-input').value='';$('mix-input').focus();
+}
+$('mix-add').onclick=addCustomChoice;
+$('mix-input').onkeydown=e=>{
+  if(e.key==='Enter' && !e.isComposing && e.keyCode!==229){e.preventDefault();addCustomChoice();}
+};
+$('mix-confirm').onclick=async()=>{
+  if(!mix.parts.length || busy)return;
+  const parts=mix.parts.map(p=>p.label);
+  const customSelections=mix.parts.filter(p=>p.custom).map(p=>p.label);
+  const label=parts.join(' ＋ ');
+  const shown=mix.parts.map(p=>p.custom?p.label:displayText(p.label)).join(' ＋ ');
+  await submitTurn(shown,{action:'select',selection:label,label,selections:parts,customSelections});
+};
+function renderPrompt(){
+  hydrateMix();
+  const stage=mixStage();
+  $('question').textContent = displayText(state.question) || t('fallback');
+  $('choices').replaceChildren();
+  for (const [i,opt] of (state.options || []).entries()){
+    const label = typeof opt === 'string' ? opt : opt.label;
+    const visibleLabel = displayText(label);
+    const button = make('button',null,'choice');
+    const heading=make('b',visibleLabel);
+    if(stage && i<26)heading.dataset.optionLetter=String.fromCharCode(65+i);
+    button.append(heading);
+    if (opt.description) button.append(make('small',displayText(opt.description)));
+    button.disabled = busy;
+    if(stage){
+      button.dataset.mixLabel=label;button.type='button';
+      button.onclick=()=>toggleMix(label);
+    }else button.onclick=()=>submitTurn(visibleLabel,{action:'select',selection:opt.id || label,label});
+    $('choices').append(button);
+  }
+  updateMix();
+  const classics=['暗黑奇幻','东方奇幻','灾后废土'];
+  const hasClassic=state.options?.some(o=>classics.includes(o.label || o));
+  if(stage==='direction' && !hasClassic && !state.presentedOptions?.length && !state.shownOptions?.length && !state.browsing && (live || state.optionBatches?.flat().some(o=>classics.includes(o.label || o)))){
+    $('more').textContent=t('mixMore');
+  }
+  $('synthesis').textContent=displayText(state.creativeSynthesis) || '';
+  $('synthesis').hidden=!state.creativeSynthesis;
+  $('more').hidden = !state.options?.length || (!live && (state.browsing || menuStage()));
+  const messages = (state.messages || []).filter(m => typeof m === 'string' || m.text || m.content);
+  const last=messages.at(-1);
+  const reply=last?.role==='assistant' && (last.text || last.content);
+  const showReply=reply && reply.trim()!==state.question.trim() && (!state.creativeSynthesis || displayText(reply).trim()!==$('synthesis').textContent.trim());
+  $('reply').hidden=!showReply;
+  $('reply').textContent=showReply ? displayText(reply) : '';
+  const plan=state.demoProduction;
+  $('demo-production').hidden=!(live && plan);
+  if (live && plan) {
+    const byKind=plan.budget?.byKind ?? {};
+    $('demo-preview').textContent=locale==='en'?'Open the level preview':'打开关卡白盒预览';
+    $('demo-counts').textContent=locale==='en'
+      ? `${plan.status==='accepted'?'Accepted':'Draft'}: ${plan.interactionCount} interactions · ${byKind['2d'] ?? 0} 2D sets · ${byKind['3d'] ?? 0} 3D sets`
+      : `${plan.status==='accepted'?'已确认':'提案'} · ${plan.interactionCount} 个互动点 · 2D ${byKind['2d'] ?? 0} 套 · 3D ${byKind['3d'] ?? 0} 套`;
+  }
+
+  $('history').hidden = !messages.length;
+  $('messages').replaceChildren(...messages.map(m => make('p',typeof m === 'string' ? m : (m.role === 'user' ? t('you')+' · '+(m.text || m.content) : 'FORGE · '+displayText(m.text || m.content)))));
+  showConversation();
+}
+function renderReview(){
+  const section=$('review');
+  section.replaceChildren();
+  if(state.workFocus){section.hidden=true;return;}
+  let review=state.review;
+  if(review && state.answers && typeof computeForgeReview==='function' && state.contentLocale!==locale){
+    const localized=computeForgeReview({...state,resolvedLocale:locale});
+    if(localized.total===review.total && localized.rows.every(row=>review.rows.some(old=>old.axis===row.axis && old.total===row.total))){
+      review={...localized,summary:review.summary,analysis:review.analysis};
+    }
+  }
+  const brief=review?.summary || state.briefSummary;
+  section.hidden=!review && !brief;
+  if(section.hidden)return;
+  section.append(make('h2',t(review?'review':'brief')));
+  if(brief)section.append(make('p',displayText(brief)));
+  if(!review || !Array.isArray(review.rows))return;
+  section.append(make('h3',t('score')+' · '+(review.total ?? '—')+'/100'));
+  const toggle=make('button',null,'score-toggle');
+  toggle.type='button';
+  function showScoreDetails(){
+    section.dataset.breakdown=scoreDetails?'open':'closed';
+    toggle.setAttribute('aria-expanded',String(scoreDetails));
+    toggle.textContent=locale==='en'?(scoreDetails?'Hide score breakdown':'See score breakdown'):(scoreDetails?'收起评分明细':'查看各项分数和理由');
+  }
+  toggle.setAttribute('aria-controls','review-scroll');
+  toggle.onclick=()=>{scoreDetails=!scoreDetails;showScoreDetails();};
+  showScoreDetails();section.append(toggle);
+  if(review.notice)section.append(make('p',displayText(review.notice),'score-notice'));
+  const scroller=make('div');scroller.id='review-scroll';
+  const table=make('table'), head=make('thead'), headings=make('tr'), body=make('tbody');
+  for(const key of ['area','appeal','fitScore','feas','score']){
+    const th=make('th',t(key));th.scope='col';headings.append(th);
+  }
+  head.append(headings);table.append(head);
+  for(const row of review.rows){
+    const r=make('tr');
+    const label=make('th',displayText(row.dimension));label.scope='row';
+    r.append(label,...[row.appeal,row.fit,row.feasibility,row.total].map(n=>make('td',String(n),'component')));
+    body.append(r);
+    const note=make('tr'), cell=make('td',null,'score-reason');
+    cell.colSpan=5;
+    cell.textContent=[displayText(row.choice),displayText(row.reason),row.confidence?t('confidence')+' · '+displayText(row.confidence):''].filter(Boolean).join(' · ');
+    note.append(cell);body.append(note);
+  }
+  table.append(body);scroller.append(table);section.append(scroller);
+  const weak=review.rows.find(r=>r.axis===review.weakest);
+  if(weak)section.append(make('h3',t('weakest')+' · '+displayText(weak.dimension)));
+  if(review.nextStep)section.append(make('p',displayText(review.nextStep)));
+  if(review.suggestions?.length){
+    section.append(make('h3',t('suggestions'),'review-extra'));
+    const list=make('ul',null,'review-extra');
+    for(const item of review.suggestions){
+      const line=[item.choice,item.tradeoff || item.reason].filter(Boolean).map(displayText);
+      if(Number.isFinite(item.projectedScore))line.push(t('projected')+' '+item.projectedScore+'/100');
+      list.append(make('li',line.join(' · ')));
+    }
+    section.append(list);
+  }
+  if(review.analysis && $('reply').textContent!==review.analysis)section.append(make('p',displayText(review.analysis),'review-extra'));
+}
+function layoutPoint(node,index){
+  if(layout.positions[node.id])return layout.positions[node.id];
+  const width=$('surface').clientWidth || innerWidth;
+  const columns=width<650?2:3, row=Math.floor(index/columns);
+  const col=row%2?columns-1-index%columns:index%columns;
+  return {x:Math.min(width*.49,470)+col*270,y:115+row*170};
+}
+function applyView(){
+  const {x,y,z} = layout.view;
+  $('world').style.transform = 'translate('+x+'px,'+y+'px) scale('+z+')';
+  $('surface').style.backgroundPosition = x+'px '+y+'px';
+  $('surface').style.backgroundSize = 26*z+'px '+26*z+'px';
+  $('zoom').textContent = Math.round(z*100)+'%';
+}
+function drawWires(){
+  const cards = new Map([...$('nodes').children].map(el => [el.dataset.id,el]));
+  $('wires').replaceChildren();
+  for (const n of [...(state.nodes||[]),...layout.references]){
+    const a = cards.get(String(n.parent)), b = cards.get(String(n.id));
+    if (!a || !b) continue;
+    const ax=a.offsetLeft+a.offsetWidth/2, ay=a.offsetTop+a.offsetHeight/2;
+    const bx=b.offsetLeft+b.offsetWidth/2, by=b.offsetTop+b.offsetHeight/2;
+    const horizontal=Math.abs(bx-ax)>Math.abs(by-ay);
+    const dx=horizontal?Math.sign(bx-ax):0, dy=horizontal?0:Math.sign(by-ay);
+    const x1=ax+dx*a.offsetWidth/2, y1=ay+dy*a.offsetHeight/2;
+    const x2=bx-dx*b.offsetWidth/2, y2=by-dy*b.offsetHeight/2;
+    const bend=Math.max(16,Math.abs(horizontal?x2-x1:y2-y1)*.45);
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d','M '+x1+' '+y1+' C '+(x1+dx*bend)+' '+(y1+dy*bend)+' '+(x2-dx*bend)+' '+(y2-dy*bend)+' '+x2+' '+y2);
+    $('wires').append(path);
+  }
+}
+const stageLabels={
+  'zh-Hans':{direction:'世界观',art:'美术风格',gameplay:'核心玩法',camera:'镜头视角',platform:'平台',audience:'目标观众',goal:'项目目标',deliverable:'首个作品',check:'验收方式'},
+  en:{direction:'World',art:'Art direction',gameplay:'Gameplay',camera:'Camera',platform:'Platform',audience:'Audience',goal:'Project goal',deliverable:'First deliverable',check:'Acceptance check'}
+};
+function renderBoard(){
+  $('nodes').replaceChildren();
+  [...(state.nodes||[]),...layout.references].forEach((n,i)=>{
+    const localRef = Boolean(n.blob);
+    const card = make('article',null,'node'+(localRef?' reference':''));
+    const pos = layoutPoint(n,i);
+    card.dataset.id = String(n.id);
+    card.style.left = pos.x+'px'; card.style.top = pos.y+'px';
+    const head = make('div',null,'node-head');
+    head.append(make('span',localRef?t('ref'):((n.author==='user'?n.title:displayText(n.title)) || stageLabels[locale][n.stage] || t('confirmed'))));
+    const edit = make('button',localRef?t('remove'):t('edit'),'edit');
+    edit.disabled=busy;
+    edit.onclick = () => {
+      if (localRef){
+        layout.references = layout.references.filter(ref=>ref.id!==n.id);
+        delete layout.positions[n.id];
+        if (assets.has(n.id)) URL.revokeObjectURL(assets.get(n.id));
+        assets.delete(n.id);storeBoard();renderBoard();showConversation();return;
+      }
+      draftNodeId=n.id;
+      pending=null;renderPending();
+      $('input').value=n.text;feedback('editing');
+      $('input').focus();
+    };
+    head.append(edit);card.append(head);
+    if (localRef){
+      if (!assets.has(n.id)) assets.set(n.id,URL.createObjectURL(n.blob));
+      const img = make('img');img.src=assets.get(n.id);img.alt=n.text;img.draggable=false;
+      img.onload=drawWires;card.append(img);
+    }
+    const shownText = localRef || n.author==='user' ? n.text : displayText(n.text);
+    card.append(make('p',shownText));
+    if(shownText!==n.text){
+      const original=make('details');
+      original.append(make('summary',t('original')),make('p',n.text));
+      card.append(original);
+    }
+    $('nodes').append(card);
+  });
+  applyView();drawWires();
+}
+function zoom(factor,cx=innerWidth/2,cy=innerHeight/2){
+  const view=layout.view, next=Math.max(.25,Math.min(2.5,view.z*factor));
+  view.x=cx-(cx-view.x)*next/view.z;view.y=cy-(cy-view.y)*next/view.z;view.z=next;
+  applyView();storeBoard();
+}
+$('surface').onpointerdown = e => {
+  if(e.button!==0 || e.target.closest('button')) return;
+  const card=e.target.closest('.node');
+  if(card && !e.target.closest('.node-head')) return;
+  drag={id:e.pointerId,card,x:e.clientX,y:e.clientY,baseX:card?card.offsetLeft:layout.view.x,baseY:card?card.offsetTop:layout.view.y};
+  $('surface').setPointerCapture(e.pointerId);$('surface').classList.add('grabbing');
+};
+$('surface').onpointermove=e=>{
+  if(!drag || e.pointerId!==drag.id) return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(drag.card){
+    const pos={x:drag.baseX+dx/layout.view.z,y:drag.baseY+dy/layout.view.z};
+    layout.positions[drag.card.dataset.id]=pos;
+    drag.card.style.left=pos.x+'px';drag.card.style.top=pos.y+'px';drawWires();
+  } else {layout.view.x=drag.baseX+dx;layout.view.y=drag.baseY+dy;applyView();}
+};
+$('surface').onpointerup=$('surface').onpointercancel=e=>{
+  if(drag && e.pointerId===drag.id){drag=null;$('surface').classList.remove('grabbing');storeBoard();}
+};
+$('surface').addEventListener('wheel',e=>{
+  e.preventDefault();zoom(e.deltaY<0?1.09:1/1.09,e.clientX,e.clientY);
+},{passive:false});
+$('out').onclick=()=>zoom(.8);$('in').onclick=()=>zoom(1.25);
+function fitBoard(){
+  const cards=[...$('nodes').children];
+  if (!cards.length) layout.view={x:0,y:0,z:1};
+  else{
+    closed=true;showConversation();
+    const left=Math.min(...cards.map(c=>c.offsetLeft)),right=Math.max(...cards.map(c=>c.offsetLeft+c.offsetWidth));
+    const top=Math.min(...cards.map(c=>c.offsetTop)),bottom=Math.max(...cards.map(c=>c.offsetTop+c.offsetHeight));
+    const surface=$('surface'), width=surface.clientWidth || innerWidth, height=surface.clientHeight || innerHeight;
+    const room=Math.max(64,height-238);
+    if(!(right>left && bottom>top))return;
+    const z=Math.max(.12,Math.min(1,(width-32)/(right-left),room/(bottom-top)));
+    layout.view={x:(width-(right-left)*z)/2-left*z,y:126+(room-(bottom-top)*z)/2-top*z,z};
+  }
+  applyView();storeBoard();
+}
+$('home').onclick=fitBoard;
+$('fold').onclick=()=>{closed=!closed;showConversation();};
+async function addRefs(files,px,py){
+  if (!stateKey) return;
+  let offset=0;
+  for (const file of files){
+    if (!file.type.startsWith('image/')) continue;
+    const id='ref-'+crypto.randomUUID();
+    layout.references.push({id,text:file.name,blob:file,parent:state.nodes?.at(-1)?.id});
+    layout.positions[id]={x:(px-layout.view.x)/layout.view.z+offset,y:(py-layout.view.y)/layout.view.z+offset};
+    offset+=35;
+  }
+  if(offset){storeBoard();renderBoard();closed=true;showConversation();feedback('local');}
+}
+$('add').onclick=()=>$('files').click();
+$('files').onchange=()=>{addRefs($('files').files,innerWidth*.5,innerHeight*.35);$('files').value='';};
+document.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault();});
+document.addEventListener('drop',e=>{
+  if(e.dataTransfer.files.length){e.preventDefault();addRefs(e.dataTransfer.files,e.clientX,e.clientY);}
+});
+// Save the user's actions, not the prepared choice tree. A changed source snapshot starts a new replay.
+function widgetKey(source){
+  let hash=2166136261;
+  for(let i=0;i<source.length;i++)hash=Math.imul(hash ^ source.charCodeAt(i),16777619);
+  return 'forge.flow.'+(state.boardId || 'forge')+'.'+(hash>>>0).toString(36);
+}
+function saveFlow(){
+  if(live)return;
+  const saved={key:seedKey,events,preference,pendingChoices:mix};
+  try{localStorage.setItem(seedKey,JSON.stringify(saved));}catch{}
+  try{Promise.resolve(window.openai?.setWidgetState?.(saved)).catch(()=>{});}catch{}
+}
+function mergeTranslations(before,after){
+  const result={};
+  for(const lang of new Set([...Object.keys(before||{}),...Object.keys(after||{})])){
+    result[lang]={...before?.[lang],...after?.[lang]};
+  }
+  return result;
+}
+function menuStage(){
+  return ['reviewBrief','result','revise','complete'].includes(state.preparedStage);
+}
+function canAcceptCustom(){
+  return !menuStage() && (Boolean(state.preparedStage) || /你想做.*游戏|what kind of game/i.test(state.question));
+}
+function appendOptions(seen, options){
+  const merged=new Map();
+  for(const opt of [...(seen||[]),...(options||[])]){
+    const label=typeof opt==='string'?opt:opt.label;
+    merged.set(label,opt);
+  }
+  return [...merged.values()];
+}
+function advance(event){
+  if(event.type==='more'){
+    const [next,...rest]=state.optionBatches || [];
+    const options=Array.isArray(next)?next:next?.options;
+    const seen=appendOptions(state.presentedOptions,state.options);
+    if(!options?.length){
+      if(state.browsing || !seen.length || menuStage())return false;
+      state={...state,browsing:true,options:seen,presentedOptions:seen};return true;
+    }
+    state={...state,options,optionBatches:rest,presentedOptions:seen};
+    return true;
+  }
+  if(!['select','custom','edit'].includes(event.type) || typeof event.label!=='string')return false;
+  if(event.type==='select' && !event.parts?.length && !state.options.some(opt=>(typeof opt==='string'?opt:opt.label)===event.label))return false;
+  if(event.type==='custom' && !canAcceptCustom())return false;
+  const old=event.type==='edit'?state.nodes.find(n=>n.id===event.nodeId):null;
+  if(event.type==='edit' && !old)return false;
+  if(old && !old.stage){
+    state={...state,nodes:state.nodes.map(n=>n===old?{...n,text:event.label,author:'user'}:n)};
+    return true;
+  }
+  const base=old?{...state,preparedStage:old.stage,revisingStage:old.stage}:state;
+  const preset=event.type==='select' && Object.hasOwn(state.nextByLabel||{},event.label) ? state.nextByLabel[event.label]:null;
+  const next=preset || (typeof preparedForgeStep==='function'?preparedForgeStep({...base,resolvedLocale:locale},event.label,event.parts):null);
+  if(!next || typeof next.question!=='string' || !Array.isArray(next.options))return false;
+  const stage=Object.hasOwn(next,'decisionStage')?next.decisionStage:(base.preparedStage || 'direction');
+  const nodes=[...state.nodes];
+  if(stage){
+    const i=old?nodes.indexOf(old):nodes.findIndex(n=>n.stage===stage);
+    const updated={stage,text:next.answers?.[stage] || event.label,author:event.type==='select' && !event.customParts?.length?'assistant':'user'};
+    if(next.answerParts?.[stage] || event.parts)updated.parts=next.answerParts?.[stage] || event.parts;
+    if(i<0)nodes.push({...updated,id:event.nodeId,parent:nodes.at(-1)?.id ?? null});
+    else nodes[i]={...nodes[i],...updated};
+  }
+  const translations=mergeTranslations(state.translations,next.translations);
+  const messages=[...(state.messages||[]),{role:'assistant',text:state.question},{role:'user',text:event.label}];
+  state={...state,browsing:false,presentedOptions:[],optionBatches:[],nextByLabel:{},creativeSynthesis:'',...next,translations,messages,nodes};
+  return true;
+}
+function restoreFlow(){
+  let saved;
+  try{saved=JSON.parse(localStorage.getItem(seedKey));}catch{}
+  if(!saved || saved.key!==seedKey)saved=window.openai?.widgetState;
+  if(saved?.key!==seedKey || !Array.isArray(saved.events))return;
+  for(const event of saved.events){
+    if(!event)break;
+    if(!advance(event)){
+      const legacy=event.type==='select' && state.preparedStage==='platform' && ['核心场景草图','角色动作草图','空间白盒'].includes(event.label);
+      if(!legacy)break;
+      state={...state,answers:{...state.answers,deliverable:event.label},nodes:[...state.nodes,{id:event.nodeId,stage:'deliverable',text:event.label,parent:state.nodes.at(-1)?.id || null,author:'user'}]};
+    }
+    events.push(event);
+  }
+  if(validPref(saved.preference))preference=saved.preference;
+}
+function renderPending(){
+  $('pending').hidden=!pending;
+  $('cancel-edit').hidden=draftNodeId===null;
+  if(!pending)return;
+  const edit=pending.type==='edit';
+  $('pending-answer').textContent=t(edit?'draftEdit':'draft')+' '+pending.label;
+  $('confirm-answer').textContent=t(edit?'confirmEdit':'confirm');
+}
+function record(event){
+  if(!advance(event))return false;
+  events.push(event);saveFlow();closed=false;
+  return true;
+}
+$('confirm-answer').onclick=()=>{
+  if(!pending || busy)return;
+  const event=pending;
+  if($('input').value.trim()!==event.label){pending=null;renderPending();$('input').focus();return;}
+  if(!record(event)){feedback('limit',true);return;}
+  pending=null;draftNodeId=null;$('input').value='';
+  renderAll();feedback('samePage');
+};
+$('revise-answer').onclick=()=>{pending=null;renderPending();$('input').focus();};
+$('cancel-edit').onclick=()=>{pending=null;draftNodeId=null;$('input').value='';renderPending();};
+$('input').oninput=()=>{if(pending){pending=null;renderPending();}};
+function uuid(){
+  return crypto.randomUUID();
+}
+function installServerState(next){
+  if(!next || next.boardId!==state.boardId || typeof next.question!=='string' || !Array.isArray(next.nodes) || !Array.isArray(next.options))throw new Error('Invalid board state');
+  state={...next,transport:'codex-local'};
+  if(validPref(next.projectLanguagePreference || next.languagePreference))preference=next.projectLanguagePreference || next.languagePreference;
+  closed=false;
+  renderAll();
+}
+/* forge-live-start */
+async function sendLive(input,details){
+  const payload={text:input,action:details.action || 'message',languagePreference:preference,resolvedLocale:locale,revision:state.revision??0};
+  if(details.selection!==undefined)payload.selection=details.selection;
+  if(details.selections)payload.selections=details.selections;
+  if(details.customSelections?.length)payload.customSelections=details.customSelections;
+  if(details.nodeId!==undefined)payload.nodeId=details.nodeId;
+  if(details.action==='translate')payload.missing=[...untranslated];
+  if(details.preferenceChanged)payload.preferenceChanged=true;
+  const key=JSON.stringify(payload);
+  const requestId=retry?.key===key?retry.id:uuid();
+  retry={key,id:requestId};
+  const response=await fetch('./turn',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,requestId})});
+  if(response.status===409){
+    const fresh=await fetch('./state',{cache:'no-store'});
+    if(fresh.ok)installServerState((await fresh.json()).state);
+    retry=null;feedback('changed',true);return;
+  }
+  if(!response.ok)throw new Error('Board turn failed');
+  const result=await response.json();
+  installServerState(result.state);
+  retry=null;
+  if(details.typed && $('input').value.trim()===input){$('input').value='';draftNodeId=null;renderPending();}
+  feedback('samePage');
+}
+/* forge-live-end */
+async function launch(){
+  const source=$('forge-state').textContent;
+  state=JSON.parse(source);
+  live=state.transport==='codex-local' && /^https?:$/.test(location.protocol);
+  $('forge-workspace').classList.toggle('live',live);
+  if(live && document.body)document.body.style.margin='0';
+  preference=validPref(state.languagePreference)?state.languagePreference:'auto';
+  if(!live){
+    seedKey=widgetKey(source);
+    if(!Array.isArray(state.optionBatches) && typeof preparedForgeStep==='function'){
+      const extra=preparedForgeStep(state,null);
+      if(extra){
+        state={...state,optionBatches:extra.optionBatches,translations:mergeTranslations(state.translations,extra.translations)};
+      }
+    }
+    restoreFlow();
+  }
+  try{
+    const previous=localStorage.getItem(preferenceKey());
+    if(validPref(previous))preference=previous;
+  }catch{}
+  if(validPref(state.projectLanguagePreference))preference=state.projectLanguagePreference;
+  renderAll();
+  try{await initStorage(String(state.boardId || state.threadId || 'forge'));renderAll();}
+  catch{if(!busy && !events.length)feedback('memory');}
+}
+function isMore(text){
+  return /^(?:(?:show me |give me )?(?:some )?more(?: options| ideas)?(?: please)?|(?:请)?(?:再来|再给我|再给|多给我|多来)(?:几个|一些|一批)(?:选项|方向|想法)?|换一批|更多(?:选项|方向)?|还有(?:更多|别的)(?:选项)?吗)[！!？?。. ]*$/iu.test(text);
+}
+function isQuestion(input){
+  return /[?？]|^(怎么|为什么|什么是|请问|能否|是否|如何|有没有|帮我解释|比较一下|区别)|(?:吗|么|区别在哪|怎么选)[。！! ]*$|^(?:who|what|when|where|why|how|which|can you|could you|is it|should I|explain|compare)\b/iu.test(input);
+}
+async function submitTurn(text,details={}){
+  if(busy || !text.trim())return;
+  const input=text.trim();
+  pending=null;renderPending();
+  if(mixStage() && !details.action && /^(next|下一步|确认|确认组合)[。.!！]?$/iu.test(input)){
+    if(mix.parts.length){
+      const typed=$('input').value;
+      await $('mix-confirm').onclick();
+      if(!mix.parts.length && $('input').value===typed)$('input').value='';
+    }else feedback('menu',true);
+    return;
+  }
+  if(mixStage() && !details.action && /^[a-z](?:[，,、\s]+[a-z])*$/iu.test(input)){
+    const indices=input.toUpperCase().split(/[，,、\s]+/).map(letter=>letter.charCodeAt(0)-65);
+    if(indices.some(i=>!state.options[i])){feedback('menu',true);return;}
+    for(const i of indices)toggleMix(state.options[i].label || state.options[i],false,true);
+    if(details.typed)$('input').value='';
+    feedback('added');return;
+  }
+  if(mixStage() && !details.action && isMore(input))details={...details,action:'more'};
+  if(mixStage() && !details.action && !isQuestion(input) && !/^(?:再|另外|推荐|给我|帮我|解释|比较|more |suggest|please |show |give |compare|explain|one more)/iu.test(input)){
+    const known=state.options.find(o=>{const label=o.label || o;return label===input || displayText(label).toLowerCase()===input.toLowerCase();});
+    if(known || !live){
+      toggleMix(known?(known.label || known):input,!known,true);
+      if(details.typed && $('input').value.trim()===input)$('input').value='';
+      feedback('added');return;
+    }
+  }
+  if(live){
+    lock(true);feedback(details.action==='translate'?'translating':details.action==='settings'?'saving':'thinking');
+    try{await sendLive(input,details);}
+    catch{feedback('sendFail',true);}
+    finally{lock(false);}
+    return;
+  }
+  if(details.action==='settings'){saveFlow();feedback('inlineSaved');return;}
+  let event;
+  if(details.action==='more' || (!details.action && isMore(input)))event={type:'more'};
+  else{
+    const selected=details.label || (!details.action && state.options.map(opt=>typeof opt==='string'?opt:opt.label).find(label=>label===input || displayText(label).toLowerCase()===input.toLowerCase()));
+    if(selected)event={type:'select',label:selected,nodeId:uuid(),parts:details.selections,customParts:details.customSelections};
+  }
+  if(event && record(event)){
+    if(details.typed && $('input').value.trim()===input){$('input').value='';draftNodeId=null;}
+    renderAll();feedback(event.type==='more' && state.browsing?'seen':'samePage');return;
+  }
+  if(details.action==='edit' || (!details.action && !isQuestion(input) && canAcceptCustom() && !isMore(input))){
+    pending={type:details.action==='edit'?'edit':'custom',label:input,nodeId:details.nodeId || uuid()};
+    renderPending();return;
+  }
+  if((details.action==='more' || isMore(input)) && state.options.length)feedback('seen');
+  else if(!details.action && isQuestion(input))feedback('questionHint',true);
+  else feedback(menuStage()?'menu':'limit',true);
+}
+$('translate').onclick=()=>submitTurn(t('translate'),{action:'translate'});
+$('language').onchange=()=>{
+  if(!validPref($('language').value))return;
+  preference=$('language').value;
+  try{localStorage.setItem(preferenceKey(),preference);}catch{}
+  renderAll();saveFlow();
+  if(live || !untranslated.size)submitTurn(t('settings'),{action:untranslated.size?'translate':'settings',preferenceChanged:true});
+};
+$('composer').onsubmit=e=>{
+  e.preventDefault();
+  const details={typed:true};
+  if(draftNodeId){details.action='edit';details.nodeId=draftNodeId;}
+  submitTurn($('input').value,details);
+};
+$('input').onkeydown=e=>{if(e.key==='Enter' && !e.shiftKey && !e.isComposing && e.keyCode!==229){e.preventDefault();$('composer').requestSubmit();}};
+$('more').onclick=()=>submitTurn(t('more'),{action:'more'});
+launch();
+})();
+</script>
+
+

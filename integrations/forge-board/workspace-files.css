@@ -1,0 +1,31 @@
+.forge-files-trigger {
+  position:absolute;z-index:16;right:16px;bottom:69px;min-height:38px;padding:0 12px;
+  border:1px solid #d6d9e1;border-radius:9px;background:white;box-shadow:var(--panel-shadow);
+  color:#272941;cursor:pointer;font:550 14px/1.45 var(--forge-ui-font,system-ui)
+}
+#forge-files-dialog {
+  position:fixed;inset:12px 12px 12px auto;margin:0;padding:0;width:min(570px,calc(100vw - 24px));
+  height:calc(100dvh - 24px);max-width:none;max-height:none;border:1px solid #dce0e5;border-radius:14px;
+  background:#fafaf8;color:#252a39;box-shadow:0 14px 70px #24283c36;font:400 14px/1.5 var(--forge-ui-font,system-ui)
+}
+#forge-files-dialog[open]{display:flex;flex-direction:column}
+#forge-files-dialog::backdrop{background:#292b4228}
+#forge-files-dialog header,.ff-head{display:flex;align-items:center;gap:8px}
+#forge-files-dialog header{padding:16px 18px;background:white;border-bottom:1px solid #dfe1e5}
+#forge-files-dialog h2{font-size:19px;margin:0 auto 0 0}
+#forge-files-dialog button{font:inherit;color:inherit;background:white;border:1px solid #cbd0da;border-radius:7px;padding:5px 9px;cursor:pointer}
+#forge-files-dialog :focus-visible,.forge-files-trigger:focus-visible{outline:2px solid #505ec9;outline-offset:2px}
+.ff-list{min-height:0;overflow:auto;padding:15px 18px;overscroll-behavior:contain}
+.ff-list h3{font-size:15px;margin:0 0 5px}
+.ff-list section{margin:18px 0}
+.ff-list article{background:white;border:1px solid #e1e4e6;padding:9px 11px;border-radius:8px;margin:6px 0}
+.ff-path{display:block;overflow-wrap:anywhere;user-select:all;font:13px/1.6 ui-monospace,monospace;color:#445467}
+.ff-head{justify-content:space-between;overflow-wrap:anywhere}
+.ff-head a{flex:none;color:#2c5173;text-underline-offset:3px}
+.ff-list small{color:#505b69}
+.ff-message{padding:8px 18px;background:#fffae4;margin:0}
+.ff-message:empty{display:none}
+@media(max-width:700px){
+  .forge-files-trigger{right:142px;bottom:calc(124px + env(safe-area-inset-bottom));min-height:36px;font-size:13px}
+  #forge-files-dialog{inset:auto 0 0;width:100%;height:85dvh;border-radius:14px 14px 0 0}
+}

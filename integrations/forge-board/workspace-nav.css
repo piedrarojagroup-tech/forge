@@ -1,0 +1,50 @@
+.forge-workspace-nav, .forge-view-controls, .forge-stage-jump {display:none}
+body.forge-nav-enabled .forge-workspace-nav,
+body.forge-nav-enabled .forge-view-controls {
+  position:absolute; z-index:15; display:flex; align-items:center;
+  font:500 14px/1.4 var(--forge-ui-font,system-ui);
+  color:#27314b;
+}
+.forge-workspace-nav {left:274px;top:14px;gap:4px}
+.forge-nav-context:not([hidden]) {display:block;padding:0 10px;height:40px;background:#fff;border:1px solid #dedfe7;border-radius:10px;white-space:nowrap}
+.forge-nav-context[hidden] {display:none}
+.forge-view-controls, .forge-frames-toggle, .forge-frames-menu {
+  color:inherit;background:#fff;border:1px solid #dedfe7;
+  box-shadow:0 2px 6px #17244912,0 0 1px #17244918;border-radius:10px;
+}
+.forge-workspace-nav button,.forge-view-controls button,.forge-stage-jump {font:inherit;color:inherit;cursor:pointer}
+.forge-frames-toggle {display:flex;align-items:center;gap:9px;height:40px;padding:0 12px;max-width:230px}
+.forge-frames-toggle span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.forge-frames-toggle svg:last-child {width:13px}
+.forge-workspace-nav svg,.forge-view-controls svg,.forge-stage-jump svg {
+  fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:17px;height:17px;flex:none;
+}
+.forge-frames-menu:not([hidden]) {display:grid}
+.forge-frames-menu {position:absolute;top:calc(100% + 8px);left:0;width:254px;padding:5px;max-height:min(630px,75dvh);overflow:auto;overscroll-behavior:contain}
+.forge-frames-menu button {display:flex;gap:9px;align-items:center;min-height:36px;text-align:left;background:transparent;border:0;border-radius:5px;padding:7px 9px}
+.forge-frames-menu button:first-child {font-weight:600;border-bottom:1px solid #e7e9ef;border-radius:0;margin-bottom:2px}
+.forge-nav-stage small {margin-left:auto;color:#535e72;font:inherit;font-size:12px;line-height:1.35}
+.forge-nav-stage[data-status=current] small,.forge-nav-stage[data-status=waiting] small {color:#974d15}
+.forge-workspace-nav button:hover,.forge-view-controls button:hover,.forge-stage-jump:hover {background:#f0f2fa}
+.forge-workspace-nav button:focus-visible,.forge-view-controls button:focus-visible,.forge-stage-jump:focus-visible {outline:2px solid #4c65e4;outline-offset:1px}
+.forge-view-controls {bottom:16px;right:16px;padding:3px;gap:1px}
+.forge-view-controls button {display:grid;place-items:center;border:0;background:transparent;width:34px;height:34px;border-radius:6px}
+.forge-view-controls button:disabled {color:#abb0bb;cursor:default}
+.forge-view-controls i {height:20px;border-left:1px solid #e7e8ed;margin:0 2px}
+.forge-view-controls output {min-width:39px;color:#29344d;text-align:center;font-variant-numeric:tabular-nums}
+body.forge-nav-enabled .canvas-controls {display:none}
+body.forge-nav-enabled .tool-dock [data-view-action=reset] {display:none}
+body.forge-nav-enabled .forge-stage-jump {
+  position:absolute;top:9px;right:9px;display:grid;place-items:center;
+  width:29px;height:29px;border:1px solid #abb4c475;border-radius:7px;background:#ffffffd9;
+  color:#465267;z-index:2;padding:0;pointer-events:none;
+}
+body.forge-nav-enabled.forge-jumps-active .forge-stage-jump {pointer-events:auto}
+@media (max-width:700px) {
+  .forge-workspace-nav {top:62px;left:12px;max-width:calc(100vw - 24px)}
+  .forge-nav-context:not([hidden]) {height:34px;padding:0 8px}
+  .forge-frames-toggle {min-width:0}
+  .forge-frames-toggle {height:34px;max-width:220px}
+  .forge-view-controls {right:12px;bottom:calc(74px + env(safe-area-inset-bottom))}
+  .forge-frames-menu {max-height:calc(100dvh - 202px);width:min(254px,calc(100vw - 24px))}
+}

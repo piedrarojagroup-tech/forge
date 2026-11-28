@@ -1,0 +1,7 @@
+[
+  {"id":"gate","title":"坊门 · 核对货单","text":"货单上记着一个红色封签。去街市找它留下的痕迹。","x":0,"y":0},
+  {"id":"strap","title":"街市 · 察看断带","text":"摊架旁的断带沾着红色封泥。到驿院问车夫。","x":3,"y":10},
+  {"id":"coachman","title":"驿院 · 听车夫作证","text":"车夫说他从廊下看见了装货。到他指认的位置核对视线。","x":0,"y":16},
+  {"id":"sightline","title":"廊下 · 复验证词","text":"廊柱挡住了装货的位置。带着断带和货单去出口结案。","x":2,"y":18,"eyeHeight":1.62,"targetX":5.3,"targetY":20.3,"targetZ":1.62,"occluder":"Occluding courtyard pillar"},
+  {"id":"exit","title":"出口 · 提交调查","text":"调查完成：物证与证词不符。","x":0,"y":20}
+]

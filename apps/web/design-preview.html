@@ -1,0 +1,377 @@
+<section id="forge-courtyard-production">
+  <style>
+    #forge-courtyard-production {
+      --tone-1: var(--viz-series-1, var(--blue));
+      --tone-2: var(--viz-series-2, var(--green));
+      --tone-3: var(--viz-series-3, var(--orange));
+      --tone-4: var(--viz-series-4, var(--purple));
+      --tone-5: var(--viz-series-5, var(--red));
+      color: var(--foreground);
+    }
+    #forge-courtyard-production [hidden] { display: none !important; }
+    #forge-courtyard-production .controls, #forge-courtyard-production .keys { display: flex; flex-wrap: wrap; gap: .3rem .5rem; margin: .5rem 0; }
+    #forge-courtyard-production figure { margin: 0; }
+    #forge-courtyard-production svg { display: block; width: 100%; height: auto; }
+    #forge-courtyard-production .field { fill: var(--muted); stroke: var(--border); stroke-width: 1px; }
+    #forge-courtyard-production .mesh { stroke: var(--muted-foreground); stroke-width: 1px; stroke-opacity: .7; stroke-linejoin: round; }
+    #forge-courtyard-production .mesh.chosen { stroke: var(--foreground); stroke-width: 2px; stroke-opacity: 1; }
+    #forge-courtyard-production .contour { stroke: var(--border); stroke-width: 1px; }
+    #forge-courtyard-production .label { fill: var(--foreground); font-weight: 500; paint-order: stroke; stroke: var(--background); stroke-width: 4px; stroke-linejoin: round; }
+    #forge-courtyard-production .leader { stroke: var(--muted-foreground); stroke-width: 1px; fill: none; }
+    #forge-courtyard-production .route { fill: none; stroke: var(--foreground); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
+    #forge-courtyard-production .outer { stroke-dasharray: 5px 4px; }
+    #forge-courtyard-production .ash { stroke: var(--tone-3); stroke-width: 5px; stroke-linecap: round; fill: none; }
+    #forge-courtyard-production .track { fill: var(--foreground); stroke: var(--card); stroke-width: 1px; }
+    #forge-courtyard-production .key-dot { width: .7em; height: .7em; display: inline-block; margin-inline-end: .35em; border-radius: 50%; background: var(--key); }
+    #forge-courtyard-production figcaption { margin-top: .4rem; min-height: 1.4em; }
+    #forge-courtyard-production .table { width: 100%; }
+    #forge-courtyard-production .table td, #forge-courtyard-production .table th { vertical-align: top; }
+    #forge-courtyard-production .table td:first-child { white-space: nowrap; }
+    #forge-courtyard-production .tbody, #forge-courtyard-production .controls { color: var(--foreground); }
+  </style>
+  <h3>灰线庭院 · 从区域到关卡</h3>
+  <div class="controls" role="group" aria-label="切换设计视图">
+    <button class="btn btn-primary" type="button" data-preview-view="iso" aria-pressed="true">45° 白盒</button>
+    <button class="btn" type="button" data-preview-view="plan" aria-pressed="false">2D 分区</button>
+    <button class="btn" type="button" data-preview-view="camera" aria-pressed="false">镜头对照</button>
+    <button class="btn" type="button" data-preview-view="flow" aria-pressed="false">制作顺序</button>
+  </div>
+  <div data-stage="layout">
+    <div class="controls" data-cameras role="group" aria-label="选择镜头" hidden>
+      <button class="btn btn-primary" data-camera="tactical" type="button" aria-pressed="true">战术全局</button>
+      <button class="btn" data-camera="entry" type="button" aria-pressed="false">前庭岔口</button>
+      <button class="btn" data-camera="clue" type="button" aria-pressed="false">调查近景</button>
+    </div>
+    <figure>
+      <svg role="img" aria-labelledby="forge-production-title forge-production-desc" viewBox="0 0 720 382">
+        <title id="forge-production-title">灰线庭院 45° 空间草图</title>
+        <desc id="forge-production-desc">五块不同形状的地形从低到高，窄巷通往打开的前庭，调查区和抬高外廊通向同一门台。</desc>
+        <g data-drawing></g>
+      </svg>
+      <figcaption data-caption aria-live="polite">从低处折进前庭，中庭拉长，外廊沿坡抬高，最后收在偏轴的门台。</figcaption>
+    </figure>
+    <div class="keys" role="group" aria-label="定位区域" data-zones>
+      <button class="btn btn-ghost" data-zone="entry" aria-pressed="false" type="button"><span class="key-dot" style="--key: var(--tone-1)" aria-hidden="true"></span>折巷</button>
+      <button class="btn btn-ghost" data-zone="fork" aria-pressed="false" type="button"><span class="key-dot" style="--key: var(--tone-2)" aria-hidden="true"></span>前庭</button>
+      <button class="btn btn-ghost" data-zone="clue" aria-pressed="false" type="button"><span class="key-dot" style="--key: var(--tone-3)" aria-hidden="true"></span>调查区</button>
+      <button class="btn btn-ghost" data-zone="gallery" aria-pressed="false" type="button"><span class="key-dot" style="--key: var(--tone-4)" aria-hidden="true"></span>外廊</button>
+      <button class="btn btn-ghost" data-zone="gate" aria-pressed="false" type="button"><span class="key-dot" style="--key: var(--tone-5)" aria-hidden="true"></span>门台</button>
+    </div>
+  </div>
+  <div data-stage="flow" hidden>
+    <div class="table-responsive">
+      <table class="table table-sm">
+        <thead><tr><th scope="col">顺序</th><th scope="col">要做的事</th><th scope="col">产出和过关标准</th></tr></thead>
+        <tbody>
+          <tr><td>1. 定关卡</td><td>定区域在整关的位置、玩家目标、玩法和目标视角。灰线庭院是教学调查段。</td><td>一句话说明玩家来做什么、什么时候作选择、从哪里进出。</td></tr>
+          <tr><td>2. 拆参考</td><td>拆核心感觉、地貌特征、视觉关键词、画面点、区域定位。</td><td>保留能落到地形、路线或镜头里的参考结论。</td></tr>
+          <tr><td>3. 划分区</td><td>先画区域边界、连接点和高差，再放调查点和两条路线。</td><td>2D 分区图。入口、岔口、目标和回接点都能指出来。</td></tr>
+          <tr><td>4. 做白盒</td><td>纸上草图先比轮廓。需要验证楼梯、遮挡或尺度时，用 Blender 摆墙、台阶、门和人形。</td><td>45° 总览和可编辑布局。地编能调整墙段、门洞和落脚面。</td></tr>
+          <tr><td>5. 查镜头</td><td>战术镜头查两路。前庭镜头查岔口。调查近景查脚印和灰带。2D 项目用实际游戏画幅检查。</td><td>带机位的对照图。若目标被挡或路线读不清，回到布局或白盒修。</td></tr>
+          <tr><td>6. 出画面</td><td>在确认构图上做草图或叠画。需要看材质和光线，再做一版快速材质与灯光。</td><td>氛围图、关键镜头、模块拆件。轮廓、通路和线索在加细节后仍看得见。</td></tr>
+          <tr><td>7. 交付验证</td><td>打包布局、模块和机位。走一遍关卡，用同一套件拼一个不同的下一关。</td><td>记录玩家在哪里看懂或迷路、哪些件直接复用、哪些返工。把修改前后放进作品集。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    const root = document.getElementById('forge-courtyard-production');
+    const svg = root.querySelector('svg');
+    const drawing = root.querySelector('[data-drawing]');
+    const caption = root.querySelector('[data-caption]');
+    const layoutStage = root.querySelector('[data-stage="layout"]');
+    const flowStage = root.querySelector('[data-stage="flow"]');
+    const cameraGroup = root.querySelector('[data-cameras]');
+    const zoneGroup = root.querySelector('[data-zones]');
+    const views = root.querySelectorAll('[data-preview-view]');
+    const cameras = root.querySelectorAll('[data-camera]');
+    const zoneButtons = root.querySelectorAll('[data-zone]');
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const width = 720;
+    const height = 382;
+
+    const zones = [
+      {id:'entry', name:'折巷入口', tone:1, z:.04, anchor:[1.6,1.5], offset:[-96,22], footprint:[[.25,.45],[2,.45],[2,1.4],[3.25,1.4],[3.25,3.15],[1.8,3.48],[1.48,2.15],[.25,2.15]], note:'折巷入口 · 低、窄、偏轴。转出去以后才看到前庭。'},
+      {id:'fork', name:'前庭岔口', tone:2, z:.25, anchor:[4.4,4.05], offset:[-28,61], footprint:[[1.8,3.48],[3.25,3.15],[5.72,3.25],[7.0,3.66],[6.6,4.9],[5.6,5.55],[3.8,5.9],[1.5,5.55],[1.05,4.55]], note:'前庭岔口 · 一边接开阔中庭，一边接上外廊的台阶。'},
+      {id:'clue', name:'灰线调查区', tone:3, z:.25, anchor:[4.8,7.15], offset:[-121,-17], footprint:[[1.5,5.55],[3.8,5.9],[5.6,5.55],[6.6,4.9],[6.95,6.25],[6.6,7.8],[6.72,8.72],[5.83,9.48],[4.9,9.8],[2.95,9.12],[3.24,7.9],[1.8,7.22]], note:'灰线调查区 · 白灰横过路，脚印在灰带前停止，玩家还有机会回岔口。'},
+      {id:'gallery', name:'抬高外廊', tone:4, z:.95, anchor:[9.82,6.63], offset:[79,36], footprint:[[7.55,4.3],[8.65,4.16],[9.77,4.83],[10.4,5.92],[10.67,7.38],[10.2,8.72],[9.32,9.49],[8.25,9.6],[7.9,8.78],[8.83,8.19],[9.38,7.15],[9.12,6],[8.5,5.21],[7.55,5.05]], note:'抬高外廊 · 侧路沿坡收窄，顺着残墙转折，再从缺口看见门台。'},
+      {id:'gate', name:'汇合门台', tone:5, z:1.65, anchor:[7.55,11.0], offset:[70,-57], footprint:[[4.77,10.58],[5.22,9.91],[6.48,9.65],[7.33,9.7],[8.23,9.55],[9.44,10.3],[9.53,11.85],[8.72,12.4],[6.8,12.5],[5.3,11.9]], note:'汇合门台 · 两路在高处接上同一个目标，门前留出小队停下操作的空间。'}
+    ];
+    const cameraViews = {
+      iso: {eye:[19,-7,20], target:[5.5,6.5,1.0], ortho:36, title:'45° 斜俯视空间白盒'},
+      tactical: {eye:[18,-10,20], target:[5.5,6.4,0.8], ortho:34, title:'战术全局镜头', note:'验证两条路、灰线位置和共同出口能否在游戏画幅里同时看到。'},
+      entry: {eye:[2.75,2.48,2.13], target:[5.0,6.2,.85], focal:321, title:'前庭岔口镜头', note:'站在窄巷出口看。左前方调查区和右侧外廊台阶，都需要在迈进中庭前读到。'},
+      clue: {eye:[4.05,5.2,1.18], target:[4.7,6.85,.24], focal:355, title:'调查近景', note:'脚印应在短灰带之前结束。这个镜头检查线索顺序和材质对比。'}
+    };
+    const planNote = '先看边界和连接，再看路线。实线穿中庭，虚线沿外廊。';
+    const isoNote = '从低处折进前庭，中庭拉长，外廊沿坡抬高，最后收在偏轴的门台。';
+    let view = 'iso';
+    let camera = 'tactical';
+    let selectedZone = '';
+    let labelSize = 17;
+    let layout = designReview.original;
+
+    function element(name, attributes, content) {
+      const node = document.createElementNS(svgNS, name);
+      Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
+      if (content) node.textContent = content;
+      return node;
+    }
+
+    const point = (p, z) => [p[0], p[1], z];
+    const scale = (p, amount) => p.map(value => value * amount);
+    const diff = (a, b) => a.map((value, i) => value - b[i]);
+    const dot = (a, b) => a.reduce((sum, value, i) => sum + value * b[i], 0);
+    const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+    const normalize = p => scale(p, 1 / Math.hypot(...p));
+    const mixPoint = (a, b, factor) => a.map((value, i) => value + (b[i] - value) * factor);
+
+    function projector(mode) {
+      if (mode === 'plan') return {
+        depth: p => 10 - p[2],
+        screen: p => [p[0]*29 + 188, 368-p[1]*27],
+        near: 0
+      };
+      const {eye, target, ortho, focal} = cameraViews[mode];
+      const forward = normalize(diff(target, eye));
+      const right = normalize(cross(forward, [0,0,1]));
+      const up = cross(right, forward);
+      return {
+        depth: p => dot(diff(p, eye), forward),
+        screen(p) {
+          const reference = diff(p, ortho ? target : eye);
+          const ratio = ortho || focal / Math.max(.19, dot(reference, forward));
+          return [width/2 + dot(reference, right)*ratio, height/2 - dot(reference, up)*ratio];
+        },
+        near: ortho ? -100 : .21
+      };
+    }
+
+    function visiblePolygon(points, projection) {
+      return points.flatMap((p, i) => {
+        const last = points[(i + points.length - 1) % points.length];
+        const here = projection.depth(p);
+        const before = projection.depth(last);
+        if ((here >= projection.near) === (before >= projection.near)) return here >= projection.near ? [p] : [];
+        const crossing = mixPoint(last, p, (projection.near - before) / (here - before));
+        return here >= projection.near ? [crossing, p] : [crossing];
+      });
+    }
+
+    function paintFace(face, projection) {
+      const clipped = visiblePolygon(face.points, projection);
+      if (clipped.length < 3) return;
+      const xy = clipped.map(p => projection.screen(p).map(value => value.toFixed(1)).join(',')).join(' ');
+      drawing.append(element('polygon',{points:xy, class:face.className, fill:face.fill}));
+    }
+
+    const neutral = 'var(--muted)';
+    const stone = 'var(--secondary)';
+    const timber = 'color-mix(in srgb, var(--muted-foreground) 67%, var(--muted))';
+    const tint = (tone, percent) => 'color-mix(in srgb, var(--tone-' + tone + ') ' + percent + '%, var(--card))';
+
+    function prism(footprint, bottom, top, fill, className = 'mesh') {
+      const roof = footprint.map(p => point(p, top));
+      const sides = footprint.map((p, i) => {
+        const next = footprint[(i+1)%footprint.length];
+        return {points:[point(p,bottom),point(next,bottom),point(next,top),point(p,top)],
+          fill:'color-mix(in srgb, ' + fill + ' ' + (i%2 ? 73 : 56) + '%, var(--muted-foreground))', className};
+      });
+      return [...sides,{points:roof, fill, className}];
+    }
+
+    function beam(a,b,thickness,bottom,top,fill) {
+      const offset = scale(normalize([b[1]-a[1],a[0]-b[0]]), thickness/2);
+      const footprint = [
+        [a[0]+offset[0],a[1]+offset[1]],[b[0]+offset[0],b[1]+offset[1]],
+        [b[0]-offset[0],b[1]-offset[1]],[a[0]-offset[0],a[1]-offset[1]]
+      ];
+      return prism(footprint,bottom,top,fill);
+    }
+
+    function stairs(a,b,width,start,end,count,fill) {
+      return Array.from({length:count},(_,i) => beam(
+        mixPoint(a,b,i/count),mixPoint(a,b,(i+1)/count),width,-.18,
+        start+(end-start)*(i+1)/count,fill
+      )).flat();
+    }
+
+    const groundFaces = zones.flatMap(zone => prism(zone.footprint,-.28,zone.z,tint(zone.tone,31)));
+    const structures = [
+      ...stairs([2.53,3.0],[2.53,3.58],1.2,.04,.25,2,stone),
+      ...stairs([6.56,4.35],[7.7,4.63],1.04,.25,.95,4,stone),
+      ...stairs([5.29,9.33],[5.68,10.44],1.42,.25,1.65,5,stone),
+      ...stairs([8.64,9.17],[8.06,10.07],1.08,.95,1.65,4,stone),
+      ...beam([.39,2.14],[1.49,2.14],.24,.04,1.48,stone),
+      ...beam([1.49,2.14],[1.85,3.04],.24,.04,1.19,stone),
+      ...beam([2.97,1.36],[3.19,2.27],.24,.04,1.38,stone),
+      ...beam([1.28,4.69],[1.62,5.48],.24,.25,1.22,stone),
+      ...beam([1.7,5.65],[2.05,7.05],.24,.25,1.18,stone),
+      ...beam([6.83,6.33],[6.60,7.75],.30,.25,1.27,stone),
+      ...beam([6.60,7.75],[6.72,8.64],.26,.25,.93,stone),
+      ...beam([5.43,11.69],[6.4,12.0],.28,1.65,2.43,stone),
+      ...beam([8.72,12.02],[9.21,11.62],.28,1.65,2.45,stone),
+      ...beam([6.55,11.42],[6.55,11.84],.39,1.65,3.0,timber),
+      ...beam([8.55,11.42],[8.55,11.84],.39,1.65,3.0,timber),
+      ...beam([6.35,11.60],[8.75,11.60],.48,2.89,3.12,timber),
+      ...prism([[6.02,11.04],[9.06,11.04],[9.06,12.07],[6.02,12.07]],3.1,3.26,timber),
+      {points:[[5.92,10.96,3.21],[9.16,10.96,3.21],[8.89,11.62,3.67],[6.18,11.62,3.67]], fill:stone, className:'mesh'},
+      {points:[[6.18,11.62,3.67],[8.89,11.62,3.67],[9.16,12.12,3.21],[5.92,12.12,3.21]], fill:timber, className:'mesh'},
+      ...beam([2.56,3.78],[2.56,4.03],.30,.25,1.20,timber),
+      ...prism([[2.40,3.80],[2.70,3.80],[2.70,4.00],[2.40,4.00]],1.20,1.48,stone)
+    ];
+
+    const lookout = [[10.48,7.0],[11.48,6.87],[12.04,7.32],[11.82,8.0],[10.36,7.88]];
+    const outsideRail = beam([9.89,5.12],[10.50,7.15],.24,.95,1.43,stone);
+    const upperRail = beam([10.48,7.45],[9.98,8.61],.24,.95,1.45,stone);
+
+    function designStructures() {
+      const faces = [...structures, ...outsideRail];
+      if (layout.gallery !== 'open') {
+        faces.push(...beam([6.62,5.56],[6.83,6.33],.28,.25,1.37,stone));
+      }
+      if (layout.gallery === 'screened') {
+        faces.push(...beam([5.28,3.54],[6.49,3.67],.23,.25,2.02,stone));
+      }
+      if (layout.lookout === 'ledge') {
+        faces.push(...prism(lookout,-.28,.95,tint(4,46)),
+          ...beam([11.48,6.87],[12.04,7.32],.15,.95,1.26,stone),
+          ...beam([12.04,7.32],[11.82,8],.15,.95,1.26,stone),
+          ...beam([11.82,8],[10.36,7.88],.15,.95,1.26,stone),
+          ...beam([10.36,7.88],[9.98,8.61],.18,.95,1.37,stone));
+      } else {
+        faces.push(...upperRail);
+      }
+      return faces;
+    }
+
+    const commonRoute = [[1.0,.86,.06],[1.5,1.2,.06],[1.8,1.77,.06],[2.65,2.02,.06],[2.52,3.27,.28],[3.64,4.65,.28]];
+    const shortRoute = [...commonRoute,[4.1,5.73,.28],[4.58,6.93,.28],[4.65,8.08,.28],[5.22,9.30,.28],[5.68,10.47,1.68],[7.34,10.84,1.68],[7.54,11.57,1.68]];
+    const longRoute = [[3.64,4.65,.28],[5.40,4.08,.28],[6.56,4.35,.28],[7.8,4.69,.98],[8.91,5.18,.98],[9.71,6.40,.98],[9.97,7.36,.98],[9.55,8.34,.98],[8.64,9.17,.98],[8.06,10.07,1.68],[7.34,10.84,1.68]];
+    const ash = [[3.54,7.34,.271],[4.1,7.28,.271],[4.63,7.26,.271],[5.11,7.23,.271],[5.66,7.28,.271]];
+    const prints = [[4.42,6.23,.278],[4.55,6.66,.278],[4.41,7.02,.278]];
+    const ground = [[-.25,-.1],[2.5,-.15],[4.3,2.4],[7.7,2.75],[10.4,3.57],[11.5,5.75],[11.43,8.05],[10.37,9.91],[10.35,12.52],[8.7,13.18],[5.06,12.74],[3.95,11.1],[2.36,9.9],[1.06,7.4],[.57,5.25],[-.25,2.7]];
+
+    function paintStroke(points, cls, projection) {
+      if (points.some(p => projection.depth(p) < projection.near)) return;
+      const coords = points.map(p => projection.screen(p).map(value => value.toFixed(1)).join(',')).join(' ');
+      drawing.append(element('polyline',{points:coords,class:cls,fill:'none'}));
+    }
+
+    function paintFaces(faces, projection) {
+      const meanDepth = face => face.points.reduce((sum,p) => sum + projection.depth(p),0)/face.points.length;
+      [...faces].sort((a,b) => meanDepth(b) - meanDepth(a)).forEach(face => paintFace(face,projection));
+    }
+
+    function paintClue(projection, viewingMode) {
+      const offset = { early: -1.4, current: 0, late: 1.24 }[layout.clue];
+      const shifted = p => [p[0],p[1]+offset,p[2]];
+      paintStroke(ash.map(shifted),'ash',projection);
+      for (const p of prints.map(shifted)) {
+        if (projection.depth(p) < projection.near) continue;
+        const size = viewingMode === 'clue' ? .12 : .085;
+        const outline = [[-.5,-1],[.45,-1],[.72,-.18],[.68,.6],[.15,1],[-.55,.7],[-.67,0]];
+        paintFace({points:outline.map(q => [p[0]+q[0]*size,p[1]+q[1]*size,p[2]]),className:'track',fill:'var(--foreground)'},projection);
+      }
+    }
+
+    function labels(projection, mode) {
+      for (const zone of zones) {
+        const a = projection.screen(point(zone.anchor,zone.z + .03));
+        const [dx,dy] = mode === 'plan' ? {
+          entry:[-52,20],fork:[-115,-8],clue:[-120,-14],gallery:[61,12],gate:[84,-11]
+        }[zone.id] : zone.offset;
+        const left = dx < -10;
+        const end = [Math.round(Math.min(622,Math.max(104,a[0]+dx))),Math.round(Math.min(357,Math.max(25,a[1]+dy)))];
+        const LeaderEnd = [end[0]+(left ? 6 : -6),end[1]-4];
+        drawing.append(element('polyline',{class:'leader',points:[a,LeaderEnd].map(p => p.join(',')).join(' ')}));
+        drawing.append(element('circle',{cx:a[0],cy:a[1],r:3,fill:'var(--foreground)'}));
+        drawing.append(element('text',{x:end[0],y:end[1],class:'label','text-anchor':left?'end':'start','font-size':labelSize},zone.name));
+      }
+    }
+
+    function shotLabel(x,y,text) {
+      drawing.append(element('text',{x,y,class:'label','font-size':labelSize},text));
+    }
+
+    function render() {
+      layoutStage.hidden = view === 'flow';
+      flowStage.hidden = view !== 'flow';
+      if (view === 'flow') return;
+      cameraGroup.hidden = view !== 'camera';
+      zoneGroup.hidden = view === 'camera';
+      const mode = view === 'camera' ? camera : view;
+      const projection = projector(mode);
+      const schematic = view === 'iso' || view === 'plan';
+      drawing.replaceChildren();
+      drawing.dataset.layout = JSON.stringify(layout);
+      svg.querySelector('title').textContent = cameraViews[mode]?.title || '灰线庭院 2D 分区平面';
+      svg.querySelector('desc').textContent = schematic ? '折巷进入前庭，穿过调查区或走抬高外廊，最后汇合至门台。' : cameraViews[mode].note;
+      paintFace({points:ground.map(p => point(p,-.32)),fill:neutral,className:'field'},projection);
+      if (mode === 'plan') {
+        zones.forEach(zone => paintFace({points:zone.footprint.map(p => point(p,zone.z)),
+          fill:tint(zone.tone,selectedZone===zone.id?53:29),className:'mesh'+(selectedZone===zone.id?' chosen':'')},projection));
+      } else {
+        paintFaces(groundFaces,projection);
+        if (selectedZone && schematic) {
+          const active = zones.find(zone => zone.id === selectedZone);
+          paintFace({points:active.footprint.map(p => point(p,active.z+.001)),fill:tint(active.tone,54),className:'mesh chosen'},projection);
+        }
+      }
+      if (mode === 'plan') {
+        paintStroke(shortRoute,'route',projection);
+        paintStroke(longRoute,'route outer',projection);
+        if (layout.lookout === 'ledge') paintStroke([[9.97,7.36,.98],[10.63,7.42,.98],[11.47,7.44,.98]],'route outer',projection);
+      }
+      paintClue(projection,mode);
+      paintFaces(designStructures(),projection);
+      if (schematic) labels(projection,mode);
+      if (mode === 'tactical') shotLabel(31,32,'全局 · 路线和出口');
+      if (mode === 'entry') shotLabel(31,32,'从折巷出口看');
+      if (mode === 'clue') shotLabel(31,32,'脚印终点和灰带');
+      caption.textContent = view === 'camera' ? cameraViews[mode].note :
+        zones.find(zone => zone.id === selectedZone)?.note || (mode === 'plan' ? planNote : isoNote);
+    }
+
+    function select(buttons, attr, value) {
+      buttons.forEach(button => {
+        const active = button.dataset[attr] === value;
+        button.setAttribute('aria-pressed',String(active));
+        if (attr !== 'zone') button.classList.toggle('btn-primary',active);
+      });
+    }
+
+    views.forEach(button => button.addEventListener('click', () => {
+      view = button.dataset.previewView;
+      select(views,'previewView',view);
+      render();
+    }));
+    cameras.forEach(button => button.addEventListener('click', () => {
+      camera = button.dataset.camera;
+      select(cameras,'camera',camera);
+      render();
+    }));
+    zoneButtons.forEach(button => button.addEventListener('click', () => {
+      selectedZone = selectedZone === button.dataset.zone ? '' : button.dataset.zone;
+      select(zoneButtons,'zone',selectedZone);
+      render();
+    }));
+
+    const workbench = root.closest('[data-design-workbench]');
+    workbench.addEventListener('forge:design-preview', event => {
+      layout = designReview.normalize(event.detail);
+      render();
+    });
+
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(([entry]) => {
+        labelSize = Math.max(17,11 * width / Math.max(320,entry.contentRect.width));
+        render();
+      }).observe(root);
+    }
+    render();
+  })();
+  </script>
+</section>

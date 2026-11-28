@@ -1,0 +1,72 @@
+<section id="view-design" class="view" aria-labelledby="designTitle" data-design-workbench>
+  <style>
+    #view-design { --background:var(--bg); --foreground:var(--text); --muted-foreground:#b2bac4; --muted:#15191f; --border:var(--line); --card:var(--surface); --secondary:#38414b; --primary:var(--accent); --blue:#80a9d8; --green:#82ba9a; --orange:#e0ac6c; --purple:#b4a1e3; --red:#dfa0a4; }
+    #view-design [hidden] { display:none!important }
+    #view-design .subtitle { color:var(--muted-foreground) }
+    #view-design .design-grid { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr); gap:18px; align-items:start }
+    #view-design .design-grid > * { min-width:0 }
+    #view-design .design-note { color:var(--muted-foreground); font-size:13px; margin:8px 0 0 }
+    #view-design .design-status { min-height:1.5em; margin:8px 0 }
+    #view-design .design-edits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:12px 0 }
+    #view-design .design-edits select { padding:8px }
+    #view-design .design-proposal { padding:13px 0; border-top:1px solid var(--line) }
+    #view-design .design-proposal p { margin:5px 0; font-size:14px }
+    #view-design .design-proposal h3 { margin:0 0 7px }
+    #view-design .design-history { width:auto; max-width:100% }
+    #view-design .design-thread { max-height:290px; min-height:0; margin:8px 0 }
+    #view-design .design-diff { padding-left:19px; font-size:14px }
+    #view-design .primary, #view-design .btn-primary { background:var(--accent); color:var(--ink); border-color:var(--accent) }
+    #view-design .controls button { padding:6px 10px }
+    #view-design .table { border-collapse:collapse; font-size:13px }
+    #view-design .table :is(th,td) { padding:7px; border-bottom:1px solid var(--line); text-align:left }
+    #view-design .design-ai.contextcheck { display:flex }
+    #view-design .design-ai.contextcheck input { margin:4px 0 0 }
+    @media(max-width:1050px) { #view-design .design-grid { grid-template-columns:1fr } }
+    @media(max-width:540px) { #view-design .design-edits { grid-template-columns:1fr } }
+  </style>
+  <div class="titleline">
+    <div><h1 id="designTitle">设计评审</h1><p class="subtitle">查看布局与镜头，试不同的做法，把选中的版本交给地编。</p></div>
+    <span class="tag" id="designVersion">灰线庭院 · 原案</span>
+  </div>
+  <div class="design-grid">
+    <section class="panel">
+      <div class="row spread">
+        <div class="row" aria-label="对比布局">
+          <button id="designCompareCurrent" type="button" class="primary" aria-pressed="true">看现行版</button>
+          <button id="designCompareDraft" type="button" aria-pressed="false" disabled>看预览</button>
+        </div>
+        <label>版本 <select class="design-history" id="designHistory"><option value="0">原案</option></select></label>
+      </div>
+      <!-- FORGE_DESIGN_PREVIEW -->
+      <details>
+        <summary>直接调整草案</summary>
+        <div id="designEdits" class="design-edits"></div>
+        <ul id="designDiff" class="design-diff"></ul>
+      </details>
+      <div class="row footerline">
+        <button id="designSave" class="primary" type="button" disabled>保存为新版本</button>
+        <button id="designDiscard" class="quiet" type="button" disabled>退出预览</button>
+        <button id="designCard" class="quiet" type="button" disabled>整理为制作卡</button>
+      </div>
+      <p id="designStatus" class="design-status design-note" role="status" aria-live="polite"></p>
+    </section>
+    <section class="panel">
+      <h2>和设计伙伴讨论</h2>
+      <p class="design-note">试着说「想让绕路更值得」或「把线索藏深一点」。</p>
+      <div id="designThread" class="conversation design-thread" aria-live="polite"></div>
+      <label for="designMessage">你想怎么改？</label>
+      <textarea id="designMessage" rows="3" maxlength="1600" placeholder="例如：外廊保留一点神秘感，但希望玩家愿意走过去。"></textarea>
+      <div class="row">
+        <button id="designLocalAsk" class="primary" type="button">看本地方案</button>
+        <button id="designModelAsk" class="quiet" type="button" disabled>用 ChatGPT 讨论</button>
+      </div>
+      <p class="design-note" id="designModelStatus"></p>
+      <details id="designSendDetails" class="context" hidden>
+        <summary>查看发送内容</summary>
+        <pre id="designSendContext" class="code"></pre>
+        <label class="contextcheck design-ai"><input id="designConsent" type="checkbox"><span>确认发送这段要求、布局参数和近期讨论。</span></label>
+      </details>
+      <div id="designOptions"></div>
+    </section>
+  </div>
+</section>

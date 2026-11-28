@@ -1,0 +1,133 @@
+<section id="view-start" class="view" aria-labelledby="startTitle">
+  <style>
+    #view-start [hidden] { display:none !important }
+    #view-start .start-heading { margin-bottom:18px }
+    #view-start .start-steps { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px }
+    #view-start .start-options { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 8px }
+    #view-start .start-options button { white-space:normal }
+    #view-start .start-form { max-width:850px }
+    #view-start .start-form textarea { min-height:76px }
+    #view-start .start-inline-form { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+    #view-start .start-plan-intent { white-space:pre-wrap; overflow-wrap:anywhere }
+    #view-start .start-scope { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin:16px 0 }
+    #view-start .start-scope dt { color:var(--muted); font-size:13px }
+    #view-start .start-scope dd { margin:0; font-weight:650 }
+    #view-start .start-explanation { max-width:780px }
+    #view-start #startPlacements h3 { margin-top:14px }
+    #view-start .start-table { border-collapse:collapse; width:100%; font-size:14px; overflow-wrap:anywhere }
+    #view-start .start-table :is(td,th) { text-align:left; vertical-align:top; padding:10px 8px; border-bottom:1px solid var(--line) }
+    #view-start .start-table th:first-child { min-width:105px }
+    #view-start .start-table small { display:block; color:var(--muted); font-size:11px }
+    #view-start .start-plan { display:grid; gap:16px }
+    #view-start .start-scenes { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px }
+    #view-start .start-routes { max-width:180px }
+    #view-start #startKitImage { display:block; width:100%; height:auto; max-height:380px;
+      --kit-edge:#333e47; --kit-ground:#485866; --kit-side:#657177; --kit-platform:#758188; --kit-route:#d4dfeb;
+      --kit-ash:#f0c98b; --kit-print:#191c21; --kit-wall:#738798; --kit-step:#b4a68d; --kit-gate:#718c73;
+      --kit-door:#b5b78a; --kit-player:var(--accent); --kit-player-edge:#253020;
+    }
+    #view-start #startStatus { margin:12px 0; min-height:1.5em }
+    @media (max-width:650px) {
+      #view-start .start-inline-form { grid-template-columns:1fr }
+      #view-start .start-table, #view-start .start-table tbody, #view-start .start-table tr, #view-start .start-table td, #view-start .start-table th { display:block }
+      #view-start .start-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+      #view-start .start-table :is(td,th) { border-bottom:0; padding:4px 0 }
+      #view-start .start-table td::before { content:attr(data-label) ' · '; color:var(--muted); font-weight:650 }
+      #view-start .start-table tr { border-bottom:1px solid var(--line); padding:9px 0 }
+    }
+  </style>
+  <header class="start-heading"><h1 id="startTitle">你想先做出什么？</h1><p class="subtitle">先把想法变成一个能确认、能试做的目标，再定素材和制作方法。</p></header>
+  <div class="start-steps" role="group" aria-label="制作步骤">
+    <button type="button" data-start-step="idea" class="primary" aria-pressed="true">1. 要做什么</button>
+    <button type="button" data-start-step="brief" aria-pressed="false" disabled>2. 确认方向</button>
+    <button type="button" data-start-step="plan" aria-pressed="false" disabled>3. 素材与试做</button>
+  </div>
+
+  <section class="panel start-form" data-start-panel="idea">
+    <label for="startIdea">先写一句自己的想法</label>
+    <textarea id="startIdea" maxlength="800" placeholder="例如，一段玩家靠看脚印来决定走哪条路的遗址关卡。"></textarea>
+    <div id="startTypes" class="start-options" role="group" aria-label="要先交付什么"></div>
+    <p id="startTypeHelp" class="small muted">选第一件作品的范围。后面可以再调整。</p>
+    <div class="row footerline">
+      <button id="startNext" class="primary" type="button" disabled>整理成制作方向</button>
+      <button id="startSample" class="quiet" type="button">跟着灰线庭院做一遍</button>
+      <button id="startTalk" class="quiet" type="button">先和创意伙伴聊</button>
+    </div>
+  </section>
+
+  <section class="panel start-form" data-start-panel="brief" hidden>
+    <h2>把第一件作品说清楚</h2>
+    <label for="startGoal">玩家要做什么，或观众要看懂什么</label>
+    <textarea id="startGoal" maxlength="1600" placeholder="从哪儿开始，做什么，发生什么变化。"></textarea>
+    <div class="start-inline-form">
+      <div><label for="startCamera">体验视角</label><select id="startCamera"><option value="">选择实际呈现的视角</option></select></div>
+      <div><label for="startLook">画面方向</label><input id="startLook" maxlength="800" placeholder="例如 雨后东方遗址，青灰石材"></div>
+    </div>
+    <label for="startCheck">做出来以后，看到什么就算通过</label>
+    <textarea id="startCheck" maxlength="1600" placeholder="例如，停在入口画面，别人能自己指出调查点和绕行入口。"></textarea>
+    <label for="startSources">已有素材，可选</label>
+    <input id="startSources" maxlength="800" placeholder="可复用的草图、模型或占位素材">
+    <div class="row footerline">
+      <button id="startConfirm" class="primary" type="button" disabled>确认方向，展开素材表</button>
+      <button id="startRestore" class="quiet" type="button" hidden>回到已确认方向</button>
+    </div>
+    <p id="startConfirmHelp" class="small muted"></p>
+  </section>
+
+  <div class="start-plan" data-start-panel="plan" hidden>
+    <section class="panel">
+      <div class="row spread"><h2>这次做的是什么</h2><button id="startRevise" class="quiet small" type="button">回去改方向</button></div>
+      <p id="startExplanation" class="start-explanation"></p>
+      <dl id="startScope" class="start-scope" aria-label="首轮建议规格"></dl>
+      <details><summary>查看已确认的制作方向</summary><div id="startConfirmed" class="start-plan-intent"></div></details>
+    </section>
+    <section class="panel">
+      <h2>先出哪些图</h2>
+      <table class="start-table">
+        <thead><tr><th scope="col">图件</th><th scope="col">镜头</th><th scope="col">怎么出图</th><th scope="col">看什么算通过</th></tr></thead>
+        <tbody id="startImageRows"></tbody>
+      </table>
+    </section>
+    <section class="panel">
+      <h2>再准备哪些素材</h2>
+      <p id="startPlanInstruction" class="small muted"></p>
+      <table class="start-table">
+        <thead><tr><th scope="col">素材 / 产出</th><th scope="col">用什么</th><th scope="col">怎么做</th><th scope="col">怎么复用、怎么验收</th></tr></thead>
+        <tbody id="startAssetRows"></tbody>
+      </table>
+    </section>
+    <section class="panel">
+      <h2>怎么配置场景</h2>
+      <table class="start-table">
+        <thead><tr><th scope="col">配置</th><th scope="col">首版</th><th scope="col">对照版</th><th scope="col">验证</th></tr></thead>
+        <tbody id="startLayoutRows"></tbody>
+      </table>
+      <details id="startPlacementDetails" hidden>
+        <summary>查看示范件的坐标和朝向</summary>
+        <p>坐标来自下方白盒，单位为米。XY 是平面，Z 是高度，朝向为绕 Z 旋转。</p>
+        <div id="startPlacements"></div>
+      </details>
+    </section>
+    <section id="startKit" class="panel" hidden>
+      <div class="row spread"><h2>同一套部件，搭两种走法</h2><span class="tag">浏览器白盒预演</span></div>
+      <div class="start-scenes" role="group" aria-label="比较两种布局">
+        <button type="button" data-kit-scene="A" class="primary" aria-pressed="true">A · 开阔前庭</button>
+        <button type="button" data-kit-scene="B" aria-pressed="false">B · 折角高台</button>
+      </div>
+      <p id="startKitDescription" class="small muted"></p>
+      <svg id="startKitImage" viewBox="18 16 680 294" role="img" aria-labelledby="startKitTitle"><title id="startKitTitle">可复用部件装配与走位预演</title><g></g></svg>
+      <div class="row">
+        <select id="startKitRoute" class="start-routes" aria-label="预演路线"></select>
+        <button id="startKitStep" class="primary" type="button">走一步</button>
+        <button id="startKitReset" class="quiet" type="button">回到入口</button>
+      </div>
+      <p id="startKitEvent" class="callout" aria-live="polite"></p>
+      <p id="startKitCounts" class="small muted"></p>
+    </section>
+    <section class="panel row">
+      <button id="startToDesign" class="quiet" type="button">回看庭院布局和镜头</button>
+      <button id="startToCard" class="primary" type="button">带到制作卡草稿</button>
+    </section>
+  </div>
+  <p id="startStatus" class="small muted" role="status" aria-live="polite"></p>
+</section>

@@ -1,0 +1,111 @@
+body.canvas-mode { overflow:hidden; background:#090909 }
+.canvas-mode .shell { display:block; min-height:0 }
+.canvas-mode .shell > aside,
+.canvas-mode .workspace > .topbar,
+.canvas-mode #globalStatus { display:none }
+.canvas-mode .content { max-width:none; margin:0; padding:0 }
+#view-canvas {
+  --canvas-line:#30302d;
+  --canvas-text:#f0f0eb;
+  --canvas-muted:#a8a8a1;
+  --canvas-accent:#daf380;
+  position:relative;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  background:#090909;
+  color:var(--canvas-text);
+  isolation:isolate;
+}
+#view-canvas [hidden] { display:none !important }
+#view-canvas button { background:#222220; border-color:#393934; color:inherit; border-radius:7px; padding:6px 10px; font-size:13px }
+#view-canvas button:hover:not(:disabled) { background:#30302a; border-color:#66665a }
+#view-canvas button.primary { background:var(--canvas-accent); color:#232a13; border-color:var(--canvas-accent) }
+.canvas-header {
+  position:absolute; z-index:3; inset:0 0 auto;
+  min-height:57px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background:#101010; border-bottom:1px solid #232322;
+}
+.canvas-project { display:flex; gap:17px; align-items:center; min-width:0 }
+.canvas-project strong { font-size:17px; letter-spacing:.15em; color:var(--canvas-accent) }
+.canvas-project span { color:#cacac2; font-size:13px; border-left:1px solid #383833; padding-left:16px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+#view-canvas .canvas-menu { padding:0; border:0; flex:none }
+.canvas-menu summary { list-style:none; font-size:13px; padding:6px 9px; border:1px solid #30302d; border-radius:7px }
+.canvas-menu summary::-webkit-details-marker { display:none }
+.canvas-menu summary span { color:var(--canvas-muted); margin-left:7px }
+.canvas-files { position:absolute; top:48px; right:23px; z-index:4; width:min(335px, calc(100vw - 28px)); padding:15px; border:1px solid #393934; border-radius:12px; background:#181817; box-shadow:0 14px 40px #000a }
+.canvas-files h2 { font-size:14px; margin:0 0 10px }
+#canvasFiles { max-height:35vh; overflow:auto; display:grid; gap:7px }
+#canvasFiles button { text-align:left; overflow-wrap:anywhere }
+#canvasFiles p { margin:0 0 9px; color:var(--canvas-muted); font-size:13px }
+.canvas-file-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px }
+.canvas-viewport {
+  position:absolute; inset:57px 0 0; overflow:hidden; touch-action:none; cursor:grab;
+  background-color:#090909;
+  background-image:radial-gradient(circle, #282826 0.8px, transparent 0.8px); background-size:24px 24px;
+}
+.canvas-viewport.is-moving { cursor:grabbing }
+.canvas-viewport.is-drop { box-shadow:inset 0 0 0 2px var(--canvas-accent) }
+.canvas-world { position:absolute; inset:0; transform-origin:0 0; pointer-events:none }
+.canvas-edges { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none }
+.canvas-edges path { fill:none; stroke:#57594a; stroke-width:1.5; vector-effect:non-scaling-stroke }
+.canvas-edges path.reference { stroke:#555c68; stroke-dasharray:4 5 }
+.canvas-empty { position:absolute; inset:0 18px 110px; display:grid; align-content:center; justify-items:center; text-align:center; pointer-events:none }
+.canvas-empty > button { pointer-events:auto }
+.canvas-empty h1 { font-size:clamp(24px, 4vw, 37px); letter-spacing:-.035em; margin:0 0 7px }
+.canvas-empty p { color:var(--canvas-muted); font-size:14px; margin:0 0 18px }
+.canvas-mark { position:relative; width:45px; height:39px; margin-bottom:22px }
+.canvas-mark::before, .canvas-mark::after { content:""; position:absolute; left:8px; top:16px; width:33px; height:1px; background:#666c51; transform-origin:left; transform:rotate(29deg) }
+.canvas-mark::after { transform:rotate(-29deg) }
+.canvas-mark i { position:absolute; z-index:1; width:9px; height:9px; border:1px solid var(--canvas-accent); border-radius:50%; background:#14170e; left:1px; top:12px }
+.canvas-mark i:nth-child(2) { left:35px; top:0 }
+.canvas-mark i:nth-child(3) { left:35px; top:26px }
+.canvas-node {
+  pointer-events:auto; position:absolute; width:322px; color:#efefe9;
+  border:1px solid var(--canvas-line); border-radius:12px; overflow:hidden;
+  background:#171716; box-shadow:0 12px 26px #0005; cursor:default;
+}
+.canvas-node.is-selected { border-color:#929b6d }
+.canvas-node[data-kind="note"], .canvas-node[data-kind="answer"] { background:#1d1f19 }
+.canvas-node[data-kind="draft"], .canvas-node[data-kind="check"] { border-color:#51583c }
+.canvas-node[data-kind="asset"] { background:#181a1e }
+.canvas-node[data-kind="check"] { background:#1e1b15 }
+.canvas-node-head { display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:36px; padding:0 9px 0 13px; cursor:grab; user-select:none; touch-action:none; border-bottom:1px solid #ffffff0e }
+.canvas-node-head span { color:#b7b7ac; font-size:12px; font-weight:650 }
+.canvas-node[data-kind="question"] .canvas-node-head span, .canvas-node[data-kind="draft"] .canvas-node-head span { color:var(--canvas-accent) }
+#view-canvas .canvas-node-head button { padding:2px 6px; color:#c8c8bf; background:transparent; border-color:transparent; line-height:1.4 }
+.canvas-node-body { padding:12px 13px 14px; overflow-wrap:anywhere }
+.canvas-node-body p { white-space:pre-wrap; font-size:14px; line-height:1.6; margin:0; max-height:275px; overflow:auto }
+.canvas-node-body img { display:block; width:100%; max-height:215px; object-fit:contain; background:#111; border-radius:5px; margin-bottom:9px }
+.canvas-node-options { display:flex; flex-wrap:wrap; gap:6px; margin-top:11px }
+#view-canvas .canvas-node-options button { text-align:left; white-space:normal; padding:4px 7px; line-height:1.45; font-size:12px }
+.canvas-node-options button[aria-pressed="true"] { color:var(--canvas-accent) !important; border-color:#777e59 !important }
+.canvas-controls { position:absolute; bottom:142px; right:24px; display:flex; gap:3px; padding:4px; background:#151514; border:1px solid #2a2a27; border-radius:9px; z-index:2 }
+#view-canvas .canvas-controls button { background:transparent; border-color:transparent; min-width:29px; padding:4px 7px; color:#cacac2; font-variant-numeric:tabular-nums }
+.canvas-composer {
+  position:absolute; z-index:2; left:50%; bottom:22px; transform:translateX(-50%);
+  width:min(670px, calc(100% - 36px)); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 8px; align-items:center;
+  padding:9px 10px 9px 14px; background:#1a1a19; border:1px solid #41413b; border-radius:13px; box-shadow:0 10px 32px #000b;
+}
+.canvas-composer:focus-within { border-color:#747c53 }
+.canvas-reply-to, #canvasStatus { grid-column:1/-1; font-size:12px; color:var(--canvas-muted); overflow-wrap:anywhere }
+#canvasStatus:empty { display:none }
+#canvasStatus.is-error { color:#ffb1a5 }
+#canvasInput { background:transparent; border:0; padding:7px 0; min-height:34px; max-height:105px; resize:none; font-size:14px; line-height:1.5; field-sizing:content }
+#canvasInput::placeholder { color:#a0a09a }
+.canvas-composer-actions { display:flex; align-items:center; gap:5px }
+#view-canvas #canvasAttach, #view-canvas #canvasSend { padding:0; min-width:32px; height:32px; font-size:20px; line-height:1 }
+#view-canvas #canvasSend { background:var(--canvas-accent); border-color:var(--canvas-accent); color:#232a13 }
+.canvas-dialog { width:min(520px,calc(100% - 28px)); color:var(--canvas-text); background:#1b1b1a; border:1px solid #4a4a41; border-radius:13px; padding:19px; z-index:5 }
+.canvas-dialog::backdrop { background:#000a }
+.canvas-dialog textarea { background:#121211; margin-bottom:12px; min-height:140px }
+.canvas-dialog pre { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; font-size:13px; max-height:45vh; overflow:auto }
+.canvas-dialog .row { justify-content:flex-end }
+@media(max-width:600px) {
+  .canvas-header { padding:0 13px }
+  .canvas-files { right:12px }
+  .canvas-controls { right:13px }
+  .canvas-composer { width:calc(100% - 22px); bottom:12px }
+  .canvas-project { gap:9px }
+  .canvas-project span { padding-left:9px }
+}

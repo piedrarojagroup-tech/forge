@@ -1,0 +1,67 @@
+<section id="view-canvas" class="view active" aria-label="FORGE 创作画布">
+  <header class="canvas-header">
+    <div class="canvas-project"><strong>FORGE</strong><span>我的创作项目</span></div>
+    <details id="canvasMenu" class="canvas-menu">
+      <summary>项目资料 <span aria-hidden="true">⌄</span></summary>
+      <div class="canvas-files">
+        <h2>画布上的素材</h2>
+        <div id="canvasFiles"></div>
+        <div class="canvas-file-actions">
+          <button type="button" id="canvasAddFile">添加图片</button>
+          <button type="button" data-view="materials">已保存的资料</button>
+          <button type="button" data-view="start">制作计划</button>
+        </div>
+        <div class="canvas-file-actions">
+          <button type="button" id="canvasExport">导出项目</button>
+          <button type="button" id="canvasImport">导入项目</button>
+          <button type="button" id="canvasConnect">连接 ChatGPT</button>
+        </div>
+      </div>
+    </details>
+  </header>
+  <div id="canvasViewport" class="canvas-viewport" aria-label="创作节点与连线">
+    <div id="canvasWorld" class="canvas-world">
+      <svg id="canvasEdges" class="canvas-edges" aria-hidden="true"></svg>
+      <div id="canvasNodes"></div>
+    </div>
+    <div id="canvasEmpty" class="canvas-empty">
+      <div class="canvas-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h1>你想做一个什么样的游戏？</h1>
+      <p>聊一个想法，或者拖一张参考图进来。</p>
+      <button type="button" id="canvasExplore">我还没想好</button>
+    </div>
+  </div>
+  <div class="canvas-controls" aria-label="画布视图">
+    <button type="button" id="canvasRecent" aria-label="前往最新节点" title="前往最新节点">↘</button>
+    <button type="button" id="canvasZoomOut" aria-label="缩小">−</button>
+    <button type="button" id="canvasFit" title="查看全图" aria-label="缩放至全图">100%</button>
+    <button type="button" id="canvasZoomIn" aria-label="放大">+</button>
+  </div>
+  <form id="canvasComposer" class="canvas-composer">
+    <div id="canvasReplyTo" class="canvas-reply-to" hidden></div>
+    <textarea id="canvasInput" rows="1" maxlength="12000" aria-label="和 FORGE 聊聊" placeholder="说说你想做的游戏…"></textarea>
+    <div class="canvas-composer-actions">
+      <button type="button" id="canvasAttach" aria-label="添加参考图" title="添加参考图">＋</button>
+      <button type="button" id="canvasCheck" hidden>找缺项</button>
+      <button type="button" id="canvasAI" hidden>问 AI</button>
+      <button type="submit" id="canvasSend" aria-label="发送" title="发送">↑</button>
+    </div>
+    <input id="canvasFileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden aria-label="选择参考图">
+    <div id="canvasStatus" role="status" aria-live="polite"></div>
+  </form>
+  <dialog id="canvasEdit" class="canvas-dialog">
+    <form id="canvasEditForm">
+      <label for="canvasEditText" id="canvasEditLabel">编辑节点</label>
+      <textarea id="canvasEditText" maxlength="12000" required></textarea>
+      <div class="row"><button type="button" id="canvasCancelEdit">取消</button><button type="submit" class="primary">保存修改</button></div>
+    </form>
+  </dialog>
+  <dialog id="canvasAIReview" class="canvas-dialog">
+    <form id="canvasAIForm">
+      <h2>发送给 ChatGPT</h2>
+      <p class="small muted">接下来会发送以下文字。参考图保留在本机。</p>
+      <pre id="canvasAIContext"></pre>
+      <div class="row"><button type="button" id="canvasAICancel">取消</button><button type="submit" class="primary">确认发送</button></div>
+    </form>
+  </dialog>
+</section>

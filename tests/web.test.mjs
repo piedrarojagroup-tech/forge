@@ -1,0 +1,77 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { Readable } from 'node:stream';
+import vm from 'node:vm';
+
+test('local UI serves its page and stores a real idea through protected API', async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'forge-web-'));
+  process.env.FORGE_DATA_DIR = root;
+  process.env.FORGE_NO_LISTEN = '1';
+  try {
+    const { handleRequest } = await import('../apps/web/server.mjs');
+    async function call(method, url, token, payload) {
+      const content = payload ? JSON.stringify(payload) : '';
+      const req = Readable.from(content ? [Buffer.from(content)] : []);
+      Object.assign(req, { method, url, headers: { host: '127.0.0.1:8787', origin: 'http://127.0.0.1:8787', 'x-forge-session': token } });
+      const result = { status: 0, body: '' };
+      const res = { writeHead(code) { result.status = code; return this; }, end(value = '') { result.body += value; return this; } };
+      await handleRequest(req, res);
+      return result;
+    }
+    const page = await call('GET', '/');
+    assert.equal(page.status, 200);
+    assert.match(page.body, /FORGE/);
+    const token = page.body.match(/const token = '([a-f0-9]{64})'/)?.[1];
+    assert.ok(token);
+    for (const script of page.body.matchAll(/<script>([\s\S]*?)<\/script>/g)) new vm.Script(script[1]);
+    assert.match(page.body, /id="view-design"/);
+    const designRequest = { message: '让绕路更值得', current: { clue: 'current', gallery: 'framed', lookout: 'none' } };
+    assert.equal((await call('POST', '/api/design-review', token, designRequest)).status, 400);
+    assert.equal((await call('POST', '/api/design-review', token, { ...designRequest, consent: true })).status, 412);
+    assert.equal((await call('POST', '/api/intakes', 'wrong', { idea: 'A room that reacts to touch' })).status, 403);
+    const saved = await call('POST', '/api/intakes', token, { idea: 'A room that reacts to touch' });
+    assert.equal(saved.status, 200);
+    const id = JSON.parse(saved.body).intake.id;
+    const reread = await call('GET', `/api/intake?id=${id}`, token);
+    assert.equal(JSON.parse(reread.body).intake.idea, 'A room that reacts to touch');
+    const status = JSON.parse((await call('GET', '/api/status', token)).body);
+    assert.equal(status.intakes.find(row => row.id === id).revision, 1);
+    const sketchBytes = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jfaoAAAAASUVORK5CYII=';
+    const imageSave = await call('POST', '/api/intakes', token, { idea: '', image: { name: 'sketch.png', data: `data:image/png;base64,${sketchBytes}` } });
+    assert.equal(imageSave.status, 200);
+    const imageId = JSON.parse(imageSave.body).intake.id;
+    const image = await call('GET', `/api/image?id=${imageId}`, token);
+    assert.equal(image.status, 200);
+    const context = JSON.parse((await call('GET', `/api/context?id=${imageId}`, token)).body);
+    assert.equal(context.image_attached, true);
+    assert.match(context.text, /creative collaborator/);
+    const studio = JSON.parse((await call('GET', '/api/studio', token)).body);
+    assert.equal(studio.projects.length, 2);
+    const created = await call('POST', '/api/cards', token, { intake_id: id, intent: 'Test a changing room', player_value: 'A meaningful route choice', gdd_text: 'A single action changes an object state', option: 'proxy', acceptance: 'Two distinct states\nReset restores baseline' });
+    assert.equal(created.status, 200);
+    const card = JSON.parse(created.body).card;
+    const premature = await call('POST', '/api/cards/review', token, { card_id: card.card_id, revision: card.revision, action: 'approve' });
+    assert.notEqual(premature.status, 200);
+    const review = JSON.parse((await call('POST', '/api/cards/review', token, { card_id: card.card_id, revision: card.revision, action: 'review' })).body).card;
+    const approve = await call('POST', '/api/cards/review', token, { card_id: card.card_id, revision: review.revision, action: 'approve' });
+    assert.equal(approve.status, 200);
+    const cards = JSON.parse((await call('GET', '/api/cards', token)).body).cards;
+    assert.equal(cards[0].status, 'approved');
+    const historyRoute = `/api/cards/history?id=${card.card_id}`;
+    assert.equal((await call('GET', historyRoute, 'wrong')).status, 403);
+    const historyResponse = await call('GET', historyRoute, token);
+    assert.equal(historyResponse.status, 200);
+    const history = JSON.parse(historyResponse.body);
+    assert.equal(history.latest_revision, 3);
+    assert.deepEqual(history.revisions.map(row => row.status), ['approved', 'reviewed', 'draft']);
+    assert.deepEqual(history.revisions[0], cards[0]);
+    assert.deepEqual(history.revisions[2], card);
+    assert.equal((await call('GET', '/api/cards/history?id=invalid', token)).status, 400);
+    assert.equal((await call('GET', '/api/cards/history?id=CARD-1234567890', token)).status, 404);
+    const stale = await call('POST', '/api/cards/review', token, { card_id: card.card_id, revision: card.revision, action: 'approve' });
+    assert.notEqual(stale.status, 200);
+  } finally { await fs.rm(root, { recursive: true, force: true }); }
+});

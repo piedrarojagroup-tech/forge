@@ -1,5 +1,7 @@
 # Reviewed distribution files. A mapping installs a public template at its runtime path.
 README.md
+README.zh-CN.md
+docs/forge-readme-cover.png
 LICENSE
 skills/forge-creative-partner/SKILL.md
 release/templates/capabilities.md

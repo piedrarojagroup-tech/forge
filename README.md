@@ -1,5 +1,8 @@
 # FORGE
 
+**[下载 FORGE v0.1.0-preview.3 / Download the Codex Agent](https://github.com/piedrarojagroup-tech/forge/releases/tag/v0.1.0-preview.3)**  
+解压发行页的 ZIP，在 Codex 打开 `FORGE` 文件夹，然后发送 **启动 FORGE**。
+
 在 Codex 打开这个文件夹，输入 **启动 FORGE**，再说你想解决什么。已有项目会从原画布、已定设计和资产编号继续。第一次打开解压后的新副本时，FORGE 会检查并补齐这个文件夹里的专业角色配置。
 
 FORGE helps game artists, designers, and small teams turn ideas and existing artwork into a clear plan for what to make next. Start with a sketch, a mechanic, a few references, or assets you already have. Talk through the choices in Codex and keep the decisions, revisions, and deliverables together on one editable canvas.

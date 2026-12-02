@@ -109,3 +109,121 @@ body.canvas-mode { overflow:hidden; background:#090909 }
   .canvas-project { gap:9px }
   .canvas-project span { padding-left:9px }
 }
+
+/* The offline canvas and manuscript use the same studio surfaces as the connected workspace. */
+#view-canvas { --ink:var(--forge-ink); --plum:var(--forge-focus); --edge:var(--forge-rule); --paper:var(--forge-paper); --canvas-text:var(--ink); --canvas-muted:var(--forge-muted); --canvas-accent:var(--forge-focus-on-paper); color-scheme:dark; background:var(--forge-board) }
+.canvas-header { background:var(--forge-panel); border-color:var(--edge); gap:16px; z-index:4 }
+.canvas-project strong { color:var(--forge-ink) }
+.canvas-project span { border-color:var(--edge); color:var(--forge-muted) }
+.canvas-modes { display:flex; gap:2px; margin-right:auto; background:var(--forge-panel); border-radius:7px; padding:3px }
+#view-canvas button { color:var(--forge-ink); background:var(--forge-panel); border-color:var(--edge) }
+#view-canvas button:hover:not(:disabled) { background:var(--forge-panel-raised); border-color:var(--forge-rule) }
+#view-canvas button:focus-visible,#view-canvas summary:focus-visible { outline-color:var(--plum) }
+#view-canvas button.primary,#view-canvas #canvasSend { background:var(--forge-focus); color:#231e18; border-color:var(--forge-focus) }
+#view-canvas .canvas-modes button { border:0; background:transparent; white-space:nowrap }
+#view-canvas .canvas-modes button[aria-pressed=true] { color:var(--forge-focus); background:var(--forge-selected); box-shadow:0 1px 3px #38294925 }
+.canvas-menu summary { border-color:var(--edge); color:var(--forge-ink) }
+.canvas-files,.canvas-dialog { color:var(--ink); background:var(--paper); border-color:var(--edge); box-shadow:0 12px 36px #44394826 }
+#view-canvas :is(input,select,textarea) { background:var(--forge-panel); border-color:var(--edge); color:var(--ink) }
+#view-canvas :is(input,textarea)::placeholder { color:var(--forge-muted) }
+#view-canvas label { color:var(--forge-muted) }
+.canvas-viewport { left:66px; background-color:var(--forge-board); background-image:radial-gradient(circle,var(--forge-dot) .9px,transparent 1px) }
+#studioRail { position:absolute; z-index:3; inset:57px auto 0 0; width:66px; background:var(--forge-panel); display:flex; flex-direction:column; padding:14px 5px; gap:6px }
+#view-canvas #studioRail button { display:grid; justify-content:center; gap:2px; align-content:center; text-align:center; color:var(--forge-ink); background:transparent; border:1px solid transparent; font-size:11px; min-height:51px }
+#studioRail button b { font:400 22px/1 system-ui; }
+#view-canvas #studioRail button:hover { background:var(--forge-selected); border-color:var(--forge-rule) }
+.canvas-node,.canvas-node[data-kind] { color:var(--forge-ink); background:var(--forge-panel); border-color:var(--forge-rule); border-radius:5px; box-shadow:0 3px 9px #41373520 }
+.canvas-node.is-selected { outline:2px solid var(--forge-focus); outline-offset:2px }
+.canvas-node-head { border-bottom-color:var(--forge-rule); background:var(--forge-panel-raised) }
+.canvas-node-head span { margin-right:auto; color:var(--forge-ink) }
+#view-canvas .canvas-node-head button { color:var(--forge-muted) }
+.canvas-node[data-kind="asset"] .canvas-node-body { display:flex; flex-direction:column; gap:5px; align-items:stretch; padding:9px 9px 13px }
+.canvas-node-body img { border-radius:1px; background:var(--forge-panel); margin:0; height:auto; max-height:245px; object-fit:contain }
+.canvas-node-body:has(img) p { font-size:12px; color:var(--forge-muted) }
+.canvas-node[data-kind="memo"] { background:var(--forge-panel-raised) }
+.canvas-node[data-kind="memo"] .canvas-node-head { background:var(--forge-selected) }
+.canvas-edges path { stroke:#a79b9e }
+.canvas-edges path.entity-link { stroke:#cbb88b; stroke-width:2 }
+.canvas-empty h1 { color:var(--forge-ink) }
+.canvas-controls,.canvas-composer { background:var(--forge-panel); border-color:var(--edge); box-shadow:0 4px 17px #48394816 }
+.canvas-composer { left:calc(50% + 33px); width:min(670px,calc(100% - 110px)) }
+#view-canvas #canvasInput { background:transparent }
+#view-canvas .canvas-controls button { color:var(--forge-muted) }
+.canvas-mark i { background:var(--forge-focus) }
+.canvas-mark::before,.canvas-mark::after { background:var(--forge-focus) }
+.studio-excerpt { font-size:13px!important; color:var(--forge-muted); margin-top:7px!important }
+.studio-swatches { display:flex; max-width:100%; flex-wrap:wrap; gap:3px; margin:9px 0 0 }
+.studio-swatch { min-width:46px; flex:1; display:flex; flex-direction:column }
+.studio-swatch i { min-height:38px; border-radius:2px; border:1px solid #0001 }
+.studio-swatch small { font:10px/1.7 ui-monospace,monospace; color:var(--forge-muted) }
+#studioEditor { --border:var(--forge-rule); position:absolute; inset:57px 0 0; display:grid; grid-template-columns:minmax(155px,19%) minmax(230px,1fr) minmax(200px,23%); background:var(--forge-board) }
+.studio-editing :is(#studioRail,.canvas-viewport,.canvas-composer,.canvas-controls) { display:none }
+.studio-binder,.studio-context,.studio-paper { overflow:auto; min-width:0; padding:19px 16px }
+.studio-binder { background:var(--forge-panel); border-right:1px solid var(--border) }
+.studio-context { background:var(--forge-panel); border-left:1px solid var(--border) }
+#studioEditor header,#studioPeek header { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:15px }
+#studioEditor h2 { margin:0; font-size:16px; color:var(--forge-ink) }
+#studioEditor header button { padding:2px 8px }
+#studioTree h3,#studioLinks h3 { font-size:11px; color:var(--forge-muted); margin:20px 6px 5px }
+#view-canvas :is(#studioTree,#studioLinks) button { display:block; width:100%; padding:7px 8px; text-align:left; background:transparent; border:0; font-size:13px; white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+#view-canvas #studioTree button[aria-current=true] { background:var(--forge-selected); color:var(--forge-ink); font-weight:650 }
+#studioFilter { padding:6px 8px; font-size:12px }
+.studio-paper { background:var(--forge-paper); padding:clamp(20px,4vw,65px); }
+#studioPage { max-width:720px; margin:0 auto }
+#studioTitle { font:600 clamp(20px,3.5vw,36px)/1.3 Georgia,'Songti SC',serif; margin:20px 0; overflow-wrap:anywhere }
+.studio-document-meta { display:flex; justify-content:space-between; color:var(--forge-muted); font-size:12px }
+#studioPage label { margin-top:21px; font-size:12px }
+#view-canvas #studioBody { padding:0; border:0; min-height:36vh; background:transparent; font:17px/1.9 Georgia,'Songti SC',serif; resize:vertical }
+#studioEditor img { max-height:240px; max-width:100%; object-fit:contain; display:block }
+#studioPaperEmpty h2 { margin-bottom:15px }
+#studioPeek { padding:12px; background:var(--paper); border:1px solid var(--edge); border-radius:6px; margin-top:20px; box-shadow:0 2px 8px #4c3c4d0b }
+#studioPeek header { font-size:11px; color:var(--forge-muted); margin-bottom:4px }
+#studioPeek h3,#studioPeek p { overflow-wrap:anywhere; white-space:pre-wrap; margin:6px 0; }
+.studio-hint,#studioPeek p { font-size:13px; color:var(--forge-muted) }
+#studioAdd label { margin-top:10px }
+#studioAdd textarea { min-height:65px; margin:0 }
+#studioAdd .row,#studioRelate .row { margin-top:16px }
+.studio-color-editor { display:flex; align-items:center; gap:8px; margin-bottom:5px }
+.studio-color-editor input[type=color] { padding:2px; width:45px; height:33px }
+.studio-color-editor input[type=text] { width:110px; padding:4px 8px; }
+#studioRelate { max-height:80dvh }
+#studioLinkOptions { max-height:40vh; overflow:auto; margin-top:14px }
+#studioLinkOptions label { display:flex; align-items:baseline; gap:10px; overflow-wrap:anywhere }
+#studioLinkOptions input { width:auto }
+#studioLinkOptions label span { color:var(--forge-muted); font-size:12px }
+@media(max-width:720px) {
+ .canvas-header { gap:6px; padding:0 8px }
+ .canvas-project span { display:none }
+ #studioRail { width:50px; padding:10px 2px; gap:3px }
+ .canvas-viewport { left:50px }
+ .canvas-composer { left:calc(50% + 25px); width:calc(100% - 65px) }
+ #studioEditor { grid-template-columns:108px minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto }
+ .studio-context { grid-column:2; max-height:32dvh; border-top:1px solid var(--edge); border-left:0 }
+ .studio-binder { grid-row:1/3 }
+ .studio-paper,.studio-context,.studio-binder { padding:10px }
+ .canvas-menu summary { font-size:12px; padding:5px }
+ #view-canvas .canvas-modes button { padding:5px 6px; font-size:12px }
+}
+
+.canvas-empty p{color:var(--forge-muted)}
+
+/* Common shell for the offline notebook and the service-backed production tools. */
+body:not(.canvas-mode){
+  --bg:var(--forge-board);--surface:var(--forge-panel-raised);--line:var(--forge-rule);
+  --muted:var(--forge-muted);--text:var(--forge-ink);--accent:var(--forge-focus);
+  --ink:#302818;--warm:#e1bd8c;font-family:var(--forge-font-ui);
+}
+body:not(.canvas-mode) .shell>aside{background:var(--forge-panel)}
+body:not(.canvas-mode) .brand{font-size:20px;letter-spacing:.1em}
+body:not(.canvas-mode) .brand span{color:inherit}
+body:not(.canvas-mode) .nav button{padding:8px 10px;border-radius:2px;font-size:14px;color:var(--forge-muted)}
+body:not(.canvas-mode) .nav button.active{background:#333b37;color:var(--forge-ink);box-shadow:inset 2px 0 var(--forge-focus)}
+body:not(.canvas-mode) .topbar{background:var(--forge-panel)}
+body:not(.canvas-mode) .titleline{padding-bottom:14px;border-bottom:1px solid var(--forge-rule)}
+body:not(.canvas-mode) h1{font:600 var(--forge-type-title)/1.32 var(--forge-font-reading)}
+body:not(.canvas-mode) .panel{border:none;border-top:1px solid var(--forge-rule);background:transparent;border-radius:0;padding:18px 0}
+body:not(.canvas-mode) .panel h2{font:600 var(--forge-type-section)/1.4 var(--forge-font-ui)}
+body:not(.canvas-mode) .empty{border:0;border-left:2px solid var(--forge-rule);border-radius:0;padding:10px 14px}
+body:not(.canvas-mode) :is(button,input,select,textarea){border-radius:var(--forge-radius)}
+body:not(.canvas-mode) :is(input,select,textarea){background:var(--forge-panel)}
+body:not(.canvas-mode) .split{column-gap:clamp(20px,3vw,52px)}

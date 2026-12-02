@@ -32,18 +32,20 @@
     $('canvasStatus').classList.toggle('is-error', error);
   };
 
+  let studio;
   function save() {
     const snapshot = structuredClone(board);
     pendingSave = pendingSave.then(async () => {
       const saved = await window.forgeBrowserStore.saveCanvas(snapshot, savedRevision);
       savedRevision = saved.revision;
       saveFailed = false;
-    }).catch(error => { saveFailed = true; status(error.message, true); });
+      studio?.saved();
+    }).catch(error => { saveFailed = true; status(error.message, true); studio?.saved(error.message); });
   }
 
   function nodeHeight(node) {
     if (!node) return 0;
-    return nodeEl(node.id)?.offsetHeight || ({ note: 105, answer: 98, question: 176, draft: 216, asset: 265, check: 155, ai: 175 })[node.kind];
+    return nodeEl(node.id)?.offsetHeight || ({ note: 105, answer: 98, question: 176, draft: 216, asset: 265, check: 155, ai: 175 })[node.kind] || 140;
   }
 
   function add(kind, text, parent, options = {}) {
@@ -84,10 +86,10 @@
 
   function next(parent) {
     const progress = direction(board, parent?.id);
+    if (progress.drafted) return parent;
     const key = Object.keys(fields).find(field => !progress.answers[field]);
     if (key) return add('question', fields[key].question, parent, { field: key });
-    if (!progress.drafted) return add('draft', draftText(board, parent.id), parent);
-    return parent;
+    return add('draft', draftText(board, parent.id), parent);
   }
 
   function check(parent) {
@@ -132,9 +134,12 @@
   function drawEdges() {
     const svg = $('canvasEdges');
     svg.replaceChildren();
-    for (const node of board.nodes) {
-      const parent = getNode(node.parent);
-      const source = nodeEl(node.parent);
+    const edges = board.nodes.filter(node => node.parent).map(node => [node.parent, node.id, false]);
+    for (const [a, b] of board.links || []) edges.push([a, b, true]);
+    for (const [from, to, linked] of edges) {
+      const node = getNode(to);
+      const parent = getNode(from);
+      const source = nodeEl(from);
       const destination = nodeEl(node.id);
       if (!parent || !source || !destination) continue;
       const horizontal = Math.abs(node.x - parent.x) > cardWidth + 25;
@@ -148,7 +153,7 @@
       path.setAttribute('d', horizontal
         ? `M ${x1} ${y1} C ${x1 + offset} ${y1}, ${x2 - offset} ${y2}, ${x2} ${y2}`
         : `M ${x1} ${y1} C ${x1} ${y1 + offset}, ${x2} ${y2 - offset}, ${x2} ${y2}`);
-      if (node.kind === 'asset') path.setAttribute('class', 'reference');
+      if (linked || node.kind === 'asset') path.setAttribute('class', linked ? 'entity-link' : 'reference');
       svg.append(path);
     }
   }
@@ -306,8 +311,14 @@
         editButton.onclick = event => { event.stopPropagation(); edit(node); };
         heading.append(editButton);
       }
+      const relate = textEl('button', '关联');
+      relate.type = 'button';
+      relate.setAttribute('aria-label', '关联' + node.text.slice(0, 50));
+      relate.onclick = event => { event.stopPropagation(); studio.link(node); };
+      heading.append(relate);
       const content = textEl('div', '', 'canvas-node-body');
       content.append(textEl('p', node.text));
+      studio?.decorate(content, node);
       if (node.kind === 'asset') renderImage(content, node.assetId);
       if (node.kind === 'question') {
         const options = textEl('div', '', 'canvas-node-options');
@@ -332,11 +343,13 @@
       nodes.append(article);
     }
     drawEdges();
+    studio?.refresh();
     renderFiles();
     updateComposer();
   }
 
   function edit(node) {
+    if (studio.edit(node)) return;
     if (node.kind === 'question') return input.focus();
     editing = node.id;
     $('canvasEditLabel').textContent = '编辑' + labels[node.kind];
@@ -509,6 +522,19 @@
     if (board.nodes.length >= 500) return status('画布已有 500 个节点。请先导出项目。', true);
     finish(check(target()), true);
   };
+  $('canvasLocalCheck').onclick = () => {
+    const request = input.value.trim();
+    if (!request) { input.focus(); return status('写一句你想检查什么。'); }
+    if (board.nodes.length >= 500) return status('画布已有 500 个节点。请先导出项目。', true);
+    const parent = target();
+    const objects = board.nodes.map(node => ({...node, name: node.title || node.text?.split('\n')[0]}));
+    const edges = board.nodes.filter(node => node.parent).map(node => ({from:node.parent,to:node.id}));
+    const report = inspectProjectTask({request,targetId:parent?.id,objects,edges,locale:'zh-Hans'});
+    if (report.requiresCodex) return status(report.pending);
+    const note = [report.title+' · '+report.name,request,...report.evidence,report.nextLabel+' · '+report.guidance,report.pending].join('\n');
+    finish(add('note', note, parent));
+    status('本机检查已加入画布。');
+  };
   $('canvasComposer').onsubmit = event => {
     event.preventDefault();
     const parent = target();
@@ -571,6 +597,7 @@
       updateComposer();
     }
   };
+  $('emptyAddReference').onclick = () => $('canvasAddFile').click();
   $('canvasConnect').onclick = () => { menu.open = false; switchView('explore'); $('mobileConnect').focus(); };
   $('canvasExport').onclick = async () => {
     menu.open = false;
@@ -631,5 +658,7 @@
       attachedBounds = viewport.clientWidth;
     });
   });
+  studio = forgeCanvasStudio({ board: () => board, ready: () => ready, target, getNode, add, save, render, focusNode,
+    select, renderImage, upload: () => fileInput.click(), status, labels });
   load();
 })();

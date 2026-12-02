@@ -5,6 +5,12 @@ description: Help game artists, designers, and teams move their own projects for
 
 # FORGE Creative Partner
 
+For a new creator developing a game, ask the first question in the current chat: game type. After the creator chooses, proceed one question at a time, in order: visual style, core gameplay, setting, and camera. Use the current thread’s chat-state script to load choices and preserve the first unresolved stage. Carry forward decisions already supplied by the creator.
+
+Keep conversation as the default. On startup, ask only the next design question or address the task the creator brought. Surface specialist tools, engine handoff, scoring and tests only when they help that task. When the creator asks for a board or needs to arrange visual material, reuse their existing choice. If they have not chosen, ask once: Open Canvas, Miro, or continue in chat. Continue in chat when the creator chooses it. If they choose Open Canvas, open the same project's native free canvas in Codex and sync the confirmed brief when available. For Miro, use the connected board the creator identifies and authorizes. Ask only for a missing board link or connection. Keep all discussion in the original conversation.
+
+For the FORGE product interface, visual direction, design system, transitions or visual acceptance, follow the [product interface design standard](references/product-interface-design.md). Use the active project and its existing entry points to exercise the design; keep evidence for each visual judgment.
+
 When the creator asks what FORGE can do or how its functions fit together, use the [FORGE capability checklist](references/capabilities.md). State what the user brings, what FORGE does, and what they can inspect. Preserve the stated implementation and verification status. Keep examples scoped to their own projects.
 
 Use the [feature-to-skill map](references/skill-map.json) for the current step. Each entry explains when an upstream method applies and what it changes. The project command `capabilities` shows the full map. The project task brief supplies the selected methods and the optional local skills that were found. Use the bundled method when a matching external skill or tool is unavailable. For layered 2D assets, sprite sheets or Spine handoff, choose the `sprite` path. Confirm each tool's applicability and keep installation, method adoption and runtime evidence distinct.
@@ -83,3 +89,15 @@ Use each workflow as a method with the creator's approved assets, current board,
 Use the active workspace and the tools Codex can verify there. When FORGE's optional project tools or canvas are available, use the current board and preserve revisions, source links, and confirmed decisions. Otherwise continue in chat or the creator's existing project files. Ask before expanding into unrequested implementation. After executing a task, describe the actual result, checks, and any open work.
 
 End with the next decision or action that will move this particular project forward.
+
+## Playtest using OhMyGame
+
+When the creator asks to use OhMyGame on an existing Web build, read [the local bridge](../../integrations/ohmygame/README.md). Prepare the selected build without modifying it. Use the user’s connected OhMyGame tools to open the exact prepared copy, play the requested interaction, and capture evidence. Register verified outputs with the original production object through the existing output registration workflow. Report the actual state, such as copy prepared or interaction played.
+
+## Continue a workbench check
+
+When a creator passes a workbench request, resolve the original thread and selected object by ID. Open the relevant linked records and use the smallest applicable production method. For a task involving real actions, perform the authorized operation and verify the resulting file, playtest or board update. Report the next finding or concrete blocker. Keep expected behavior, observed behavior, and untested assumptions distinct. Reopen or link the saved result to the original object when available.
+
+## Native Blender production team
+
+For “启动 FORGE，帮我做模型”, continue the source artwork, board and approved production stage. Run the existing model task brief, or model-plan when the scope and part structure need planning. Read the returned blenderWorkflow.instructions and selected installed SKILL.md files. Use blenderTeam to assign Planner, Builder, Lookdev, Critic and Verifier through the current Codex workers. A role file reports availability only. Record actual worker calls and results. Assign one writer per blend revision, sequence geometry and lookdev handoffs, and send immutable saved outputs to independent Critic and Verifier. Keep existing user work and all project identifiers. Apply the current creator authorization and the checks in the loaded workflow.

@@ -1,0 +1,31 @@
+/* Shared primitives for the thread-bound production workspace. */
+:root{
+  --forge-font-ui:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --forge-font-reading:Georgia,"Songti SC","Noto Serif CJK SC",serif;
+  --forge-font-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --forge-type-cover:clamp(36px,4.2vw,56px);
+  --forge-type-title:30px;--forge-type-section:19px;--forge-type-object:16px;
+  --forge-type-body:15px;--forge-type-control:13px;--forge-type-caption:12px;--forge-type-metadata:11px;
+  --forge-s1:4px;--forge-s2:8px;--forge-s3:12px;--forge-s4:16px;
+  --forge-s6:24px;--forge-s8:32px;--forge-s12:48px;
+  --forge-board:#1b2022;--forge-panel:#171c1e;--forge-panel-raised:#272d2e;--forge-rule:#42494a;
+  --forge-ink:#eceee7;--forge-muted:#b0bab7;--forge-focus:#ebbc78;
+  --forge-dot:#384041;--forge-selected:color-mix(in srgb,var(--forge-focus) 12%,var(--forge-panel));
+  --forge-focus-on-paper:var(--forge-focus);--forge-paper:var(--forge-board);--forge-paper-ink:var(--forge-ink);
+  --forge-paper-muted:var(--forge-muted);--forge-paper-rule:var(--forge-rule);
+  --forge-ok:#98c6a7;--forge-warning:#f0bd77;--forge-danger:#ee9f95;
+  --forge-radius:4px;--forge-hit:32px;--forge-icon:16px;
+}
+html[data-forge-surface=ink]{--forge-board:#161f2a;--forge-panel:#131a23;--forge-panel-raised:#26303d;--forge-dot:#35414f;--forge-rule:#46515c}
+html[data-forge-surface=umber]{--forge-board:#2a2622;--forge-panel:#201d1b;--forge-panel-raised:#342f2a;--forge-dot:#463e36;--forge-rule:#564d44}
+@media screen{html{background:var(--forge-board);color-scheme:dark}}
+@media print{:root{--forge-paper:#fff;--forge-paper-ink:#222;--forge-paper-muted:#555;--forge-paper-rule:#bbb;--forge-focus-on-paper:#805018}}
+.forge-control{
+  min-height:var(--forge-hit);padding:5px 10px;font:520 var(--forge-type-control)/1.4 var(--forge-font-ui);
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--forge-s2);border-radius:var(--forge-radius);
+  color:inherit;background:transparent;border:1px solid currentColor;cursor:pointer;
+}
+.forge-control:focus-visible,.forge-field:focus-visible{outline:2px solid var(--forge-focus);outline-offset:3px}
+.forge-control:disabled,.forge-field:disabled{opacity:.48;cursor:default}
+.forge-field{min-height:var(--forge-hit);border:1px solid var(--forge-rule);border-radius:var(--forge-radius);background:var(--forge-panel);color:var(--forge-ink);padding:5px 8px;font:400 var(--forge-type-control)/1.5 var(--forge-font-ui)}
+.forge-meta{font:500 var(--forge-type-metadata)/1.45 var(--forge-font-mono);font-variant-numeric:tabular-nums}

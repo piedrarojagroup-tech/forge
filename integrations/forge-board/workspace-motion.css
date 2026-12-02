@@ -1,0 +1,71 @@
+/* Pan and drag are input-driven. Only a newly opened inspector, a preview or a
+   changed object receives a timed cue. The paper and artwork stay stationary. */
+:root {
+  --forge-motion-quick: 110ms;
+  --forge-motion-read: 150ms;
+  --forge-motion-ease: cubic-bezier(.2,.75,.22,1);
+  --forge-motion-mark: #a77d37;
+}
+.fm-mood .fm-view:focus-visible {
+  outline: 2px solid #e1bf7f;
+  outline-offset: -3px;
+}
+.fm-mood .mood-card[data-forge-dragged] {
+  z-index: 3;
+  outline: 2px solid #e6c181;
+  outline-offset: 2px;
+  cursor: grabbing;
+}
+.forge-workspace [data-forge-changed] {
+  outline: 2px solid var(--forge-motion-mark);
+  outline-offset: 2px;
+}
+.forge-workspace .fm-mood [data-forge-changed] {--forge-motion-mark:#e5bd7b}
+.forge-motion-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#settingsMenu .forge-motion-preference[aria-pressed=true]::after {
+  content: '✓';
+  margin-inline-start: auto;
+}
+@keyframes forge-drawer-enter{from{translate:48px 0;clip-path:inset(0 0 0 18%)}to{translate:0;clip-path:inset(0)}}
+@keyframes forge-library-enter{from{translate:-100% 0}to{translate:0}}
+@keyframes forge-inspect {
+  from {opacity: .7;translate: 5px 0}
+  to {opacity: 1;translate: 0}
+}
+@keyframes forge-revision {
+  0%,35% {outline-color:var(--forge-motion-mark)}
+  100% {outline-color:transparent}
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-forge-motion=reduced]) .fc-related .fc-detail,
+  :root:not([data-forge-motion=reduced]) .fc-editor-overlay:not([hidden]) {
+    animation: forge-inspect var(--forge-motion-read) var(--forge-motion-ease);
+  }
+  :root:not([data-forge-motion=reduced]) .forge-workspace [data-forge-changed] {
+    animation: forge-revision 680ms ease-out both;
+  }
+  :root:not([data-forge-motion=reduced]) :is(#forge-assets-dialog,#forge-files-dialog)[open] {
+    animation:forge-drawer-enter 230ms var(--forge-motion-ease);
+  }
+  @media(max-width:600px){
+    :root:not([data-forge-motion=reduced]) .fm-library-open .fm-library{
+      animation:forge-library-enter 210ms var(--forge-motion-ease);
+    }
+  }
+}
+:root[data-forge-motion=reduced] .forge-workspace :is(.fm-mood,.fp-project,.forge-context-dialog,.forge-project-codex,#forge-assets-dialog,#forge-files-dialog,.board-shell) *,
+:root[data-forge-motion=reduced] .forge-workspace :is(.fm-mood,.fp-project,.forge-context-dialog,.forge-project-codex,#forge-assets-dialog,#forge-files-dialog,.board-shell) {
+  scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0.01ms!important;animation-iteration-count:1!important;
+}
+@media (forced-colors:active) {
+  .forge-workspace [data-forge-changed],.fm-mood .mood-card[data-forge-dragged],.fm-mood .fm-view:focus-visible {
+    outline-color:Highlight;
+  }
+}

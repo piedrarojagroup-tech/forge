@@ -1,0 +1,27 @@
+.forge-sheets{display:flex;gap:3px;align-items:center;max-width:min(150px,24vw);padding:3px;background:var(--forge-panel);border-left:1px solid var(--forge-rule);color:var(--forge-ink);font:500 12px/1.3 system-ui}
+.forge-sheets select,.forge-sheets button{appearance:auto;min-width:0;background:transparent;color:inherit;border:0;border-radius:4px;font:inherit;padding:4px;cursor:pointer}
+.forge-sheets button{min-width:25px;font-size:17px;line-height:17px}
+.forge-sheets select{max-width:105px;text-overflow:ellipsis}
+.forge-board-tool{flex-shrink:0;border:0;border-radius:5px;min-width:30px;min-height:30px;color:inherit;background:transparent;cursor:pointer;font:600 16px/1 system-ui}
+.forge-board-tool:hover:not(:disabled),.forge-sheets button:hover{background:var(--forge-panel-raised)}
+.forge-board-tool:disabled{opacity:.34}
+.forge-sheet-hidden{display:none!important}
+html:not([data-forge-sheet=""])[data-forge-sheet] .forge-frames{display:none}
+.forge-board-dialog{width:min(340px,90vw);max-height:80vh;overflow:auto;color:var(--forge-ink);background:var(--forge-panel);border:1px solid var(--forge-rule);border-radius:12px;box-shadow:0 15px 65px #0004;font:14px/1.5 system-ui;padding:20px}
+.forge-board-dialog::backdrop{background:#10141666}
+.forge-board-dialog h2{margin:0 0 16px;font-size:17px;overflow-wrap:anywhere}
+.forge-board-dialog input,.forge-board-dialog select{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:transparent;border:1px solid var(--forge-rule);border-radius:4px;padding:5px 7px;margin:3px 0 10px}
+.forge-board-dialog label{display:block}
+.forge-board-dialog button,.forge-board-dialog a{display:inline-block;background:transparent;color:inherit;border:1px solid var(--forge-rule);border-radius:6px;padding:5px 9px;font:inherit;margin:6px 5px 0 0;cursor:pointer}
+.forge-board-dialog button[type=submit]{background:var(--forge-focus);color:var(--forge-board);border-color:var(--forge-focus)}
+.forge-attachment-dialog{width:min(510px,90vw)}
+.forge-attachment-dialog a[hidden]{display:none}
+.forge-attachment-dialog p{color:inherit;opacity:.74;font-size:12px}
+.forge-attachment-dialog audio,.forge-attachment-dialog object{width:100%}
+.forge-attachment-dialog object{height:45vh;border:0}
+.forge-attachment-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:45vh;overflow:auto}
+.forge-attachment-open{position:absolute;right:8px;bottom:7px;border:1px solid var(--forge-rule);border-radius:6px;background:var(--forge-panel-raised);color:var(--forge-ink);font:500 13px system-ui;padding:3px 8px;cursor:pointer}
+.forge-board-notice{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:51;background:var(--forge-panel-raised);color:var(--forge-ink);border-radius:7px;padding:8px 12px;font:13px system-ui}
+
+.forge-workspace .project-header .forge-sheets{position:absolute;top:calc(100% + 8px);left:0;max-width:min(205px,42vw);border:1px solid var(--forge-rule);border-radius:6px;background:var(--forge-panel-raised);box-shadow:0 2px 6px #0004}.forge-workspace .project-header .forge-sheets button{width:23px;height:24px;padding:0}
+@media(max-width:700px){.forge-workspace .project-header .forge-sheets{top:calc(100% + 54px)}}

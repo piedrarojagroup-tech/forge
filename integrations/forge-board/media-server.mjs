@@ -125,6 +125,29 @@ export function createMediaHandler(ctx) {
       if(got.length!==want.length || !timingSafeEqual(got,want))throw fail(403,'Invalid media capability');
       const url=new URL(req.url,'http://127.0.0.1');
       if(req.method==='GET'&&url.pathname==='/health')return json(res,200,{thread:ctx.thread,origin:ctx.origin});
+      if (url.pathname === '/attachments' && req.method === 'POST') {
+        const id = randomUUID();
+        const directory = join(ctx.data, 'attachments');
+        await mkdir(directory, {recursive:true, mode:0o700});
+        const target = join(directory, id);
+        try {
+          const size = await writeLimited(req, target, LIMIT);
+          return json(res, 201, {id, size});
+        } catch (error) {
+          await rm(target, {force:true});
+          throw error;
+        }
+      }
+      if (req.method === 'GET' && url.pathname.startsWith('/attachments/')) {
+        const id = url.pathname.slice('/attachments/'.length);
+        if (!uuid.test(id)) throw fail(404,'找不到附件');
+        try {
+          return await sendFile(res,join(ctx.data,'attachments',id),'application/octet-stream',id);
+        } catch (error) {
+          if (error.code === 'ENOENT') throw fail(404,'找不到附件');
+          throw error;
+        }
+      }
       if(req.method==='GET'&&url.pathname==='/assets'){
         const s=await maybe(join(ctx.board,'state.json'));
         const names=new Map(s?.assetSummary?.items?.map(v=>[v.id,v.name]));

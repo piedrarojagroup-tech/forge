@@ -3,8 +3,8 @@ import { applyAssetSummaryPatch } from './asset-summary.mjs';
 import { preparedForgeStep } from './prepared-flow.js';
 import { compileDemoProduction } from '../../core/demo-production.mjs';
 
-const axes = new Set(['direction','art','gameplay','camera','platform','audience','goal']);
-const mixable = new Set(['direction','art','gameplay','camera']);
+const axes = new Set(['genre','direction','art','gameplay','camera','platform','audience','goal']);
+const mixable = new Set(['genre','direction','art','gameplay','camera']);
 const protectedMenus = new Set(['reviewBrief','result','revise','demoPlanning']);
 
 function translations(before = {}, after = {}) {

@@ -6,13 +6,12 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { prepare, projectPath } from './live-server.mjs';
 import { partnerMenu, restoreGameMenu } from './discovery.mjs';
-import { preparedForgeStep } from './prepared-flow.js';
+import { gameDiscoveryStages, preparedForgeStep } from './prepared-flow.js';
 import { computeForgeReview } from './review.js';
 import { applyAssetSummaryPatch, emptyAssetSummary } from './asset-summary.mjs';
 import {readProjectLanguage} from './language.mjs';
 import { compileDemoProduction } from '../../core/demo-production.mjs';
 
-const stages = ['direction','art','gameplay','camera','platform','audience','goal'];
 const readable = value => typeof value === 'string' && !!value.trim();
 const optionLabel = option => option.label || option;
 const requireThat = (condition, message) => { if (!condition) throw new Error(message); };
@@ -29,16 +28,34 @@ function mergeTranslations(...tables) {
   return result;
 }
 
+function chooseCanvas(board, turn) {
+  const provider = turn.provider;
+  requireThat(['chat', 'open-canvas', 'miro'].includes(provider), 'Choose chat, Open Canvas or Miro.');
+  const canvasPreference = { provider };
+  if (turn.boardUrl !== undefined) {
+    requireThat(provider === 'miro' && readable(turn.boardUrl), 'Provide an HTTPS Miro board URL.');
+    const url = URL.parse(turn.boardUrl);
+    requireThat(url && url.origin === 'https://miro.com' && !url.username && !url.password &&
+      /^\/app\/board\/[a-z0-9_=-]+\/?$/i.test(url.pathname), 'Provide an HTTPS Miro board URL.');
+    canvasPreference.url = 'https://miro.com' + url.pathname.replace(/\/$/, '') + '/';
+  } else if (provider === 'miro' && board.canvasPreference?.provider === 'miro' && board.canvasPreference.url) {
+    canvasPreference.url = board.canvasPreference.url;
+  }
+  return { ...board, canvasPreference, revision: (board.revision || 0) + 1, lastRequestId: turn.requestId };
+}
+
 export function applyChatTurn(board, turn) {
   requireThat(readable(turn.requestId) && readable(turn.text), 'Missing request ID or user text');
   if (turn.requestId === board.lastRequestId) return board;
   requireThat((board.revision || 0) === turn.revision, 'Revision changed; reread the board');
+  if (turn.action === 'chooseCanvas') return chooseCanvas(board, turn);
   const locale = board.languagePreference && board.languagePreference !== 'auto' ? board.languagePreference :
     turn.resolvedLocale || board.resolvedLocale || board.contentLocale || 'zh-Hans';
   requireThat(['zh-Hans','en'].includes(locale), 'Unsupported prompt locale');
   const focus = turn.workFocus ?? board.workFocus ?? 'game';
   requireThat(['game','thinking','assets'].includes(focus), 'Unknown creative focus');
   if (focus === 'game' && board.workFocus) board = restoreGameMenu(board);
+  const stages = gameDiscoveryStages(board);
   const stage = board.preparedStage || stages.find(key => !board.answers?.[key]) || 'reviewBrief';
   const axis = turn.axis || stage;
   const parts = turn.parts;
@@ -134,8 +151,8 @@ export function applyChatTurn(board, turn) {
   return next;
 }
 
-export async function chatState(thread, turn, project = projectPath) {
-  const {stateFile, boards} = await prepare(thread,project,'theme-menu.json');
+export async function chatState(thread, turn, project = projectPath, seedFile = 'theme-menu.json') {
+  const {stateFile, boards} = await prepare(thread,project,seedFile);
   const load = async () => {
     const state = JSON.parse(await readFile(stateFile,'utf8'));
     state.languagePreference = await readProjectLanguage(boards) ?? state.languagePreference;
@@ -171,5 +188,5 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     for await (const chunk of process.stdin) text += chunk;
     turn = JSON.parse(text);
   }
-  console.log(JSON.stringify(await chatState(values.thread,turn)));
+  console.log(JSON.stringify(await chatState(values.thread,turn,projectPath,'chat-first.json')));
 }

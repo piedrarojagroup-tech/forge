@@ -1,0 +1,143 @@
+.forge-context-trigger svg { width:20px; height:20px }
+.forge-context-dialog {
+  --fc-border:var(--forge-rule); --fc-muted:var(--forge-muted); --fc-ink:var(--forge-ink); --fc-accent:var(--forge-focus);
+  --fc-outline:var(--forge-panel); --fc-selected:var(--forge-panel-raised); --fc-book:var(--forge-focus);
+  --fc-panel:var(--forge-panel); --fc-paper:var(--forge-board);
+  position:fixed; inset:0; box-sizing:border-box; width:100%; height:100%; max-width:none; max-height:none;
+  margin:0; padding:0; border:0; color:var(--fc-ink); background:var(--fc-paper);
+  font:14px/1.5 var(--forge-ui-font,system-ui);
+}
+.forge-context-dialog[open] { display:flex; flex-direction:column }
+.forge-context-dialog [hidden],.fc-mobile { display:none!important }
+.forge-context-dialog *, .forge-context-dialog *::before { box-sizing:border-box }
+.forge-context-dialog button,.forge-context-dialog select,.forge-context-dialog textarea,.forge-context-dialog input { font:inherit;color:inherit }
+.forge-context-dialog button { cursor:pointer; padding:6px 10px; background:transparent; border:1px solid var(--fc-border); border-radius:5px }
+.forge-context-dialog button:hover { background:var(--forge-panel-raised) }
+.forge-context-dialog :focus-visible { outline:2px solid var(--fc-book); outline-offset:2px }
+.forge-context-dialog button:disabled { opacity:.5;cursor:default }
+.fc-header { flex:none; display:flex; align-items:center; gap:10px; min-height:42px; padding:5px 14px; border-bottom:1px solid var(--fc-border); background:var(--fc-paper) }
+.fc-header strong { font-weight:550; color:var(--fc-muted); padding-left:14px; border-left:1px solid var(--fc-border) }
+.fc-project { margin-left:5px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-weight:650 }
+.fc-status { margin-left:auto; color:var(--fc-muted); font-size:12px }
+.fc-status[data-error] { color:var(--forge-danger) }
+.fc-layout { flex:1; display:grid; grid-template-columns:clamp(180px,19.8vw,342px) minmax(0,1fr) clamp(205px,17.2vw,310px); min-height:0 }
+.fc-outline,.fc-related,.fc-document { min-height:0; min-width:0; overflow:auto; overscroll-behavior:contain }
+.fc-outline,.fc-related { background:var(--fc-panel); padding:16px 12px }
+.fc-outline { border-right:1px solid var(--forge-rule); background:var(--fc-outline); display:flex; flex-direction:column; gap:8px }
+.fc-related { border-left:1px solid var(--fc-border) }
+.fc-layout h2,.fc-layout h3 { margin:0; font:600 14px/1.45 var(--forge-ui-font,system-ui) }
+.fc-layout h3 { margin:20px 0 5px; font-size:11px; letter-spacing:.04em; color:var(--fc-muted) }
+.fc-search,.fc-form input,.fc-form textarea,.fc-related select {
+  border:1px solid var(--fc-border); border-radius:5px; padding:7px 9px; background:var(--fc-paper); width:100%
+}
+.fc-tree { min-height:0; flex:1; overflow:auto; overscroll-behavior:contain }
+.fc-tree details { margin-bottom:6px }
+.fc-tree summary { cursor:pointer; color:var(--fc-muted); padding:6px 3px; font-size:12px; font-weight:600 }
+.forge-context-dialog .fc-item { display:block; width:100%; border:0; text-align:left; padding:6px 8px 6px 18px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.forge-context-dialog .fc-item[aria-current] { background:var(--fc-selected); color:var(--forge-ink); font-weight:650 }
+.fc-new { width:100%; text-align:left }
+.fc-document { padding:0 clamp(28px,4.8vw,95px) 38px; background:var(--fc-paper) }
+.fc-doc-head { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:38px; margin:0 calc(-1 * clamp(28px,4.8vw,95px)) 24px; padding:4px 12px; background:var(--forge-panel); border-bottom:1px solid var(--fc-border) }
+.fc-category { display:inline-block; font-size:12px; font-weight:570; color:var(--fc-muted); letter-spacing:.03em }
+.fc-document h1 { font:550 clamp(23px,2vw,32px)/1.35 Georgia,'Songti SC',serif; overflow-wrap:anywhere; margin:0 0 28px; letter-spacing:-.025em }
+.fc-prose,.fc-text,.fc-body-text { font-family:Georgia,'Songti SC',serif; font-size:16px; line-height:1.84; overflow-wrap:anywhere }
+.fc-body-text { white-space:pre-wrap; margin:0 }
+.forge-context-dialog .fc-text { resize:vertical; width:100%; min-height:48dvh; border:0; border-top:1px solid var(--fc-border); padding:15px 0; background:transparent; line-height:1.92; font-size:17px }
+.forge-context-dialog .fc-mention { border:0; border-bottom:1px dotted var(--forge-rule); border-radius:0; padding:0; color:var(--forge-focus); font:inherit; display:inline; line-height:inherit }
+.fc-image { display:block; max-width:100%; max-height:55dvh; object-fit:contain; margin:0 auto 14px }
+.forge-context-dialog .fc-entry { width:100%; display:flex; align-items:center; gap:10px; text-align:left; border:0; border-bottom:1px solid var(--fc-border); border-radius:0; padding:10px 1px }
+.fc-entry img { width:24px;height:24px;object-fit:cover;border-radius:50% }
+.fc-entry>span { min-width:0; flex:1 }
+.fc-entry strong, .fc-entry small { display:block; overflow-wrap:anywhere }
+.fc-entry strong { font-size:13px; font-weight:570 }
+.fc-entry small,.fc-muted { font-size:12px; color:var(--fc-muted) }
+.fc-related-actions { display:flex; align-items:flex-start; gap:7px; flex-wrap:wrap; margin-top:22px }
+.fc-related .fc-category { display:block; margin:24px 0 5px }
+.fc-related .fc-detail-title { font:600 22px/1.35 Georgia,'Songti SC',serif; margin-bottom:18px; overflow-wrap:anywhere }
+.fc-detail .fc-body-text { font:14px/1.75 var(--forge-ui-font,system-ui) }
+.fc-form { display:grid; gap:10px; padding-top:14px }
+.fc-form textarea { min-height:120px; resize:vertical }
+.fc-related select { margin:14px 0 }
+.fc-swatches { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:18px }
+.fc-swatch { font:11px/1.5 ui-monospace,monospace }
+.fc-swatch::before { content:''; display:block; height:36px; min-width:55px; border:1px solid #0002; background:var(--swatch); border-radius:4px; margin-bottom:4px }
+@media (max-width:760px) {
+  .fc-header { padding:7px 10px; gap:7px; min-height:46px;flex-wrap:wrap }
+  .fc-header strong { display:none }
+  .fc-mobile { display:flex!important; gap:4px; padding:5px 10px; border-bottom:1px solid var(--fc-border); flex:none }
+  .forge-context-dialog .fc-mobile button { border:0; font-size:13px }
+  .fc-mobile button[aria-pressed=true] { background:var(--fc-selected) }
+  .fc-layout { display:block; position:relative }
+  .fc-layout>.fc-document,.fc-layout>.fc-outline,.fc-layout>.fc-related { display:none; height:100%; padding:20px }
+  .forge-context-dialog[data-pane=document] .fc-document,.forge-context-dialog[data-pane=related] .fc-related { display:block }
+  .forge-context-dialog[data-pane=outline] .fc-outline { display:flex }
+}
+
+
+/* High-opacity writing surface, quiet binder and evidence attached to the draft. */
+@media screen {
+  .forge-context-dialog {
+    font-family:var(--forge-font-ui,system-ui,"PingFang SC",sans-serif);
+  }
+  .fc-header {min-height:48px;gap:10px}
+  .fc-header .fc-project {font:600 17px/1.35 var(--forge-font-reading,Georgia,"Songti SC",serif);color:var(--fc-ink)}
+  .fc-header strong,.fc-doc-head .fc-category {color:var(--fc-muted);font-size:12px}
+  .fc-header button,.fc-related-actions button,.fc-doc-head .fc-edit,.forge-context-dialog .fc-new {
+    min-height:30px;border-radius:3px;font-size:13px;line-height:1.4
+  }
+  .fc-layout {grid-template-columns:clamp(182px,16.8vw,280px) minmax(0,1fr) clamp(218px,19vw,320px)}
+  .fc-outline,.fc-related {padding:16px 13px}
+  .fc-outline>h2,.fc-related h2:not(.fc-detail-title){font:600 19px/1.4 var(--forge-font-reading,Georgia,"Songti SC",serif);letter-spacing:0;color:var(--fc-ink);margin-bottom:4px}
+  .forge-context-dialog .fc-search {font:400 13px/1.55 var(--forge-font-ui,system-ui,sans-serif);border-color:var(--forge-rule);border-radius:3px;background:var(--forge-panel-raised)}
+  .fc-tree summary {display:flex;align-items:center;gap:8px;list-style:none;padding:7px 2px;color:var(--forge-ink);line-height:1.45;font-size:13px}
+  .fc-tree summary::-webkit-details-marker{display:none}
+  .fc-tree summary::before {content:"";flex:none;width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg)}
+  .fc-tree details[open]>summary::before{transform:rotate(45deg)}
+  .forge-context-dialog .fc-item {padding:5px 6px 5px 18px;border-radius:2px;color:var(--forge-ink);font:400 13px/1.5 var(--forge-font-ui,system-ui,sans-serif)}
+  .forge-context-dialog .fc-item[aria-current]{background:var(--fc-selected);color:var(--forge-ink);box-shadow:inset 2px 0 var(--forge-focus)}
+  .fc-item:hover,.fc-new:hover {background:var(--forge-panel-raised)}
+  .fc-doc-head {position:sticky;top:0;z-index:1;margin-bottom:clamp(24px,3.2vh,38px);background:var(--fc-paper)}
+  .fc-document {--fc-gutter:clamp(22px,4.1vw,82px);padding-inline:var(--fc-gutter)}
+  .fc-doc-head {margin-inline:calc(-1 * var(--fc-gutter))}
+  .fc-document>h1,.fc-document>.fc-prose,.fc-document>.fc-text,.fc-document>.fc-plates,.fc-document>.fc-document-meta {width:100%;max-width:760px;margin-inline:auto}
+  .fc-document>h1 {font:600 clamp(26px,2.15vw,34px)/1.32 var(--forge-font-reading,Georgia,"Songti SC",serif);letter-spacing:-.012em;margin-bottom:19px;text-wrap:pretty}
+  .fc-prose,.fc-body-text,.forge-context-dialog .fc-text {font-family:var(--forge-font-reading,Georgia,"Songti SC",serif);font-size:16px;line-height:1.8;letter-spacing:.004em}
+  .fc-body-text {line-break:strict}
+  .forge-context-dialog .fc-text {padding:16px;min-height:46dvh;border:1px solid var(--fc-border);border-radius:2px;background:var(--forge-board);resize:vertical;color:var(--forge-ink)}
+  .fc-plates{padding-top:clamp(18px,3vh,32px)}
+  .fc-image-strip{display:grid;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:minmax(40%,1fr);gap:12px;overflow-x:auto;padding:3px 3px 8px;margin-inline:-3px;scroll-snap-type:x proximity}
+  .fc-image-strip:has(>.fc-plate:only-child){grid-template-columns:minmax(0,1fr)}
+  .forge-context-dialog .fc-plate{padding:0;border:0;border-radius:0;text-align:left;display:flex;flex-direction:column;min-width:0;background:transparent;scroll-snap-align:start}
+  .fc-plate img{width:100%;height:clamp(140px,14vw,250px);object-fit:contain;background:var(--forge-board);display:block}
+  .fc-plate:only-child img{height:clamp(175px,22vw,345px)}
+  .fc-plate-caption{display:grid;gap:2px;padding-top:8px;min-width:0}
+  .fc-plate-caption small,.fc-entry small,.fc-related h3 {color:var(--fc-muted);font:400 12px/1.45 var(--forge-font-ui,system-ui,sans-serif);letter-spacing:0}
+  .fc-plate-caption strong{font:550 13px/1.45 var(--forge-font-ui,system-ui,sans-serif);overflow-wrap:anywhere}
+  .fc-plate:hover strong{text-decoration:underline;text-underline-offset:3px}
+  .fc-related h3 {border-top:1px solid var(--fc-border);margin:14px 0 4px;padding-top:12px;font-weight:600}
+  .forge-context-dialog .fc-entry {min-height:33px;margin:0;padding:6px 4px;border:0;border-bottom:1px solid var(--fc-border);border-radius:0;background:transparent;align-items:center}
+  .forge-context-dialog .fc-entry:hover{background:var(--forge-panel-raised)}
+  .fc-entry img {width:46px;height:36px;object-fit:cover;border-radius:1px;flex:none;background:var(--forge-panel-raised)}
+  .fc-entry strong {font-size:13px;line-height:1.5;font-weight:530}
+  .fc-related .fc-detail-title {font:600 21px/1.4 var(--forge-font-reading,Georgia,"Songti SC",serif);color:var(--fc-ink);margin-bottom:15px}
+  .fc-detail .fc-image {max-height:44dvh;width:100%;object-fit:contain}
+  .fc-detail .fc-body-text{font:14px/1.65 var(--forge-font-ui,system-ui,sans-serif)}
+  .fc-related-actions{gap:6px;margin-top:15px}
+  .fc-status {min-width:0}
+  .fc-status[data-error] {overflow-wrap:anywhere}
+}
+@media (max-width:760px){
+  .fc-header {gap:5px;align-content:center;padding:6px 9px;min-height:40px}
+  .fc-header .fc-project{font-size:15px;margin-left:0}
+  .fc-header .fc-back,.fc-header .fc-manuscript-tools button{font-size:12px;padding:4px 6px}
+  .fc-header .fc-status:empty{display:none}
+  .fc-doc-head{margin:-20px -20px 20px;padding:5px 15px}
+  .fc-image-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fc-plate img{height:clamp(103px,26vw,168px)}
+  .fc-plate-caption strong{font-size:12px}
+  .fc-plate-caption small{font-size:11px}
+}
+
+.fc-context-group{border-bottom:1px solid var(--forge-rule);padding:6px 0}
+.fc-context-group summary{font:600 13px/1.5 var(--forge-font-ui);color:var(--forge-ink);cursor:pointer}
+.fc-context-group summary:focus-visible{outline:2px solid var(--forge-focus)}

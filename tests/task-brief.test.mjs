@@ -5,12 +5,36 @@ import { execFileSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { taskBrief } from '../core/task-brief.mjs';
+import { bundledProductionWorkflows, taskBrief } from '../core/task-brief.mjs';
+import { discoverLocalToolchain } from '../integrations/local-toolchain.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const board = { boardId: 'one', threadId: 't', briefConfirmed: true, languagePreference: 'auto',
   answers: { camera: '45°', art: '写实' }, rejectedVisuals: ['a.png'] };
 const canvas = { forgeRoadmap: { boardId: 'one', overrides: { level: { status: 'current', next: '确认路线' } } } };
+
+test('model tasks expose bundled Blender guides and executable files without claiming checks ran', async () => {
+  const brief = await taskBrief(board, canvas, 'model', undefined, root, [path.join(root, '.agents/skills')]);
+  assert.deepEqual(brief.modeling.map(method => method.phase), ['reference', 'model', 'review', 'runtime']);
+  assert.ok(brief.modeling.every(method => method.available && method.guide));
+  assert.ok(brief.modeling[0].scripts['review_render.py'].endsWith('blender-image-to-3d/scripts/review_render.py'));
+  assert.ok(brief.modeling[1].scripts['apply_stack.py']);
+  assert.ok(brief.modeling[2].scripts['qa_check.py']);
+  assert.deepEqual(brief.checksPerformed, []);
+  const missing = await taskBrief(board, canvas, 'model', undefined, root, []);
+  assert.ok(missing.modeling.every(method => !method.available));
+});
+
+test('tool discovery resolves an executable without running it or fetching account data', async t => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'forge-lookup-'));
+  t.after(() => rm(directory, {recursive: true, force: true}));
+  const binary = path.join(directory, 'custom-godot');
+  await writeFile(binary, 'test file that must never run', {mode:0o700});
+  const {model, tools} = await discoverLocalToolchain({env:{FORGE_GODOT_BIN:binary, BLENDER_BIN:'relative'}, platform:'linux'});
+  assert.equal(model, 'current-codex-session');
+  assert.deepEqual(tools.find(tool => tool.id === 'godot'), {id:'godot', name:'Godot', status:'detected', binary, override:'FORGE_GODOT_BIN'});
+  assert.equal(tools.find(tool => tool.id === 'blender').status, 'not-found');
+});
 
 test('Game Studios routes read only their selected sources and preserve board and asset identities', async t => {
   const directory = await mkdtemp(path.join(os.tmpdir(), 'forge-studio-adapter-'));
@@ -222,4 +246,24 @@ test('production routes load just their bundled workflow with the original desig
   assert.deepEqual(ue.installedSkills.map(skill => skill.name), ['scenario-unreal-vfx']);
   assert.match(ue.specialistWorkflow.instructions, /Niagara/);
   await assert.rejects(taskBrief(project, canvas, 'rig', null, root, [], { ...index, threadId: 'different' }));
+});
+
+test('model and lighting briefs share the asset production workflow used by the board', async () => {
+  const [model, lighting, art, workflows] = await Promise.all([
+    taskBrief(board, canvas, 'model', null, root, []),
+    taskBrief(board, canvas, 'lighting', null, root, []),
+    taskBrief(board, canvas, 'art', null, root, []),
+    bundledProductionWorkflows()
+  ]);
+  const assetProduction = workflows.find(workflow => workflow.name === 'asset-production');
+  assert.equal(assetProduction.reference, 'docs/ASSET_PRODUCTION.md');
+  assert.deepEqual(model.assetProductionWorkflow, assetProduction);
+  assert.deepEqual(lighting.assetProductionWorkflow, assetProduction);
+  assert.equal(art.assetProductionWorkflow, undefined);
+  assert.match(assetProduction.instructions, /读图和源文件.*渲染对照并交付/);
+  for (const style of ['写实、影视近景', '卡通或手绘', '漫画印刷']) {
+    assert.ok(assetProduction.instructions.includes(style));
+  }
+  assert.deepEqual(model.checksPerformed, []);
+  assert.deepEqual(lighting.checksPerformed, []);
 });

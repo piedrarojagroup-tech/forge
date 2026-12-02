@@ -86,3 +86,57 @@ test('native chat can record creative thinking and edit a stable decision withou
   assert.deepEqual(resumed.answers,base.answers);
   assert.equal(resumed.question,base.question);
 });
+
+test('chat-first discovery starts with an empty project and resumes the next question', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'forge-chat-first-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const thread = 'fresh-chat';
+  let state = await chatState(thread, undefined, root, 'chat-first.json');
+  assert.equal(state.preparedStage, 'genre');
+  assert.equal(state.options.length, 10);
+  assert.deepEqual(state.nodes, []);
+  assert.deepEqual(state.messages, []);
+  for (const [stage, next, choice] of [
+    ['genre', 'art', '调查推理'],
+    ['art', 'gameplay', '像素美术'],
+    ['gameplay', 'direction', '调查推理'],
+    ['direction', 'camera', '奇幻生活'],
+    ['camera', 'platform', '侧视']
+  ]) {
+    assert.equal(state.preparedStage, stage);
+    state = await chatState(thread, {
+      action: 'commit', text: choice, revision: state.revision,
+      requestId: 'confirm-' + stage, resolvedLocale: 'zh-Hans', parts: [choice]
+    }, root);
+    assert.equal(state.preparedStage, next);
+  }
+  const resumed = await chatState(thread, undefined, root, 'chat-first.json');
+  assert.equal(resumed.preparedStage, 'platform');
+  assert.deepEqual(resumed.nodes, state.nodes);
+  assert.equal(resumed.answers.genre, '调查推理');
+});
+
+test('canvas choice persists without advancing discovery or opening a board', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'forge-canvas-choice-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const thread = 'canvas-choice';
+  const original = await chatState(thread, undefined, root, 'chat-first.json');
+  const choose = (previous, provider, other = {}) => ({
+    action: 'chooseCanvas', provider, revision: previous.revision,
+    requestId: 'choice-' + previous.revision, text: '选择画布', ...other
+  });
+  const pending = await chatState(thread, choose(original, 'miro'), root);
+  assert.deepEqual(pending.canvasPreference, { provider: 'miro' });
+  await assert.rejects(chatState(thread, choose(pending, 'miro', { boardUrl: 'https://miro.com.other.test/app/board/example/' }), root), /Miro board URL/);
+  const miro = await chatState(thread, choose(pending, 'miro', { boardUrl: 'https://miro.com/app/board/example=/?share_link_id=123' }), root);
+  assert.deepEqual(miro.canvasPreference, { provider: 'miro', url: 'https://miro.com/app/board/example=/' });
+  const resumed = await chatState(thread, undefined, root);
+  assert.equal(resumed.preparedStage, original.preparedStage);
+  assert.deepEqual(resumed.nodes, original.nodes);
+  assert.deepEqual(resumed.canvasPreference, miro.canvasPreference);
+  const chat = await chatState(thread, choose(resumed, 'chat'), root);
+  assert.deepEqual(chat.canvasPreference, { provider: 'chat' });
+  const canvas = await chatState(thread, choose(chat, 'open-canvas'), root);
+  assert.deepEqual(canvas.canvasPreference, { provider: 'open-canvas' });
+  assert.equal(canvas.question, original.question);
+});

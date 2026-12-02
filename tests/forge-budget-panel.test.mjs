@@ -31,7 +31,11 @@ for (const locale of ['en','zh-Hans']) {
       references:[{id:'photo',name:'工装照片',targetIds:['outfit'],keywords:['workwear']}]
     };
     const budget = {...summarizeDemoBudget(plan), selectedRoutes:null};
-    const snapshot = {threadId:'test',revision:1,items:[],budget,translations:{en:{'车夫设定':'Coachman sheet'}}};
+    const item = {
+      id:'ground', name:'Muddy Ground', category:'undecided', status:'proposed', uses:[],
+      sourcing:{provider:'Quixel Megascans',url:'https://quixel.com/',license:null,licenseUrl:null,decision:'candidate'}
+    };
+    const snapshot = {threadId:'test',revision:1,items:[item],budget,translations:{en:{'车夫设定':'Coachman sheet'}}};
     t.mock.method(globalThis, 'fetch', async () => ({ok:true,json:async () => snapshot}));
     globalThis.document = document;
     globalThis.window = new View();
@@ -41,6 +45,8 @@ for (const locale of ['en','zh-Hans']) {
     t.after(() => dialog.close());
     trigger.handlers.click();
     await new Promise(resolve => setImmediate(resolve));
+    assert.match(dialog.text,locale === 'en' ? /License unverified/ : /许可待核/);
+    assert.doesNotMatch(dialog.text,/null/);
     assert.match(dialog.text,locale === 'en' ? /Demo production budget/ : /Demo 制作预算/);
     assert.match(dialog.text,locale === 'en' ? /Your own work · 2D sheets 1/ : /你亲自做 · 2D 图稿 1/);
     assert.match(dialog.text,locale === 'en' ? /Coachman sheet · 工装照片 · workwear/ : /车夫设定 · 工装照片 · workwear/);

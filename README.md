@@ -7,7 +7,7 @@
 <p align="center"><strong>An open-source game development partner for Codex.</strong></p>
 
 <p align="center">
-  <strong><a href="https://github.com/piedrarojagroup-tech/forge/releases/download/v0.1.0-preview.3/FORGE-0.1.0-preview.3.zip">Download v0.1.0-preview.3</a></strong>
+  <strong><a href="https://github.com/piedrarojagroup-tech/forge/archive/refs/heads/main.zip">Download latest source</a></strong>
   &nbsp;·&nbsp; <a href="https://piedrarojagroup-tech.github.io/forge/site/try/">Try the browser board</a>
   &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a>
 </p>
@@ -16,7 +16,7 @@ Bring a concept sketch, a mechanic, or the project you already have. FORGE helps
 
 ## Start in Codex
 
-1. Download and extract the [full FORGE ZIP](https://github.com/piedrarojagroup-tech/forge/releases/tag/v0.1.0-preview.3). Have Node.js 24 and Git installed.
+1. Download and extract the [full FORGE source ZIP](https://github.com/piedrarojagroup-tech/forge/archive/refs/heads/main.zip). Have Node.js 24 and Git installed.
 2. Open the extracted `FORGE` folder in the signed-in Codex desktop app.
 3. Send **Start FORGE** with a question from your project. You can attach a sketch or name the files you want it to inspect.
 
@@ -41,9 +41,9 @@ Stay in the same conversation as the work changes. When you need to lay out refe
 
 | Available in this release | Verification |
 | --- | --- |
-| Project start, saved brief, resume, and specialist handoff | Verified from a fresh macOS extraction. All 135 automated checks passed. |
+| Project start, saved brief, resume, and specialist handoff | Verified from a fresh macOS extraction. All 137 automated checks passed. |
 | Local production tools | Codex, Blender, and Godot were detected. A separate Godot project imported and ran a player interaction. |
-| Codex desktop and editor integrations | A separate Codex CLI model turn and Blender background execution were blocked in the test environment. Unity and Unreal packages still need verification in their respective editors. |
+| Codex desktop and editor integrations | Blender background production and official Lab MCP read/write, save/reopen and CPU rendering passed with a project-local bpy 5.3.0 runtime. Unity and Unreal packages still need verification in their respective editors. |
 
 The complete preview is the ZIP attached to the [release](https://github.com/piedrarojagroup-tech/forge/releases/tag/v0.1.0-preview.3). See the [Quickstart](docs/QUICKSTART.md), [capability checklist](skills/forge-creative-partner/references/capabilities.md), and [feedback guide](docs/TESTING.md).
 
@@ -73,3 +73,8 @@ See the [source packaging guide](release/README.md) and the [demo workflow](skil
 ## License
 
 FORGE source, documentation, and original text workflow examples are available under the [MIT License](LICENSE). Bundled [Game Studios](.agents/skills/game-studios/references/source-notice.md) materials and the separately distributed Codex-Canvas plugin retain their respective licenses. External artwork and branding retain their respective rights.
+
+
+## Native Blender production
+
+Optional setup uses Python 3.12+ and uv. Run python3 integrations/blender/setup.py --check, then --apply to install the project-local official bpy 5.3.0 runtime, Blender Lab MCP and five production roles. See integrations/blender/setup.py --help.

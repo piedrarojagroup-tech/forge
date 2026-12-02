@@ -219,6 +219,9 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const saved = JSON.parse(await readFile(join(boards,thread,'state.json'),'utf8'));
   const state = {...saved,languagePreference:await readProjectLanguage(boards) ?? saved.languagePreference};
   if ((state.threadId ?? state.boardId) !== thread || !state.boardId) throw new Error('Wrong FORGE thread.');
+  if (state.canvasPreference && state.canvasPreference.provider !== 'open-canvas') {
+    throw new Error('This thread uses chat or Miro. Choose Open Canvas in the conversation to sync a local board.');
+  }
   confirmedText(state);
   const root = await locatePlugin(values['plugin-root']);
   const {canvasIdForThread} = await import(pathToFileURL(join(root,'src/runtime.mjs')));

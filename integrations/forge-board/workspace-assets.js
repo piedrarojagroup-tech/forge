@@ -3,14 +3,14 @@ const labels = {
   'zh-Hans': {
     button:'总结资产清单', title:'资产清单', close:'返回画布', reusable:'可复用', focus:'值得重点设计',
     undecided:'待判断', proposed:'提案', confirmed:'已确认', verified:'已验证',
-    candidate:'候选素材', adapt:'改造使用', adopt:'直接采用', license:'许可',
+    candidate:'候选素材', adapt:'改造使用', adopt:'直接采用', license:'许可', licensePending:'许可待核',
     uses:'用途', source:'查看讨论依据', loading:'正在读取清单…', empty:'这段讨论还没有具体的资产。讨论到场景、道具或交互时，清单会在这里更新。',
     groupEmpty:'暂无条目', failure:'暂时无法读取最新清单，正在重试。'
   },
   en: {
     button:'Summarize assets', title:'Asset list', close:'Back to canvas', reusable:'Reusable', focus:'Design priorities',
     undecided:'To assess', proposed:'Proposed', confirmed:'Confirmed', verified:'Verified',
-    candidate:'Library candidate', adapt:'Adapt for use', adopt:'Use directly', license:'License',
+    candidate:'Library candidate', adapt:'Adapt for use', adopt:'Use directly', license:'License', licensePending:'License unverified',
     uses:'Uses', source:'Discussion evidence', loading:'Loading assets…', empty:'No assets have come up yet. This list updates as the discussion identifies locations, props and interactions.',
     groupEmpty:'No items yet', failure:'Could not refresh the asset list. Retrying…'
   }
@@ -127,7 +127,7 @@ function renderList(container, snapshot, locale) {
         const {provider, url, license, licenseUrl, decision} = item.sourcing;
         const sources = element('div', '', 'forge-asset-library');
         sources.append(element('strong', copy[decision] || copy.candidate),
-          sourceLink(provider, url), sourceLink(copy.license + ' · ' + license, licenseUrl));
+          sourceLink(provider, url), sourceLink(license ? copy.license + ' · ' + license : copy.licensePending, licenseUrl));
         card.append(sources);
       }
       if (item.source) {

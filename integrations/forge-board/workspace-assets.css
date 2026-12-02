@@ -1,42 +1,56 @@
-.forge-assets-trigger, #forge-assets-dialog {font-family:var(--forge-ui-font,system-ui);color:#272941}
+.forge-assets-trigger, #forge-assets-dialog {font-family:var(--forge-ui-font,system-ui);color:var(--forge-ink)}
 .forge-assets-trigger,#forge-assets-dialog button {font-size:14px;font-weight:550;line-height:1.45;cursor:pointer}
 .forge-assets-trigger {
-  position:absolute;z-index:16;bottom:16px;right:205px;height:42px;border:1px solid #dedfe7;
-  border-radius:10px;background:white;padding:0 14px;box-shadow:var(--panel-shadow);
+  position:absolute;z-index:16;bottom:16px;right:205px;height:42px;border:1px solid var(--forge-rule);
+  border-radius:10px;background:var(--forge-panel-raised);padding:0 14px;box-shadow:var(--panel-shadow);
 }
-.forge-assets-trigger:hover,#forge-assets-dialog button:hover {background:#f2f3fb}
-.forge-assets-trigger:focus-visible,#forge-assets-dialog :focus-visible {outline:2px solid #4658d5;outline-offset:2px}
-#forge-assets-dialog {position:fixed;inset:12px 12px 12px auto;margin:0;width:min(435px,calc(100vw - 24px));max-width:none;height:calc(100dvh - 24px);max-height:none;padding:0;border-radius:14px;border:1px solid #dedfe7;background:#fbfbf9;box-shadow:0 14px 70px #26233736;box-sizing:border-box}
+.forge-assets-trigger:hover,#forge-assets-dialog button:hover {background:var(--forge-panel-raised)}
+.forge-assets-trigger:focus-visible,#forge-assets-dialog :focus-visible {outline:2px solid var(--forge-focus);outline-offset:2px}
+#forge-assets-dialog {position:fixed;inset:12px 12px 12px auto;margin:0;width:min(435px,calc(100vw - 24px));max-width:none;height:calc(100dvh - 24px);max-height:none;padding:0;border-radius:14px;border:1px solid var(--forge-rule);background:var(--forge-panel);box-shadow:0 14px 70px #0004;box-sizing:border-box}
 #forge-assets-dialog[open] {display:flex;flex-direction:column}
-#forge-assets-dialog::backdrop {background:#27283c23}
-#forge-assets-dialog header {padding:17px 19px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dedfe7;background:white}
+#forge-assets-dialog::backdrop {background:#10141666}
+#forge-assets-dialog header {padding:17px 19px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--forge-rule);background:var(--forge-panel-raised)}
 #forge-assets-dialog h2,#forge-assets-dialog h3,#forge-assets-dialog h4 {margin:0;font-weight:600;line-height:1.45}
 #forge-assets-dialog h2 {font-size:20px}
-#forge-assets-dialog header button {border:1px solid #d0d4df;background:white;color:#39415a;border-radius:7px;padding:6px 10px}
+#forge-assets-dialog header button {border:1px solid var(--forge-rule);background:var(--forge-panel-raised);color:var(--forge-ink);border-radius:7px;padding:6px 10px}
 .forge-assets-list {overflow:auto;padding:16px 19px 24px;overscroll-behavior:contain}
-#forge-assets-dialog p {font-size:14px;line-height:1.58;margin:5px 0;color:#444d5c;overflow-wrap:anywhere}
-#forge-assets-dialog .forge-assets-message:not(:empty) {padding:7px 19px;margin:0;background:#fffae4}
+#forge-assets-dialog p {font-size:14px;line-height:1.58;margin:5px 0;color:var(--forge-ink);overflow-wrap:anywhere}
+#forge-assets-dialog .forge-assets-message:not(:empty) {padding:7px 19px;margin:0;background:var(--forge-panel-raised)}
 #forge-assets-dialog .forge-assets-message:empty {display:none}
 .forge-asset-group + .forge-asset-group {margin-top:22px}
-#forge-assets-dialog h3 {display:flex;align-items:center;gap:8px;font-size:15px;color:#334e42}
-#forge-assets-dialog [data-category=focus] h3 {color:#725224}
-#forge-assets-dialog [data-category=undecided] h3 {color:#4a5267}
-.forge-asset-count {font-size:12px;font-variant-numeric:tabular-nums;background:#e9ece7;border-radius:5px;padding:0 5px}
-.forge-asset-card {background:white;border:1px solid #dddfe1;border-radius:9px;margin-top:8px;padding:11px 13px}
+#forge-assets-dialog h3 {display:flex;align-items:center;gap:8px;font-size:15px;color:var(--forge-ok)}
+#forge-assets-dialog [data-category=focus] h3 {color:var(--forge-focus)}
+#forge-assets-dialog [data-category=undecided] h3 {color:var(--forge-muted)}
+.forge-asset-count {font-size:12px;font-variant-numeric:tabular-nums;background:var(--forge-panel-raised);border-radius:5px;padding:0 5px}
+.forge-asset-card {background:var(--forge-panel-raised);border:1px solid var(--forge-rule);border-radius:9px;margin-top:8px;padding:11px 13px}
 .forge-asset-card-head {display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 #forge-assets-dialog h4 {font-size:15px;overflow-wrap:anywhere}
-.forge-asset-status {font-size:12px;flex:none;color:#555b6c}
+.forge-asset-status {font-size:12px;flex:none;color:var(--forge-muted)}
 #forge-assets-dialog details {margin-top:7px}
-#forge-assets-dialog summary {cursor:pointer;font-size:12px;color:#555d73}
-#forge-assets-dialog .forge-asset-empty {color:#656a78}
+#forge-assets-dialog summary {cursor:pointer;font-size:12px;color:var(--forge-muted)}
+#forge-assets-dialog .forge-asset-empty {color:var(--forge-muted)}
 .forge-asset-uses strong {font-weight:550}
 @media(max-width:700px){
   .forge-assets-trigger {left:auto;right:186px;bottom:calc(74px + env(safe-area-inset-bottom));height:40px;padding:0 9px}
   #forge-assets-dialog {inset:auto 0 0;width:100%;height:min(83dvh,760px);border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom)}
 }
 
-#forge-assets-dialog .forge-asset-media-link{display:block;margin:10px 0 0;padding:4px 8px;border:1px solid #d8dbe4;border-radius:6px;background:#f5f6fb;color:#394669;font:500 13px/1.5 var(--forge-ui-font,system-ui)}
+#forge-assets-dialog .forge-asset-media-link{display:block;margin:10px 0 0;padding:4px 8px;border:1px solid var(--forge-rule);border-radius:6px;background:var(--forge-panel-raised);color:var(--forge-ink);font:500 13px/1.5 var(--forge-ui-font,system-ui)}
 
 .forge-asset-library {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;margin:8px 0;font-size:13px}
-.forge-asset-library strong {font-weight:550;color:#394654}
-.forge-asset-library a {color:#284d72;text-underline-offset:3px;overflow-wrap:anywhere}
+.forge-asset-library strong {font-weight:550;color:var(--forge-ink)}
+.forge-asset-library a {color:var(--forge-focus);text-underline-offset:3px;overflow-wrap:anywhere}
+
+#forge-assets-dialog{background:var(--forge-board);color:var(--forge-ink);border-color:var(--forge-rule);border-radius:5px;font-family:var(--forge-font-ui,system-ui,sans-serif)}
+#forge-assets-dialog header{background:transparent;border-color:var(--forge-rule)}
+#forge-assets-dialog h2{font:600 23px/1.35 var(--forge-font-reading,Georgia,"Songti SC",serif)}
+#forge-assets-dialog h3{font-size:17px}
+#forge-assets-dialog h4{font-weight:600;font-size:15px;line-height:1.45}
+#forge-assets-dialog .forge-asset-card{margin:0;padding:13px 0;background:transparent;border:0;border-bottom:1px solid var(--forge-rule);border-radius:0}
+#forge-assets-dialog .forge-asset-status,.forge-asset-count{font:12px/1.5 var(--forge-font-ui,system-ui,sans-serif);color:var(--forge-muted)}
+.forge-asset-count{padding:0;background:transparent;font-variant-numeric:tabular-nums}
+#forge-assets-dialog header button,#forge-assets-dialog .forge-asset-media-link{font-size:13px;border-radius:3px;color:var(--forge-ink);border-color:var(--forge-rule);background:transparent}
+#forge-assets-dialog .forge-asset-media-link:hover{background:var(--forge-panel-raised)}
+#forge-assets-dialog :focus-visible{outline-color:var(--forge-focus)}
+#forge-assets-dialog p{color:var(--forge-ink);font-size:14px;line-height:1.65}
+@media(max-width:700px){#forge-assets-dialog{border-bottom:0;border-radius:6px 6px 0 0}}

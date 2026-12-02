@@ -6,6 +6,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { collaborationBrief } from './creative-context.mjs';
 import { skillMethodsForTask } from './skill-map.mjs';
+import { discoverLocalToolchain } from '../integrations/local-toolchain.mjs';
+import { modelingMethods } from '../integrations/blender/model-review.mjs';
 
 const disciplines = {
   thinking: {
@@ -42,8 +44,12 @@ const disciplines = {
   narrative: { skills: ['gat-story', 'dialogue-systems'], specialist: 'narrative', checks: [
     'Trace when the player learns each fact and walk each relevant choice to a reachable outcome.'
   ] },
-  model: { skills: ['blender-image-to-3d', 'blender-hardsurface-modeling', 'blender-environment-kits', 'blender-asset-qa'], specialist: 'modeling', checks: [
-    'Reopen the editable source and check the approved silhouette and interchangeable parts from the gameplay view.'
+  'model-plan': { skills: ['forge-blender-planner', 'blender-core'], specialist: 'asset-planning', checks: [
+    'Read the source design and saved model. Name protected features, dimensions, parts, writer ownership and actual acceptance evidence.'
+  ] },
+  model: { skills: ['forge-blender-planner', 'blender-modeler', 'blender-image-to-3d', 'blender-hardsurface-modeling', 'blender-environment-kits', 'blender-asset-qa', 'blender-core'], specialist: 'modeling', checks: [
+    'Review the reference-matched silhouette and examine the clay model from front, side, top, back, and three-quarter views before adding fine detail.',
+    'Reopen the editable source, run model-review on the named parts, examine clay and wire views, and record findings and inferred geometry.'
   ] },
   rig: { skills: ['scenario-blender-rigging', 'blender-character-rigging', 'scenario-unreal-animation'], specialist: 'rigging', checks: [
     'Exercise the required poses or clips, inspect contact and deformation, and reopen the exported result when export is in scope.'
@@ -83,15 +89,19 @@ const disciplines = {
 
 export const taskDisciplines = Object.freeze(Object.keys(disciplines));
 
-async function bundledWorkflow(name) {
-  const reference = `skills/forge-creative-partner/references/${name}.md`;
+async function bundledWorkflow(name, reference = `skills/forge-creative-partner/references/${name}.md`) {
   const instructions = await readFile(new URL(`../${reference}`, import.meta.url), 'utf8');
   return { name, reference, instructions };
 }
 
+function assetProductionWorkflow() {
+  return bundledWorkflow('asset-production', 'docs/ASSET_PRODUCTION.md');
+}
+
 export function bundledProductionWorkflows() {
   const specialists = Object.values(disciplines).map(route => route.specialist).filter(Boolean);
-  return Promise.all(Array.from(new Set(['design-purpose', ...specialists]), bundledWorkflow));
+  const workflows = Array.from(new Set(['design-purpose', ...specialists]), name => bundledWorkflow(name));
+  return Promise.all([...workflows, assetProductionWorkflow()]);
 }
 
 const engines = {
@@ -101,7 +111,7 @@ const engines = {
   godot: { files: ['examples/reference-frame/check_gltf.gd'], skills: [], scope: 'Geometry validation example only' }
 };
 
-const aliases = new Map([['unreal', 'ue5'], ['unreal engine 5', 'ue5'], ['unreal engine', 'ue5']]);
+const aliases = new Map([['unreal', 'ue5'], ['unreal engine 5', 'ue5'], ['unreal engine', 'ue5'], ['godot 4', 'godot']]);
 async function isFile(file) {
   try { return (await stat(file)).isFile(); }
   catch (error) { if (error.code === 'ENOENT' || error.code === 'ENOTDIR') return false; throw error; }
@@ -193,16 +203,30 @@ export async function taskBrief(board, canvas, discipline, engine, projectRoot, 
       if (await isFile(file)) { installedSkills.push({ name, file }); break; }
     }
   }
-  const [specialistWorkflow, designPurposeWorkflow, gameStudios] = await Promise.all([
+  const usesBlender = ['model-plan', 'model', 'rig', 'lighting', 'vfx'].includes(discipline);
+  const [specialistWorkflow, designPurposeWorkflow, assetProduction, gameStudios, localToolchain, modeling] = await Promise.all([
     route.specialist ? bundledWorkflow(route.specialist) : null,
     route.specialist ? bundledWorkflow('design-purpose') : null,
-    route.workflows ? readGameStudios(route.workflows, installedSkills.find(skill => skill.name === 'game-studios')?.file, projectRoot) : null
+    discipline === 'model' || discipline === 'lighting' ? assetProductionWorkflow() : null,
+    route.workflows ? readGameStudios(route.workflows, installedSkills.find(skill => skill.name === 'game-studios')?.file, projectRoot) : null,
+    usesBlender || (relevantEngine && adapter) ? discoverLocalToolchain() : null,
+    discipline === 'model' ? modelingMethods(installedSkills) : null
   ]);
+  const blenderTeam = usesBlender ? await Promise.all(['planner', 'builder', 'lookdev', 'critic', 'verifier'].map(async role => {
+    const file = path.join(projectRoot, '.codex/agents', `forge-blender-${role}.toml`);
+    return { role, nativeRole: `forge_blender_${role}`, file, available: await isFile(file), instructions: await isFile(file) ? await readFile(file, 'utf8') : null };
+  })) : null;
+  const planner = installedSkills.find(skill => skill.name === 'forge-blender-planner');
+  const blenderWorkflow = planner ? { file: planner.file, instructions: await readFile(planner.file, 'utf8') } : null;
   return {
     ...context, ...partnerContext(board, canvas, discipline, fileIndex), discipline, engine: target || null, installedSkills,
     specialistWorkflow, designPurposeWorkflow, skillMethods,
+    ...(assetProduction ? { assetProductionWorkflow: assetProduction } : {}),
+    ...(modeling ? { modeling } : {}),
+    ...(blenderTeam ? { blenderTeam, blenderWorkflow, blendWritePolicy: "one writer per saved blend revision" } : {}),
     ...(gameStudios ? {gameStudios: {...gameStudios, suggestedRole: route.suggestedRole}} : {}),
     engineReferences: files, engineScope: files.length ? adapter.scope : null,
+    localTools: localToolchain?.tools.filter(tool => (usesBlender && tool.id === 'blender') || tool.id === target) || [],
     checksToPerform: route.checks, checksPerformed: [],
     engineStatus: !target ? 'unspecified' : adapter ? 'known-target' : 'no-bundled-adapter'
   };

@@ -1,13 +1,21 @@
 import { computeForgeReview, projectCameraPreference } from './review.js';
 
-const discoveryStages = ['direction','art','gameplay','camera','platform','audience','goal'];
+const originalStages = ['direction','art','gameplay','camera','platform','audience','goal'];
+
+export function gameDiscoveryStages(board) {
+  return board.discoveryOrder === 'chat-first'
+    ? ['genre','art','gameplay','direction','camera','platform','audience','goal']
+    : originalStages;
+}
 const fieldNames = {
+  genre:['游戏类型','Game type'],
   direction:['世界与题材','World'], art:['美术表现','Art direction'], gameplay:['核心玩法','Gameplay'],
   camera:['游戏视角','Camera'], platform:['平台','Platform'], audience:['目标观众','Audience'],
   goal:['作品要证明的能力','Portfolio goal']
 };
 
 export function preparedForgeStep(board, selection, selectedParts) {
+  const discoveryStages = gameDiscoveryStages(board);
   const strings = {};
   function bilingual(zh, en) { strings[zh]=en; return zh; }
   function option(zh,en,detail,englishDetail) {
@@ -22,7 +30,7 @@ export function preparedForgeStep(board, selection, selectedParts) {
   let creativeSynthesis = '';
   // The original preview recorded direction, art, gameplay and camera in that order, without stage IDs.
   const legacyCount = ['deliverable','brief'].includes(stage) ? 4 : Math.max(0,discoveryStages.indexOf(stage));
-  discoveryStages.slice(0, Math.min(4,legacyCount)).forEach((key,index) => {
+  originalStages.slice(0, Math.min(4,legacyCount)).forEach((key,index) => {
     if (!answers[key] && nodes[index] && !nodes[index].stage) answers[key]=nodes[index].text;
   });
   for (const node of nodes) if (node.stage && !answers[node.stage]) answers[node.stage]=node.text;
@@ -137,7 +145,7 @@ export function preparedForgeStep(board, selection, selectedParts) {
   }
   function recordAnswer(key,value,parts) {
     answers[key]=value;
-    const mixable=['direction','art','gameplay','camera'].includes(key);
+    const mixable=['genre','direction','art','gameplay','camera'].includes(key);
     const choices=mixable && Array.isArray(parts) ? [...new Set(parts.filter(p=>typeof p==='string' && p.trim()))] : [];
     answerParts[key]=choices.length?choices:[value];
     delete synthesisByStage[key];
@@ -160,8 +168,8 @@ export function preparedForgeStep(board, selection, selectedParts) {
     const test=investigationTactics?'，可以用一条会改变小队路线的线索验证两种玩法怎样配合':'';
     const testEn=investigationTactics?', with a possible test in which a clue changes the squad’s route':'';
     return bilingual(
-      platform+'的「'+axis('direction')+'」游戏采用'+axis('art')+'表现，玩家以'+axis('camera')+'体验'+axis('gameplay')+'，作品'+audience+'，'+goal+test+'。',
-      'A '+axis('direction','en')+' game '+(answers.platform==='待定'?'for a platform to be decided':'for '+en(answers.platform))+', with '+axis('art','en')+' art, '+axis('camera','en')+' cameras and '+axis('gameplay','en')+' gameplay. The piece is for '+(answers.audience==='待定'?'an audience to be decided':en(answers.audience))+' and highlights '+(answers.goal==='待定'?'a goal to be decided':en(answers.goal))+testEn+'.'
+      platform+'的「'+axis('direction')+'」'+(answers.genre ? axis('genre') : '')+'游戏采用'+axis('art')+'表现，玩家以'+axis('camera')+'体验'+axis('gameplay')+'，作品'+audience+'，'+goal+test+'。',
+      'A '+axis('direction','en')+(answers.genre ? ' '+axis('genre','en') : '')+' game '+(answers.platform==='待定'?'for a platform to be decided':'for '+en(answers.platform))+', with '+axis('art','en')+' art, '+axis('camera','en')+' cameras and '+axis('gameplay','en')+' gameplay. The piece is for '+(answers.audience==='待定'?'an audience to be decided':en(answers.audience))+' and highlights '+(answers.goal==='待定'?'a goal to be decided':en(answers.goal))+testEn+'.'
     );
   }
   function cameraOptions() {
@@ -185,11 +193,28 @@ export function preparedForgeStep(board, selection, selectedParts) {
     let question, options=[], extra={};
     const pending=()=>option('暂时待定','Leave open','保留这个问题，先按已经确定的部分继续。','Keep this decision open and continue with the settled choices.');
     switch(key) {
+      case 'genre':
+        question=bilingual("你想做哪一类游戏？可以选一项、组合几项，或者写自己的类型。","What kind of game would you like to make? Pick one, combine a few, or describe your own.");
+        options=[
+          option("动作冒险","Action adventure","动作冒险","Action adventure"),
+          option("角色扮演","Role-playing","角色扮演","Role-playing"),
+          option("调查推理","Investigation mystery","调查推理","Investigation mystery"),
+          option("策略战术","Strategy and tactics","策略战术","Strategy and tactics"),
+          option("生存建造","Survival crafting","生存建造","Survival crafting"),
+          option("模拟经营","Management simulation","模拟经营","Management simulation"),
+          option("平台跳跃","Platformer","平台跳跃","Platformer"),
+          option("解谜","Puzzle","解谜","Puzzle"),
+          option("卡牌构筑","Deckbuilding","卡牌构筑","Deckbuilding"),
+          option("竞速","Racing","竞速","Racing"),
+        ]; break;
       case 'direction':
-        question=bilingual('你想做一个什么样的游戏？','What kind of game would you like to make?');
+        question=board.discoveryOrder === 'chat-first'
+          ? bilingual('你想把这个玩法放进什么题材和世界？','What setting would you like for this gameplay?')
+          : bilingual('你想做一个什么样的游戏？','What kind of game would you like to make?');
         options=extraDirections(); break;
       case 'art':
-        question=bilingual('你希望「'+answers.direction+'」在屏幕上看起来是什么样？','What should '+en(answers.direction)+' look like on screen?');
+        const game=answers.direction || answers.genre;
+        question=bilingual('你希望「'+game+'」在屏幕上看起来是什么样？','What should '+en(game)+' look like on screen?');
         options=artOptions(); break;
       case 'gameplay':
         question=bilingual('玩家最常做的那件事，你想让它是什么？','What should players spend most of their time doing?');

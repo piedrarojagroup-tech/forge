@@ -7,7 +7,7 @@
 <p align="center"><strong>放在 Codex 里的开源游戏开发搭档。</strong></p>
 
 <p align="center">
-  <strong><a href="https://github.com/piedrarojagroup-tech/forge/releases/download/v0.1.0-preview.3/FORGE-0.1.0-preview.3.zip">下载 v0.1.0-preview.3</a></strong>
+  <strong><a href="https://github.com/piedrarojagroup-tech/forge/archive/refs/heads/main.zip">下载最新源码</a></strong>
   &nbsp;·&nbsp; <a href="https://piedrarojagroup-tech.github.io/forge/site/try/">试用浏览器画板</a>
   &nbsp;·&nbsp; <a href="README.md">English</a>
 </p>
@@ -16,7 +16,7 @@
 
 ## 在 Codex 里开始
 
-1. 下载并解压[完整 FORGE 安装包](https://github.com/piedrarojagroup-tech/forge/releases/tag/v0.1.0-preview.3)。本地需要 Node.js 24 和 Git。
+1. 下载并解压[完整 FORGE 源码包](https://github.com/piedrarojagroup-tech/forge/archive/refs/heads/main.zip)。本地需要 Node.js 24 和 Git。
 2. 在已登录的 Codex 桌面端打开解压出的 `FORGE` 文件夹。
 3. 发送 **启动 FORGE**，说一件你现在要解决的事。可以附草图，或指定要看的项目文件。
 
@@ -41,7 +41,7 @@
 
 | 功能 | 实测情况 |
 | --- | --- |
-| 启动、简报、续接和专业工作流交接 | 在 Mac 上从全新解压目录通过，135 项自动测试通过。 |
+| 启动、简报、续接和专业工作流交接 | 在 Mac 上从全新解压目录通过，137 项自动测试通过。 |
 | 本机工具 | 已识别 Codex、Blender 和 Godot。独立 Godot 样例已实际导入并跑通一次玩家交互。 |
 | Codex 与引擎实机 | 独立 Codex CLI 模型调用和 Blender 后台执行在测试环境中受阻。Unity 和 UE5 交接包还需要在对应编辑器里验证。 |
 
@@ -73,3 +73,7 @@ npm test
 ## 许可证
 
 FORGE 源码、文档和原创文字流程示例采用 [MIT 许可证](LICENSE)。内置的 [Game Studios](.agents/skills/game-studios/references/source-notice.md) 材料、单独发行的 Codex-Canvas 以及第三方美术和品牌保留各自的授权。
+
+## 可选 Blender 原生制作
+
+已接入28项专业技能、Blender Modeler与五个制作角色。后台使用项目内官方 bpy 5.3.0，官方Lab MCP支持独立场景的读写、保存重开与CPU渲染。现有桌面Blender独立保留。运行 python3 integrations/blender/setup.py --check 检查，--apply 安装项目内依赖与配置。

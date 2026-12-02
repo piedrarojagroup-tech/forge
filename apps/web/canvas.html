@@ -1,24 +1,37 @@
 <section id="view-canvas" class="view active" aria-label="FORGE 创作画布">
   <header class="canvas-header">
     <div class="canvas-project"><strong>FORGE</strong><span>我的创作项目</span></div>
+    <nav class="canvas-modes" aria-label="项目工作区">
+      <button type="button" id="studioBoardMode" data-arc-icon="canvas" aria-pressed="true">美术画布</button>
+      <button type="button" id="studioEditorMode" data-arc-icon="document" aria-pressed="false">设计工作室</button>
+      <button type="button" data-view="materials" data-arc-icon="assets">资产库</button>
+      <button type="button" data-view="explore" data-arc-icon="agent">制作助手</button>
+    </nav>
+    <button type="button" id="canvasAddFile" data-arc-icon="canvas">添加参考图</button>
     <details id="canvasMenu" class="canvas-menu">
-      <summary>项目资料 <span aria-hidden="true">⌄</span></summary>
+      <summary>项目文件 <span aria-hidden="true">⌄</span></summary>
       <div class="canvas-files">
         <h2>画布上的素材</h2>
         <div id="canvasFiles"></div>
         <div class="canvas-file-actions">
-          <button type="button" id="canvasAddFile">添加图片</button>
-          <button type="button" data-view="materials">已保存的资料</button>
+          <button type="button" data-view="materials" data-arc-icon="assets">已保存的资料</button>
           <button type="button" data-view="start">制作计划</button>
         </div>
         <div class="canvas-file-actions">
-          <button type="button" id="canvasExport">导出项目</button>
+          <button type="button" id="canvasExport" data-arc-icon="export">导出项目</button>
           <button type="button" id="canvasImport">导入项目</button>
-          <button type="button" id="canvasConnect">连接 ChatGPT</button>
+          <button type="button" id="canvasConnect" data-arc-icon="agent">连接 ChatGPT</button>
         </div>
       </div>
     </details>
   </header>
+  <nav id="studioRail" aria-label="添加到画布">
+    <button type="button" data-tool="asset" data-arc-icon="canvas" title="添加参考图"><b aria-hidden="true">▧</b>参考图</button>
+    <button type="button" data-tool="palette" title="添加色板"><b aria-hidden="true">◐</b>色板</button>
+    <button type="button" data-tool="memo" title="添加笔记"><b aria-hidden="true">≡</b>笔记</button>
+    <button type="button" data-tool="entity" data-arc-icon="relations" title="添加地点、角色或事件"><b aria-hidden="true">◇</b>设定</button>
+    <button type="button" data-tool="task" data-arc-icon="document" title="添加制作稿"><b aria-hidden="true">✎</b>制作稿</button>
+  </nav>
   <div id="canvasViewport" class="canvas-viewport" aria-label="创作节点与连线">
     <div id="canvasWorld" class="canvas-world">
       <svg id="canvasEdges" class="canvas-edges" aria-hidden="true"></svg>
@@ -26,9 +39,12 @@
     </div>
     <div id="canvasEmpty" class="canvas-empty">
       <div class="canvas-mark" aria-hidden="true"><i></i><i></i><i></i></div>
-      <h1>你想做一个什么样的游戏？</h1>
-      <p>聊一个想法，或者拖一张参考图进来。</p>
-      <button type="button" id="canvasExplore">我还没想好</button>
+      <h1>开始你的游戏项目</h1>
+      <p>从游戏类型开始，一次回答一个问题。你也可以先说说你已有的想法。</p>
+      <div class="arcade-workstart">
+        <button type="button" id="canvasExplore" class="primary">开始制作</button>
+        <button type="button" id="emptyAddReference" data-arc-icon="canvas">添加参考图</button>
+      </div>
     </div>
   </div>
   <div class="canvas-controls" aria-label="画布视图">
@@ -42,13 +58,28 @@
     <textarea id="canvasInput" rows="1" maxlength="12000" aria-label="和 FORGE 聊聊" placeholder="说说你想做的游戏…"></textarea>
     <div class="canvas-composer-actions">
       <button type="button" id="canvasAttach" aria-label="添加参考图" title="添加参考图">＋</button>
+      <button type="button" id="canvasLocalCheck">检查项目</button>
       <button type="button" id="canvasCheck" hidden>找缺项</button>
-      <button type="button" id="canvasAI" hidden>问 AI</button>
+      <button type="button" id="canvasAI" hidden>请制作助手看这项</button>
       <button type="submit" id="canvasSend" aria-label="发送" title="发送">↑</button>
     </div>
     <input id="canvasFileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden aria-label="选择参考图">
     <div id="canvasStatus" role="status" aria-live="polite"></div>
   </form>
+  <section id="studioEditor" aria-label="制作编辑器" hidden>
+    <div class="studio-binder"><header><h2>项目目录</h2><button type="button" id="studioNew" title="新建制作稿" aria-label="新建制作稿">＋</button></header><input type="search" id="studioFilter" placeholder="查找项目对象" aria-label="查找项目对象"><div id="studioTree"></div></div>
+    <div class="studio-paper"><div id="studioPaperEmpty"><h2>制作稿</h2><button type="button" id="studioFirstDoc">新建制作稿</button></div><div id="studioPage" hidden><div class="studio-document-meta"><span id="studioKind"></span><span id="studioSaved" role="status" aria-live="polite"></span></div><h1 id="studioTitle"></h1><div id="studioPageMedia"></div><label for="studioBody">制作说明</label><textarea id="studioBody" maxlength="12000" placeholder="写下当前场景、玩家动作和制作要求…"></textarea></div></div>
+    <div class="studio-context"><header><h2>相关设定</h2><button type="button" id="studioAddLink" title="管理关联" aria-label="管理关联">＋</button></header><div id="studioLinks"></div><div id="studioPeek" hidden></div></div>
+  </section>
+  <dialog id="studioAdd" class="canvas-dialog"><form id="studioAddForm">
+    <h2 id="studioFormTitle"></h2>
+    <label id="studioTypeLabel">类型<select id="studioType"><option value="location">地点</option><option value="character">角色</option><option value="event">事件</option></select></label>
+    <label>名称<input id="studioName" maxlength="180" required autocomplete="off"></label>
+    <label id="studioNoteLabel">内容<textarea id="studioNote" maxlength="12000"></textarea></label>
+    <div id="studioColors"><label>颜色</label><div id="studioSwatches"></div><button type="button" id="studioAddColor">＋ 添加颜色</button></div>
+    <div class="row"><button type="button" id="studioCancel">取消</button><button type="submit" class="primary">保存</button></div>
+  </form></dialog>
+  <dialog id="studioRelate" class="canvas-dialog"><form method="dialog"><h2 id="studioRelateTitle">管理关联</h2><input type="search" id="studioLinkSearch" placeholder="搜索对象名称" aria-label="搜索关联对象"><div id="studioLinkOptions"></div><div class="row"><button type="button" id="studioCancelLinks">取消</button><button id="studioSaveLinks" type="submit" class="primary">保存关联</button></div></form></dialog>
   <dialog id="canvasEdit" class="canvas-dialog">
     <form id="canvasEditForm">
       <label for="canvasEditText" id="canvasEditLabel">编辑节点</label>

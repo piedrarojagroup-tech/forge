@@ -1,0 +1,54 @@
+{
+  "discoveryOrder": "chat-first",
+  "preparedStage": "genre",
+  "question": "你想做哪一类游戏？可以选一项、组合几项，或者写自己的类型。",
+  "options": [
+    {
+      "label": "动作冒险"
+    },
+    {
+      "label": "角色扮演"
+    },
+    {
+      "label": "调查推理"
+    },
+    {
+      "label": "策略战术"
+    },
+    {
+      "label": "生存建造"
+    },
+    {
+      "label": "模拟经营"
+    },
+    {
+      "label": "平台跳跃"
+    },
+    {
+      "label": "解谜"
+    },
+    {
+      "label": "卡牌构筑"
+    },
+    {
+      "label": "竞速"
+    }
+  ],
+  "nodes": [],
+  "messages": [],
+  "translations": {
+    "en": {
+      "你想做哪一类游戏？可以选一项、组合几项，或者写自己的类型。": "What kind of game would you like to make? Pick one, combine a few, or describe your own.",
+      "动作冒险": "Action adventure",
+      "角色扮演": "Role-playing",
+      "调查推理": "Investigation mystery",
+      "策略战术": "Strategy and tactics",
+      "生存建造": "Survival crafting",
+      "模拟经营": "Management simulation",
+      "平台跳跃": "Platformer",
+      "解谜": "Puzzle",
+      "卡牌构筑": "Deckbuilding",
+      "竞速": "Racing"
+    }
+  }
+}

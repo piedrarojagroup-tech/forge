@@ -47,7 +47,6 @@ def build(destination):
         if not tests:
             raise RuntimeError("No tests in release")
         subprocess.run(["node", "--test", *tests], cwd=stage, check=True)
-        subprocess.run(["node", "apps/web/build-standalone.mjs"], cwd=stage, check=True)
         files = sorted(p for p in stage.rglob("*") if p.is_file())
         checksums = []
         for file in files:

@@ -22,6 +22,9 @@ import { compileDemoProduction } from '../../core/demo-production.mjs';
 import { renderDemoLevelPreview } from '../../core/demo-level-preview.mjs';
 import { prepareHandoff } from '../../core/handoff.mjs';
 import { startFirstRun, resumeFirstRun } from '../../core/first-run.mjs';
+import { ohMyGameStatus, prepareOhMyGame } from '../../integrations/ohmygame/prepare.mjs';
+import { discoverLocalToolchain, verifyLocalTool } from '../../integrations/local-toolchain.mjs';
+import { reviewBlenderModel } from '../../integrations/blender/model-review.mjs';
 
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const workspace = path.join(project, 'examples/e00-workspace');
@@ -42,6 +45,9 @@ function usage() {
   console.log('Demo budget: demo-budget <plan.json> [route-id ...]');
   console.log('Preview a scoped Demo: demo-plan <thread> <spec.json> [preview.html]');
   console.log('Prepare an exported task: prepare-handoff <task.json> (local files only, no automatic execution)');
+  console.log('Local playtest: ohmygame prepare <build-folder-or-html> <new-folder> [--brief <playtest.md>] | ohmygame status');
+  console.log('Local production tools: tools | tools verify codex|blender|godot|ue5|unity');
+  console.log('Blender model review: model-review <source.blend> <new-folder> --object <mesh> [--object <part>] [--profile blockout|render|game] [--ref-camera=az,el,lens]');
   console.log('Creative intake: intake new "idea" [image.png] | intake show ID | intake analyze ID | intake followup ID "question"');
   console.log(`FORGE local prototype — G0/G1\n\n  node apps/cli/forge.mjs status\n  node apps/cli/forge.mjs auth login|status|signout\n  node apps/cli/forge.mjs doctor\n  node apps/cli/forge.mjs style-preview "your creative intent"\n  node apps/cli/forge.mjs reverse-e00\n  node apps/cli/forge.mjs check-card\n  node apps/cli/forge.mjs probe-appserver\n  node apps/cli/forge.mjs test-native-codex\n  node apps/cli/forge.mjs test-antigravity\n  node apps/cli/forge.mjs test-connection\n  node apps/cli/forge.mjs run-e00\n  node apps/cli/forge.mjs resume-e00\n  node apps/cli/forge.mjs test-sandbox\n  node apps/cli/forge.mjs history\n\nAI sends approved prompt/context to its provider. No API key or paid fallback. Press Ctrl-C to interrupt a running turn.`);
 }
@@ -111,9 +117,24 @@ async function runTask(resume = false) {
 
 try {
   switch (command) {
+    case 'tools':
+      if (!action) output(await discoverLocalToolchain());
+      else if (action === 'verify' && process.argv.length === 5) output(await verifyLocalTool(process.argv[4]));
+      else throw new Error('Usage: tools | tools verify <codex|blender|godot|ue5|unity>');
+      break;
     case 'capabilities': {
       const catalog = path.join(project, 'skills/forge-creative-partner/references/capabilities.md');
       process.stdout.write(await fs.readFile(catalog, 'utf8') + '\n' + formatSkillMap() + '\n');
+      break;
+    }
+    case 'model-review': {
+      const { positionals, values } = parseArgs({ args: process.argv.slice(4), allowPositionals: true,
+        options: { object: { type: 'string', multiple: true }, profile: { type: 'string' }, 'ref-camera': { type: 'string' } } });
+      if (positionals.length !== 1) throw new Error('Provide exactly one new output folder.');
+      const result = await reviewBlenderModel(project, { source: action, output: positionals[0],
+        objects: values.object, profile: values.profile, referenceCamera: values['ref-camera'] });
+      output(result);
+      if (result.status === 'geometry-issues') process.exitCode = 2;
       break;
     }
     case 'first-run': {
@@ -161,6 +182,17 @@ try {
       break;
     }
     case 'help': usage(); break;
+    case 'ohmygame': {
+      if (action === 'status') { output(await ohMyGameStatus()); break; }
+      const { positionals, values } = parseArgs({
+        args: process.argv.slice(4), options: { brief: { type: 'string' } }, allowPositionals: true,
+      });
+      if (action !== 'prepare' || positionals.length !== 2) {
+        throw new Error('Usage: ohmygame prepare <build-folder-or-html> <new-folder> [--brief <playtest.md>] | ohmygame status');
+      }
+      output(await prepareOhMyGame({source: positionals[0], output: positionals[1], brief: values.brief}));
+      break;
+    }
     case 'prepare-handoff': {
       if (!action) throw new Error('Usage: prepare-handoff <exported task.json>');
       const info = await fs.stat(action); if (!info.isFile() || info.size > 24 * 1024 * 1024) throw new Error('Invalid task bundle size');

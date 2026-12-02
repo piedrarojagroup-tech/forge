@@ -1,0 +1,34 @@
+.fp-project[hidden],.fp-home[hidden]{display:none}
+.fp-home,.fp-project button{font-family:inherit;cursor:pointer}
+.fp-home{border:1px solid var(--forge-rule);border-radius:6px;background:var(--forge-panel);color:var(--forge-ink);padding:6px 12px;white-space:nowrap}
+.fp-project{position:fixed;inset:0;z-index:150;overflow:auto;background:var(--forge-board);color:var(--forge-ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;overscroll-behavior:contain}
+.fp-project *{box-sizing:border-box}
+.fp-top{height:58px;padding:0 clamp(20px,4.2vw,78px);display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--forge-rule);background:var(--forge-panel)}
+.fp-wordmark{font:800 19px/1.1 system-ui;letter-spacing:.12em}
+.fp-product{color:var(--forge-muted);font-size:13px}
+.fp-canvas{margin-left:auto;padding:8px 15px;border:1px solid var(--forge-rule);border-radius:6px;background:transparent;color:var(--forge-ink);font-weight:600}
+.fp-wrap{max-width:1480px;margin:auto;padding:clamp(18px,3vw,44px) clamp(20px,4.2vw,78px) 50px}
+.fp-heading{padding-bottom:clamp(17px,2.2vw,30px);border-bottom:1px solid var(--forge-rule)}
+.fp-heading h1{font:600 clamp(24px,3.05vw,46px)/1.24 "Songti SC","STSong",Georgia,serif;letter-spacing:-.035em;margin:0 0 8px}
+.fp-heading p,.fp-brief,.fp-doc p,.fp-info p,.fp-budget{white-space:pre-line;margin:0}
+.fp-heading p{color:var(--forge-muted);font-size:14px}
+.fp-layout{display:grid;grid-template-columns:minmax(190px,23%) minmax(0,1fr);gap:clamp(20px,3vw,56px);padding-top:24px}
+.fp-label{font-size:13px;color:var(--forge-muted);margin:0 0 12px}
+.fp-step{width:100%;text-align:left;border:0;border-left:3px solid transparent;border-radius:0 7px 7px 0;background:transparent;padding:11px 13px;display:grid;gap:1px;color:var(--forge-ink)}
+.fp-step[aria-current]{background:var(--forge-panel-raised);border-color:var(--forge-focus);color:var(--forge-ink)}
+.fp-step:hover,.fp-canvas:hover,.fp-doc-title:hover{background:var(--forge-panel-raised)}
+.fp-step strong{font-size:15px}.fp-step span,.fp-budget,.fp-info p{font-size:12px;color:var(--forge-muted);line-height:1.7}
+.fp-budget,.fp-info{margin-top:20px;padding-top:14px;border-top:1px solid var(--forge-rule)}.fp-info p+p{margin-top:13px}
+.fp-question{font-size:clamp(20px,2vw,30px);line-height:1.35;margin:0 0 6px;letter-spacing:-.035em}
+.fp-brief,.fp-doc p{color:var(--forge-ink);font-size:14px;line-height:1.68}
+.fp-art{margin:15px 0 0;overflow:hidden;background:var(--forge-board);border:1px solid var(--forge-rule);border-radius:8px}
+.fp-art img{display:block;width:100%;height:clamp(220px,33vw,490px);object-fit:contain}
+.fp-pictures{display:flex;flex-wrap:wrap;gap:5px;background:var(--forge-panel);padding:8px}
+.fp-pictures button{background:none;border:0;border-radius:5px;color:var(--forge-muted);padding:6px 10px;text-align:left;font-size:12px}
+.fp-pictures button[aria-pressed=true]{background:var(--forge-panel-raised);color:var(--forge-focus);font-weight:650}
+.fp-doc{padding:10px 0;border-bottom:1px solid var(--forge-rule)}
+.fp-doc-title{padding:3px 0;border:0;color:var(--forge-ink);background:transparent;text-align:left;font-weight:650;line-height:1.45;font-size:15px}
+.fp-project button:focus-visible,.fp-home:focus-visible{outline:2px solid var(--forge-focus);outline-offset:2px}
+@media(max-width:720px){.fp-wrap{padding:18px 16px 40px}.fp-layout{grid-template-columns:1fr;gap:15px;padding-top:14px}.fp-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.fp-side{display:contents}.fp-side .fp-label{display:none}.fp-budget,.fp-info{order:3;margin:0}.fp-art img{height:auto;max-height:380px}.fp-step{padding:5px 9px}.fp-step strong{font-size:13px}.fp-heading p{font-size:12px}}
+
+.fp-frame{position:relative}.fp-frame svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

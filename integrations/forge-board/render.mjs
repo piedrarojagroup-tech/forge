@@ -16,7 +16,7 @@ export async function renderBoard(state, {live = state.transport === 'codex-loca
   const reviewScript = review.replace(/^export (?=function (?:computeForgeReview|projectCameraPreference)\b)/gm, '');
   const flowScript = flow
     .replace(/^import \{ computeForgeReview, projectCameraPreference \} from ['"]\.\/review\.js['"];?\s*$/m, '')
-    .replace(/^export (?=function preparedForgeStep\b)/m, '');
+    .replace(/^export (?=function (?:gameDiscoveryStages|preparedForgeStep)\b)/gm, '');
   return ui.replace('/* forge-prepared-flow */', () => reviewScript + '\n' + flowScript)
     .replace(slot, (_, open, close) => open + json + close);
 }

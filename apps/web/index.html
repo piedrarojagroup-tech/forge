@@ -12,9 +12,9 @@
 <!-- FORGE_DESIGN_LOGIC -->
 <div class="shell">
 <aside>
- <div class="brand">FOR<span>GE</span><small>CREATIVE PRODUCTION STUDIO</small></div>
+ <div class="brand">FOR<span>GE</span></div>
  <div class="projectselect"><label for="projectSelect">当前项目</label><select id="projectSelect"><option value="creative">我的创作项目</option><option value="e00">E00 安全测试项目</option></select></div>
- <nav class="nav" aria-label="工作区导航"><button data-view="canvas" class="active"><i>▸</i>开始制作</button><button data-view="explore"><i>◈</i>创意探索</button><button data-view="design"><i>▱</i>设计评审</button><button data-view="production"><i>▤</i>制作变更</button><button data-view="graph"><i>⌘</i>依赖与影响</button><button data-view="evidence"><i>▧</i>执行与证据</button><button data-view="materials"><i>▦</i>项目资料</button></nav>
+ <nav class="nav" aria-label="工作区导航"><button data-view="canvas" class="active"><i>▸</i>开始制作</button><button data-view="explore"><i>◈</i>制作助手</button><button data-view="design"><i>▱</i>设计评审</button><button data-view="production"><i>▤</i>制作变更</button><button data-view="graph"><i>⌘</i>依赖与影响</button><button data-view="evidence"><i>▧</i>执行与证据</button><button data-view="materials"><i>▦</i>项目资料</button></nav>
  <div class="asidebottom"><div class="account"><strong id="accountTitle">检查连接中</strong><div id="accountDetail">正在读取真实账号状态…</div><button id="connect" class="quiet">连接 ChatGPT</button><button id="signout" class="quiet hidden">退出账号</button></div><p id="storageBoundary">素材保存在本机。发送前可以查看上下文。</p></div>
 </aside>
 <div class="workspace">
@@ -24,7 +24,7 @@
  <!-- FORGE_CANVAS -->
  <!-- FORGE_PRODUCTION_START -->
  <section id="view-explore" class="view" aria-labelledby="exploreTitle">
-  <div class="titleline"><div><div class="eyebrow">Creative exploration</div><h1 id="exploreTitle">让想法有下一步。</h1><p class="subtitle">从文字或草图出发，讨论玩家体验、设计方向和遗漏点。选定之后，把它转成一张可审查的制作卡。</p></div><button id="newIdea" class="quiet secondaryaction">＋ 新建想法</button></div>
+  <div class="titleline"><div><h1 id="exploreTitle">制作助手</h1><p class="subtitle">写下想法或加入草图，请助手检查玩法、资产和下一步制作。用自己的 Codex 打开项目文件夹，也可以直接说「启动 FORGE」。</p><details class="forge-ohmygame-help"><summary>用 OhMyGame 试玩现有网页版本</summary><p>在 Codex 打开 FORGE 文件夹，说「用 OhMyGame 试玩这个项目的网页版本」。FORGE 会准备本地副本。连接 OhMyGame 后，可以实际操作并把结果登记回项目。</p></details></div><button id="newIdea" class="quiet secondaryaction">＋ 新建想法</button></div>
   <div class="split"><div class="stack">
    <section class="panel"><div class="row spread sourcebar"><h2 style="margin:0">创作输入</h2><span id="sourceState" class="sectionmeta">尚未保存</span></div>
     <div class="field"><label for="idea">你的想法 / 想让玩家经历什么</label><textarea id="idea" maxlength="12000" placeholder="可以是一段很初步的想法，也可以是对草图里某个结构的解释。玩法、世界观和风格都可以先留着讨论。"></textarea></div>
@@ -32,7 +32,7 @@
     <div class="imagewrap hidden" id="imageWrap"><img id="sketchPreview" class="imagepreview" alt="当前创作素材"><div class="row spread small muted"><span id="imageInfo"></span><button id="clearImage" class="quiet small">移除选择</button></div></div>
     <div class="row footerline"><button id="save" class="primary">保存这份想法</button><button id="startNew" class="quiet">新建另一份</button><span id="saveState" class="small muted"></span></div>
    </section>
-   <section class="panel"><div class="eyebrow">Decision → production</div><h2>把值得继续的方向留住</h2><p class="small muted">讨论结果仍然是候选。你可以自己写下要采用的方向，再检查它的玩家价值、制作范围和验收方式。</p><div class="row"><button id="toCard" class="quiet">整理为制作卡</button><button id="openDesign" class="quiet">打开设计评审</button></div><div id="selectedDirection" class="callout hidden" style="margin-top:17px"></div></section>
+   <section class="panel"><h2>把值得继续的方向留住</h2><p class="small muted">讨论结果仍然是候选。你可以自己写下要采用的方向，再检查它的玩家价值、制作范围和验收方式。</p><div class="row"><button id="toCard" class="quiet">整理为制作卡</button><button id="openDesign" class="quiet">打开设计评审</button></div><div id="selectedDirection" class="callout hidden" style="margin-top:17px"></div></section>
   </div><section class="panel">
    <div class="row spread"><h2 style="margin:0">围绕这份想法讨论</h2><span class="tag warning" id="discussionState">未开始</span></div>
    <p class="small muted">比较玩法与视觉方向，提出参考关键词，找出尚未考虑的部分。真实模型返回的内容会保留在这里。</p>
@@ -44,7 +44,7 @@
  </section>
  <!-- FORGE_DESIGN_WORKBENCH -->
  <section id="view-production" class="view" aria-labelledby="productionTitle">
-  <div class="titleline"><div><div class="eyebrow">Scoped production change</div><h1 id="productionTitle">一次只推进一个明确的变更。</h1><p class="subtitle">先记录为什么做、做哪些内容、怎样证明它有效。创意选择与执行批准分别保留。</p></div><span class="tag warning" id="cardState">草稿</span></div>
+  <div class="titleline"><div><h1 id="productionTitle">制作变更</h1><p class="subtitle">先记录为什么做、做哪些内容、怎样证明它有效。创意选择与执行批准分别保留。</p></div><span class="tag warning" id="cardState">草稿</span></div>
   <div class="split"><section class="panel"><div class="row spread"><h2>制作卡</h2><span class="sectionmeta" id="cardVersion">新草稿</span></div>
    <div class="field"><label for="cardSource">关联创作资料</label><select id="cardSource"><option value="">请选择已保存的资料</option></select></div><div class="field"><label for="intent">这次具体要实现什么</label><textarea id="intent" placeholder="描述一个有限、可检查的改变。暂时无需确定引擎或工具。"></textarea></div>
    <div class="field"><label for="playerValue">它给玩家带来什么选择或体验</label><input id="playerValue" placeholder="例如：让玩家能从两个可读的路径中选择一种策略"></div>
@@ -56,17 +56,17 @@
   <section class="panel" style="margin-top:18px"><div class="row spread"><h2 style="margin:0">变更影响预览</h2><span class="sectionmeta">本地计算 · 尚未执行</span></div><p class="small muted">根据当前保存的来源、规则、制作卡和验收条件计算。编辑字段后，立即查看哪些部分需要重新审查。</p><div id="impactPreview"><div class="empty">打开或保存制作卡后查看影响范围。</div></div><button id="openGraph" class="quiet small" style="margin-top:14px">查看项目依赖图</button></section>
  </section>
  <section id="view-graph" class="view" aria-labelledby="graphTitle">
-  <div class="titleline"><div><div class="eyebrow">Design graph / local records</div><h1 id="graphTitle">看见设计变更连接了什么。</h1><p class="subtitle">依赖图来自实际保存的来源和制作卡。共享来源的卡片会列在一起；资产和测试仍是计划，不是已生成成果。</p></div><button id="refreshGraph" class="quiet">刷新依赖图</button></div>
+  <div class="titleline"><div><h1 id="graphTitle">依赖与影响</h1><p class="subtitle">依赖图来自实际保存的来源和制作卡。共享来源的卡片会列在一起；资产和测试仍是计划，不是已生成成果。</p></div><button id="refreshGraph" class="quiet">刷新依赖图</button></div>
   <section class="panel"><div class="row spread"><h2 style="margin:0">项目依赖图</h2><span id="graphCounts" class="sectionmeta">读取本地记录中…</span></div><div id="graphContent"><div class="empty">尚无已保存的依赖关系。</div></div></section>
  </section>
  <section id="view-evidence" class="view" aria-labelledby="evidenceTitle">
-  <div class="titleline"><div><div class="eyebrow">Runs & evidence</div><h1 id="evidenceTitle">看实际发生了什么。</h1><p class="subtitle">保留真实执行记录、文件变化和测试结果。技术检查与人的创作验收分别记录。</p></div><button class="quiet" id="refreshEvidence">刷新记录</button></div>
+  <div class="titleline"><div><h1 id="evidenceTitle">执行与证据</h1><p class="subtitle">保留真实执行记录、文件变化和测试结果。技术检查与人的创作验收分别记录。</p></div><button class="quiet" id="refreshEvidence">刷新记录</button></div>
   <div class="notice" id="gateState">正在读取验证状态…</div>
-  <div class="split" style="margin-top:18px"><section class="panel"><h2>已保存的执行记录</h2><div id="evidenceRecords"><div class="empty">正在读取真实证据…</div></div></section><section class="panel" id="fixturePanel"><div class="eyebrow">Safe technical fixture</div><h2>E00：验证平台的执行闭环</h2><p class="small muted">使用独立安全项目，让真实授权的 Codex 创建一个资产清单和测试文件，再检查内容、差异、写入范围和恢复。这是技术验证，不是可玩的游戏。</p><div id="sampleCard" class="code"></div><div class="footerline"><div class="row"><button id="runFixture" class="primary">运行 E00 安全测试</button><button id="resumeFixture" class="quiet">恢复上次 E00</button><button id="cancelFixture" class="quiet danger" disabled>停止测试</button></div><p class="small muted">只运行安全样例，不执行你自己的制作卡。需要真实授权；工具返回失败时会保留原始原因。</p><pre class="code" id="fixtureOutput">尚未启动本次测试。</pre></div></section></div>
+  <div class="split" style="margin-top:18px"><section class="panel"><h2>已保存的执行记录</h2><div id="evidenceRecords"><div class="empty">正在读取真实证据…</div></div></section><section class="panel" id="fixturePanel"><h2>E00：验证平台的执行闭环</h2><p class="small muted">使用独立安全项目，让真实授权的 Codex 创建一个资产清单和测试文件，再检查内容、差异、写入范围和恢复。这是技术验证，不是可玩的游戏。</p><div id="sampleCard" class="code"></div><div class="footerline"><div class="row"><button id="runFixture" class="primary">运行 E00 安全测试</button><button id="resumeFixture" class="quiet">恢复上次 E00</button><button id="cancelFixture" class="quiet danger" disabled>停止测试</button></div><p class="small muted">只运行安全样例，不执行你自己的制作卡。需要真实授权；工具返回失败时会保留原始原因。</p><pre class="code" id="fixtureOutput">尚未启动本次测试。</pre></div></section></div>
  </section>
  <section id="view-materials" class="view" aria-labelledby="materialsTitle">
-  <div class="titleline"><div><div class="eyebrow">Project source materials</div><h1 id="materialsTitle">保留作品的来处。</h1><p class="subtitle">想法、草图与规则是制作卡的依据。回到任何一份资料，继续原来的讨论。</p></div><button id="addMaterial" class="quiet">＋ 添加素材</button></div>
-  <div class="split"><section class="panel"><h2>想法与草图</h2><div id="materials"><div class="empty">尚无素材。先添加一份想法或草图。</div></div></section><div class="stack"><section class="panel"><div class="eyebrow">Specification</div><h2>FORGE 产品规格</h2><p class="small muted">原始 27 页 PDF 保留在项目中，作为产品规格。后续明确的创作决定优先；示例 Boss、RPG 机制和视觉方向不自动成为最终设计。</p><div class="pillset"><span class="pill">创意输入</span><span class="pill">制作评估</span><span class="pill">批准边界</span><span class="pill">真实证据</span></div></section><section class="panel"><h2>当前安全示例资料</h2><details><summary>概念说明</summary><pre class="code" id="sampleConcept"></pre></details><details style="margin-top:10px"><summary>GDD 片段</summary><pre class="code" id="sampleGdd"></pre></details><p class="small muted">这些是 E00 技术样例，不替代你的创意与游戏规则。</p></section></div></div>
+  <div class="titleline"><div><h1 id="materialsTitle">项目资料</h1><p class="subtitle">想法、草图与规则是制作卡的依据。回到任何一份资料，继续原来的讨论。</p></div><button id="addMaterial" class="quiet">＋ 添加素材</button></div>
+  <div class="split"><section class="panel"><h2>想法与草图</h2><div id="materials"><div class="empty">尚无素材。先添加一份想法或草图。</div></div></section><div class="stack"><section class="panel"><h2>FORGE 产品规格</h2><p class="small muted">原始 27 页 PDF 保留在项目中，作为产品规格。后续明确的创作决定优先；示例 Boss、RPG 机制和视觉方向不自动成为最终设计。</p><div class="pillset"><span class="pill">创意输入</span><span class="pill">制作评估</span><span class="pill">批准边界</span><span class="pill">真实证据</span></div></section><section class="panel"><h2>当前安全示例资料</h2><details><summary>概念说明</summary><pre class="code" id="sampleConcept"></pre></details><details style="margin-top:10px"><summary>GDD 片段</summary><pre class="code" id="sampleGdd"></pre></details><p class="small muted">这些是 E00 技术样例，不替代你的创意与游戏规则。</p></section></div></div>
  </section>
  </main>
 </div></div>

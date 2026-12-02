@@ -1,0 +1,467 @@
+{
+  "skills": [
+    {
+      "name": "blender-retopology-uv",
+      "path": ".agents/skills/blender-retopology-uv/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-retopology-uv/SKILL.md",
+      "upstream_sha256": "54c4ff16de9873c819ff4ab60dee3b10a2e0bf2c29301a1b2ff1575b5abd7e06",
+      "installed_sha256": "54c4ff16de9873c819ff4ab60dee3b10a2e0bf2c29301a1b2ff1575b5abd7e06",
+      "existing_customization_preserved": false,
+      "heading": "Retopology & UVs",
+      "declared_script_links": [
+        "scripts/auto_retopo.py",
+        "scripts/uv_pack.py",
+        "scripts/texel_density.py"
+      ]
+    },
+    {
+      "name": "blender-stylized-npr",
+      "path": ".agents/skills/blender-stylized-npr/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-stylized-npr/SKILL.md",
+      "upstream_sha256": "78042e1fbfc1e095767e6c84657668c6e051014ab544d595e12016451e8746dd",
+      "installed_sha256": "78042e1fbfc1e095767e6c84657668c6e051014ab544d595e12016451e8746dd",
+      "existing_customization_preserved": false,
+      "heading": "Stylized / NPR",
+      "declared_script_links": [
+        "scripts/toon_setup.py",
+        "scripts/toon_setup.py",
+        "scripts/toon_setup.py",
+        "scripts/toon_setup.py",
+        "scripts/toon_setup.py"
+      ]
+    },
+    {
+      "name": "blender-asset-qa",
+      "path": ".agents/skills/blender-asset-qa/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-asset-qa/SKILL.md",
+      "upstream_sha256": "968e4435eeba040f0952cc335c8e9e7182e1d7008aa4295f202ddb836fa49ec9",
+      "installed_sha256": "968e4435eeba040f0952cc335c8e9e7182e1d7008aa4295f202ddb836fa49ec9",
+      "existing_customization_preserved": false,
+      "heading": "Asset QA (review gate)",
+      "declared_script_links": [
+        "scripts/qa_check.py",
+        "scripts/review_shots.py"
+      ]
+    },
+    {
+      "name": "blender-export-pipelines",
+      "path": ".agents/skills/blender-export-pipelines/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-export-pipelines/SKILL.md",
+      "upstream_sha256": "300f2f9d0632744ea73ce68eccd2fbdb485febef0d1743a773b34d2f13080c16",
+      "installed_sha256": "300f2f9d0632744ea73ce68eccd2fbdb485febef0d1743a773b34d2f13080c16",
+      "existing_customization_preserved": false,
+      "heading": "Export Pipelines",
+      "declared_script_links": [
+        "scripts/export_asset.py",
+        "scripts/export_asset.py",
+        "scripts/export_asset.py"
+      ]
+    },
+    {
+      "name": "blender-hardsurface-modeling",
+      "path": ".agents/skills/blender-hardsurface-modeling/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-hardsurface-modeling/SKILL.md",
+      "upstream_sha256": "558d18dc0641975d45f80f48c9371c2c0bef1f3c087a2da38cd2738a9659498f",
+      "installed_sha256": "558d18dc0641975d45f80f48c9371c2c0bef1f3c087a2da38cd2738a9659498f",
+      "existing_customization_preserved": false,
+      "heading": "Hard-Surface Modeling",
+      "declared_script_links": [
+        "scripts/apply_stack.py"
+      ]
+    },
+    {
+      "name": "blender-core",
+      "path": ".agents/skills/blender-core/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-core/SKILL.md",
+      "upstream_sha256": "d166fd95f2242272e31f1e0fe42186cc8736a0a1d705360a1b61da9f4a7bc301",
+      "installed_sha256": "85c6161bf7a8e648735bd04957caba76f5e9c7b8506b38afd8496cc795563789",
+      "existing_customization_preserved": true,
+      "heading": "Blender Core (5.2 LTS+, 5.3)",
+      "declared_script_links": [
+        "scripts/run_in_blender.py",
+        "scripts/run_in_blender.py",
+        "scripts/env_report.py",
+        "scripts/review_shots.py"
+      ]
+    },
+    {
+      "name": "blender-character-rigging",
+      "path": ".agents/skills/blender-character-rigging/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-character-rigging/SKILL.md",
+      "upstream_sha256": "c10ccac932b023af9c3252e2a46b0bb9c8bb2cd706ecfcad0ae3ac8eba0a1a3d",
+      "installed_sha256": "c10ccac932b023af9c3252e2a46b0bb9c8bb2cd706ecfcad0ae3ac8eba0a1a3d",
+      "existing_customization_preserved": false,
+      "heading": "Character Rigging",
+      "declared_script_links": [
+        "scripts/rigify_build.py",
+        "scripts/bind_mesh.py",
+        "scripts/stress_poses.py",
+        "scripts/rig_check.py"
+      ]
+    },
+    {
+      "name": "blender-animation",
+      "path": ".agents/skills/blender-animation/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-animation/SKILL.md",
+      "upstream_sha256": "f2ec65cdf89f36dbf4066223a68e29990d031f1f9bc3a99ec72f14b51c0861d5",
+      "installed_sha256": "f2ec65cdf89f36dbf4066223a68e29990d031f1f9bc3a99ec72f14b51c0861d5",
+      "existing_customization_preserved": false,
+      "heading": "Animation",
+      "declared_script_links": [
+        "scripts/loop_check.py",
+        "scripts/bake_action.py",
+        "scripts/bake_action.py",
+        "scripts/bake_action.py",
+        "scripts/retarget.py"
+      ]
+    },
+    {
+      "name": "blender-pipeline-automation",
+      "path": ".agents/skills/blender-pipeline-automation/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-pipeline-automation/SKILL.md",
+      "upstream_sha256": "1b59d80395ebb270347c64f3e148f873a782c2ff68c64e2239720517c15e8abb",
+      "installed_sha256": "1b59d80395ebb270347c64f3e148f873a782c2ff68c64e2239720517c15e8abb",
+      "existing_customization_preserved": false,
+      "heading": "Pipeline Automation",
+      "declared_script_links": [
+        "scripts/batch_process.py",
+        "scripts/batch_process.py",
+        "scripts/batch_process.py",
+        "scripts/qa_check.py",
+        "scripts/batch_process.py",
+        "scripts/make_lods.py"
+      ]
+    },
+    {
+      "name": "blender-workflow-recipes",
+      "path": ".agents/skills/blender-workflow-recipes/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-workflow-recipes/SKILL.md",
+      "upstream_sha256": "94de00b0a0a7284cd9d997924478be5cc7a8c7e4d26cbdac56adc86634d15324",
+      "installed_sha256": "94de00b0a0a7284cd9d997924478be5cc7a8c7e4d26cbdac56adc86634d15324",
+      "existing_customization_preserved": false,
+      "heading": "Workflow Recipes",
+      "declared_script_links": [
+        "scripts/run_in_blender.py"
+      ]
+    },
+    {
+      "name": "blender-clothing",
+      "path": ".agents/skills/blender-clothing/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-clothing/SKILL.md",
+      "upstream_sha256": "90d6d9704addb022b3f002eeec74c737ecf76d077c84a86b20d5d87ba411c85f",
+      "installed_sha256": "90d6d9704addb022b3f002eeec74c737ecf76d077c84a86b20d5d87ba411c85f",
+      "existing_customization_preserved": false,
+      "heading": "Clothing",
+      "declared_script_links": [
+        "scripts/garment.py",
+        "scripts/garment.py",
+        "scripts/garment.py",
+        "scripts/garment.py"
+      ]
+    },
+    {
+      "name": "blender-facial-shapekeys",
+      "path": ".agents/skills/blender-facial-shapekeys/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-facial-shapekeys/SKILL.md",
+      "upstream_sha256": "8d86473487e06ddc97a745baa794573a2cc36319c28a426079fd328e0c35b7ea",
+      "installed_sha256": "8d86473487e06ddc97a745baa794573a2cc36319c28a426079fd328e0c35b7ea",
+      "existing_customization_preserved": false,
+      "heading": "Facial Rig & Shape Keys",
+      "declared_script_links": [
+        "scripts/shapekeys.py"
+      ]
+    },
+    {
+      "name": "blender-environment-kits",
+      "path": ".agents/skills/blender-environment-kits/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-environment-kits/SKILL.md",
+      "upstream_sha256": "11dbeb81d04722bee6413b796546da87761c7460299ab2fb8ae1027e35ec510a",
+      "installed_sha256": "11dbeb81d04722bee6413b796546da87761c7460299ab2fb8ae1027e35ec510a",
+      "existing_customization_preserved": false,
+      "heading": "Environment kits",
+      "declared_script_links": [
+        "scripts/terrain.py",
+        "scripts/terrain.py",
+        "scripts/scatter.py",
+        "scripts/scatter.py",
+        "scripts/kit_check.py"
+      ]
+    },
+    {
+      "name": "blender-texture-baking",
+      "path": ".agents/skills/blender-texture-baking/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-texture-baking/SKILL.md",
+      "upstream_sha256": "bf94f8054b6a9483214d2ceb3e160e44d2593b51154c553defa190272431ccb4",
+      "installed_sha256": "bf94f8054b6a9483214d2ceb3e160e44d2593b51154c553defa190272431ccb4",
+      "existing_customization_preserved": false,
+      "heading": "Texture Baking (Cycles)",
+      "declared_script_links": [
+        "scripts/bake_maps.py"
+      ]
+    },
+    {
+      "name": "blender-texturing",
+      "path": ".agents/skills/blender-texturing/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-texturing/SKILL.md",
+      "upstream_sha256": "d1df25354626165849dbaa8905715192318f6044bcdb82381aa4355d602e655d",
+      "installed_sha256": "d1df25354626165849dbaa8905715192318f6044bcdb82381aa4355d602e655d",
+      "existing_customization_preserved": false,
+      "heading": "Texturing",
+      "declared_script_links": [
+        "scripts/smart_material.py",
+        "scripts/smart_material.py",
+        "scripts/smart_material.py",
+        "scripts/decal.py",
+        "scripts/smart_material.py"
+      ]
+    },
+    {
+      "name": "blender-scene-setup",
+      "path": ".agents/skills/blender-scene-setup/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-scene-setup/SKILL.md",
+      "upstream_sha256": "fbfc9b4fb42fd3434d4112700eeda86049908cd65e5f9d939f043e5358d69a25",
+      "installed_sha256": "fbfc9b4fb42fd3434d4112700eeda86049908cd65e5f9d939f043e5358d69a25",
+      "existing_customization_preserved": false,
+      "heading": "Scene Setup & Hygiene",
+      "declared_script_links": [
+        "scripts/scene_audit.py"
+      ]
+    },
+    {
+      "name": "blender-hair-grooming",
+      "path": ".agents/skills/blender-hair-grooming/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-hair-grooming/SKILL.md",
+      "upstream_sha256": "4708ab11848b8f3a7fbf2ec887174d0db2a1756a2db718dee831c6e7236569a9",
+      "installed_sha256": "4708ab11848b8f3a7fbf2ec887174d0db2a1756a2db718dee831c6e7236569a9",
+      "existing_customization_preserved": false,
+      "heading": "Hair grooming",
+      "declared_script_links": [
+        "scripts/groom.py",
+        "scripts/groom.py",
+        "scripts/groom.py",
+        "scripts/groom.py"
+      ]
+    },
+    {
+      "name": "blender-video-editing",
+      "path": ".agents/skills/blender-video-editing/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-video-editing/SKILL.md",
+      "upstream_sha256": "aa8c6d53e47b17666383f91497ba1564b5b2537dbca71880619c9ff81e0b82b4",
+      "installed_sha256": "aa8c6d53e47b17666383f91497ba1564b5b2537dbca71880619c9ff81e0b82b4",
+      "existing_customization_preserved": false,
+      "heading": "Video editing and tracking",
+      "declared_script_links": [
+        "scripts/vse_edit.py",
+        "scripts/vse_edit.py"
+      ]
+    },
+    {
+      "name": "blender-weather-fx",
+      "path": ".agents/skills/blender-weather-fx/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-weather-fx/SKILL.md",
+      "upstream_sha256": "7fa1633e5cfa5f183a6d5a451f9b021a305c53e5d14071708a503ecdac687dc7",
+      "installed_sha256": "7fa1633e5cfa5f183a6d5a451f9b021a305c53e5d14071708a503ecdac687dc7",
+      "existing_customization_preserved": false,
+      "heading": "Weather FX",
+      "declared_script_links": [
+        "scripts/precipitation.py",
+        "scripts/surface_weather.py",
+        "scripts/lightning.py",
+        "scripts/precipitation.py",
+        "scripts/surface_weather.py",
+        "scripts/surface_weather.py"
+      ]
+    },
+    {
+      "name": "blender-game-optimization",
+      "path": ".agents/skills/blender-game-optimization/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-game-optimization/SKILL.md",
+      "upstream_sha256": "15c900a72556e1a638c95ff78e03021601affa315d710bbdb55429247ffd9b96",
+      "installed_sha256": "15c900a72556e1a638c95ff78e03021601affa315d710bbdb55429247ffd9b96",
+      "existing_customization_preserved": false,
+      "heading": "Game Optimization",
+      "declared_script_links": [
+        "scripts/mesh_stats.py",
+        "scripts/make_lods.py"
+      ]
+    },
+    {
+      "name": "blender-simulation",
+      "path": ".agents/skills/blender-simulation/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-simulation/SKILL.md",
+      "upstream_sha256": "b4c80843a7bbc5e6e31266837f16cab973ed7d4cab45d204d8a7dedb9114f5ce",
+      "installed_sha256": "b4c80843a7bbc5e6e31266837f16cab973ed7d4cab45d204d8a7dedb9114f5ce",
+      "existing_customization_preserved": false,
+      "heading": "Simulation",
+      "declared_script_links": [
+        "scripts/sim_setup.py",
+        "scripts/sim_setup.py",
+        "scripts/sim_setup.py"
+      ]
+    },
+    {
+      "name": "blender-geometry-nodes",
+      "path": ".agents/skills/blender-geometry-nodes/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-geometry-nodes/SKILL.md",
+      "upstream_sha256": "64cf885688c36a25ae00d8cf7bed2a0ae4c1641f46a16f5904856fbd67818b06",
+      "installed_sha256": "64cf885688c36a25ae00d8cf7bed2a0ae4c1641f46a16f5904856fbd67818b06",
+      "existing_customization_preserved": false,
+      "heading": "Geometry Nodes",
+      "declared_script_links": [
+        "scripts/gn_builder.py",
+        "scripts/gn_builder.py",
+        "scripts/gn_builder.py"
+      ]
+    },
+    {
+      "name": "blender-pbr-materials",
+      "path": ".agents/skills/blender-pbr-materials/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-pbr-materials/SKILL.md",
+      "upstream_sha256": "6c02bc13dc33e71d816dc6b498bf38312ed7e17aa2bfcc57446a45efc7c1f318",
+      "installed_sha256": "6c02bc13dc33e71d816dc6b498bf38312ed7e17aa2bfcc57446a45efc7c1f318",
+      "existing_customization_preserved": false,
+      "heading": "PBR Materials",
+      "declared_script_links": [
+        "scripts/build_pbr_material.py"
+      ]
+    },
+    {
+      "name": "blender-sculpting",
+      "path": ".agents/skills/blender-sculpting/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-sculpting/SKILL.md",
+      "upstream_sha256": "cc5fe10def24140f78a0911b5338c87c489cf38fe6c735385c64330705e1c738",
+      "installed_sha256": "cc5fe10def24140f78a0911b5338c87c489cf38fe6c735385c64330705e1c738",
+      "existing_customization_preserved": false,
+      "heading": "Sculpting",
+      "declared_script_links": [
+        "scripts/sculpt_ops.py"
+      ]
+    },
+    {
+      "name": "blender-addon-development",
+      "path": ".agents/skills/blender-addon-development/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-addon-development/SKILL.md",
+      "upstream_sha256": "a403767c213489b6c0c37b1e94acd44e3f26c006da33dfc966d26bbb644a7388",
+      "installed_sha256": "a403767c213489b6c0c37b1e94acd44e3f26c006da33dfc966d26bbb644a7388",
+      "existing_customization_preserved": false,
+      "heading": "Add-on (Extension) Development",
+      "declared_script_links": []
+    },
+    {
+      "name": "blender-rendering",
+      "path": ".agents/skills/blender-rendering/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-rendering/SKILL.md",
+      "upstream_sha256": "0c1a3b2c9537868dda84d981f26060eeeb159d26769c6344f608641ac6fc1b6f",
+      "installed_sha256": "0c1a3b2c9537868dda84d981f26060eeeb159d26769c6344f608641ac6fc1b6f",
+      "existing_customization_preserved": false,
+      "heading": "Rendering",
+      "declared_script_links": [
+        "scripts/render_batch.py",
+        "scripts/render_batch.py",
+        "scripts/render_batch.py",
+        "scripts/gn_builder.py"
+      ]
+    },
+    {
+      "name": "blender-lighting-lookdev",
+      "path": ".agents/skills/blender-lighting-lookdev/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-lighting-lookdev/SKILL.md",
+      "upstream_sha256": "adce74e508559230cd078bf658374a66ed1faa8a975eccfa196ea6d5a59e1e54",
+      "installed_sha256": "adce74e508559230cd078bf658374a66ed1faa8a975eccfa196ea6d5a59e1e54",
+      "existing_customization_preserved": false,
+      "heading": "Lighting & Look-dev",
+      "declared_script_links": [
+        "scripts/turntable.py",
+        "scripts/turntable.py"
+      ]
+    },
+    {
+      "name": "blender-time-of-day",
+      "path": ".agents/skills/blender-time-of-day/SKILL.md",
+      "repository": "EL4CTEO/blender-skills",
+      "commit": "e21818b3bc3a27aba73f516722ddc95d82f18854",
+      "upstream_path": "skills/blender-time-of-day/SKILL.md",
+      "upstream_sha256": "f85d1ca60f764cdab11845679fda5cb22190ea1353bf09a03256fb8b8ca6d7f9",
+      "installed_sha256": "f85d1ca60f764cdab11845679fda5cb22190ea1353bf09a03256fb8b8ca6d7f9",
+      "existing_customization_preserved": false,
+      "heading": "Time of Day & Atmosphere",
+      "declared_script_links": [
+        "scripts/scene_mood.py",
+        "scripts/scene_mood.py",
+        "scripts/scene_mood.py",
+        "scripts/scene_mood.py",
+        "scripts/scene_mood.py"
+      ]
+    },
+    {
+      "name": "blender-modeler",
+      "path": ".agents/skills/blender-modeler/SKILL.md",
+      "repository": "calebrisc/blender-modeler",
+      "commit": "c8f245982108e2627972768d4311cbe172b58137",
+      "upstream_path": "SKILL.md",
+      "upstream_sha256": "f89a216a48f132bda5ffba95d61d338ae47d4699602dbceb8b86af0c43dd2ac3",
+      "installed_sha256": "f89a216a48f132bda5ffba95d61d338ae47d4699602dbceb8b86af0c43dd2ac3",
+      "existing_customization_preserved": false,
+      "heading": "Blender modeler",
+      "declared_script_links": [
+        "scripts/bmod.py",
+        "scripts/bmod.py",
+        "scripts/setup_blender_mcp.py"
+      ]
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import { publishFileIndex } from './file-index.mjs';
 import { registerAssetSummary } from './publish-asset-summary.mjs';
 import {boardLocale,readProjectLanguage} from './language.mjs';
 import { renderDemoLevelPreview } from '../../core/demo-level-preview.mjs';
+import { discoverLocalToolchain } from '../local-toolchain.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const project = resolve(here, '../..');
@@ -21,7 +22,8 @@ function replaceNative(source, needle, replacement) {
   return source.replace(needle, () => replacement);
 }
 
-function extendEditor(source, moduleUrl) {
+function extendEditor(source, asset) {
+  const moduleUrl = asset('FORGE-workspace-nav.js');
   const historyImport = 'from "./canvas-history.js"';
   let js = replaceNative(source, historyImport, 'from "/canvas-history.js"');
   js = replaceNative(js, 'function loadLanguage() {', `function loadLanguage() {
@@ -34,12 +36,44 @@ function extendEditor(source, moduleUrl) {
     }
     if (object.referenceGroup) element.dataset.forgeRefGroup = object.referenceGroup;
   `);
+  js = replaceNative(js, '    objectLayer.append(element);\n  }', `    decorateCollectionObject(element, object);
+    if (object.type === 'text' && object.forgeKind && object.forgeKind !== 'board-settings' && isSelectedObject && selectedIds.size === 1) {
+      const handles = renderResizeHandles(object);
+      for (const handle of handles.children) handle.title = document.documentElement.lang.startsWith('zh') ? '调整卡片大小' : 'Resize card';
+      element.append(handles);
+    }
+    objectLayer.append(element);\n  }`);
+  for (const hook of ['function applyViewport() {','function updateSelectionUi() {','function moveDrag(event) {','function moveResize(event) {']) {
+    js = replaceNative(js, hook, hook + '\n  scheduleCollectionChange();');
+  }
+  const marquee = '(object.type || "image") === "image" && rectsIntersect(rect, object)';
+  js = replaceNative(js, marquee, 'forgeObjectOnSheet(object) && '+marquee);
+  const groups = 'const groupMembers = useLayerGroup ? layerGroupMembers(object.layerGroupId) : [];';
+  js = replaceNative(js, groups, groups.replace('layerGroupMembers(object.layerGroupId)','layerGroupMembers(object.layerGroupId).filter(forgeObjectOnSheet)'));
+  const multi = 'const multiMembers = isMultiSelectionDrag ? selectedObjects() : [];';
+  js = replaceNative(js, multi, multi.replace('selectedObjects()','selectedObjects().filter(forgeObjectOnSheet)'));
+  js = replaceNative(js, 'function isAutoFocusableObject(object) {', 'function isAutoFocusableObject(object) {\n  if (object && !forgeObjectOnSheet(object)) return false;');
+  const deletion = 'const deleteIds = groupId ? layerGroupMembers(groupId).map((object) => object.id) : ids;';
+  js = replaceNative(js, deletion, `const candidateIds = groupId ? layerGroupMembers(groupId).map(o=>o.id) : ids;
+  const deleteIds = state.objects.filter(o=>candidateIds.includes(o.id) && forgeObjectOnSheet(o)).map(o=>o.id);
+  if (!deleteIds.length) return;
+  for (const edge of state.objects) {
+    if (edge.forgeKind === 'link' && (deleteIds.includes(edge.forgeFrom) || deleteIds.includes(edge.forgeTo))) deleteIds.push(edge.id);
+  }`);
+  js = replaceNative(js, 'function uploadImageFiles(files) {',"function uploadImageFiles(files, dropAt = null) {\n  const sheetId = document.documentElement.dataset.forgeSheet || '';");
+  js = replaceNative(js, 'const position = uploadPosition(displaySize, nextX);', `const position = dropAt
+      ? {x:nextX ?? Math.round(dropAt.x-displaySize.width/2), y:Math.round(dropAt.y-displaySize.height/2)}
+      : uploadPosition(displaySize, nextX);`);
+  js = replaceNative(js, 'lastObject = object;', `lastObject = object;
+        if (sheetId) document.dispatchEvent(new CustomEvent('forge:object-added', {detail:{id:object.id,sheetId}}));`);
   // The project switcher's destination may have no FORGE artifacts.
   const switchLocation = 'window.location.href = \`\${url.pathname}\${url.search}\`;';
   js = replaceNative(js, switchLocation, 'window.location.href = "/" + url.search;');
   // The native server resolves assets by project id first. An old tab with a mismatched
   // thread must never attach editing handlers to another conversation's canvas.
   const guard = `
+let forgeWorkspace;
+function forgeObjectOnSheet(object) { return forgeWorkspace?.isVisibleOnSheet?.(object) !== false; }
 const forgeBound = new URL(${JSON.stringify(moduleUrl)}, location.origin).searchParams;
 const forgeRequested = new URLSearchParams(location.search);
 if (['project','threadId'].some(key => forgeRequested.get(key) !== forgeBound.get(key))) {
@@ -50,8 +84,27 @@ if (['project','threadId'].some(key => forgeRequested.get(key) !== forgeBound.ge
 }
 `;
   return guard + js + `
-import { mountWorkspaceNav } from ${JSON.stringify(moduleUrl)};
-mountWorkspaceNav({
+import { mountWorkspaceMotion } from ${JSON.stringify(asset('FORGE-workspace-motion.js'))};
+import { mountProjectRelations } from ${JSON.stringify(asset('FORGE-workspace-relations.js'))};
+import { mountProjectCodex } from ${JSON.stringify(asset('FORGE-workspace-codex.js'))};
+import { mountWorkspaceEvents } from ${JSON.stringify(asset('FORGE-workspace-events.js'))};
+import { mountWorkspaceNav, frameObjects } from ${JSON.stringify(moduleUrl)};
+import { mountWorkspaceCollection, decorateCollectionObject, scheduleCollectionChange, createWorkspaceApi } from ${JSON.stringify(asset('FORGE-workspace-collection.js'))};
+import { mountWorkspaceContext } from ${JSON.stringify(asset('FORGE-workspace-context.js'))};
+import { mountBoardTools } from ${JSON.stringify(asset('FORGE-workspace-board-tools.js'))};
+import { mountMoodboard } from ${JSON.stringify(asset('FORGE-workspace-moodboard.js'))};
+import { mountMoodboardChrome } from ${JSON.stringify(asset('FORGE-workspace-moodboard-chrome.js'))};
+import { bindProjectGestures } from ${JSON.stringify(asset('FORGE-workspace-moodboard-gestures.js'))};
+import { mountProjectPages } from ${JSON.stringify(asset('FORGE-workspace-project.js'))};
+import { mountWorkspaceOverview } from ${JSON.stringify(asset('FORGE-workspace-overview.js'))};
+import { compileDocument } from ${JSON.stringify(asset('FORGE-workspace-document-export.js'))};
+import { mountEditorTools } from ${JSON.stringify(asset('FORGE-workspace-editor-tools.js'))};
+forgeWorkspace = createWorkspaceApi({
+  board, assetUrl, uploadImageFiles, pointerToWorld, screenToWorld, frameCanvasObject,
+  selectObject, setActiveTool, showToast,
+  canvasHistory, currentCanvasScopeMeta, captureSelectionSnapshot, selectionSnapshotForIds,
+  restoreSelectionSnapshot, restoreCanvasObjects, restoreEntriesLocally, patchCanvasObjects,
+  replaceLocalObjects, deleteObjectsById, refreshKnownObjectIds, render,
   getState: () => state,
   getViewport: () => ({ ...viewport }),
   getTool: () => activeTool,
@@ -63,6 +116,21 @@ mountWorkspaceNav({
     scheduleViewportSave();
   }
 });
+forgeWorkspace.frameObjects = frameObjects;
+forgeWorkspace.compileDocument = compileDocument;
+forgeWorkspace.mountEditorTools = mountEditorTools;
+mountBoardTools(forgeWorkspace);
+mountWorkspaceNav(forgeWorkspace);
+mountWorkspaceCollection(forgeWorkspace);
+mountWorkspaceContext(forgeWorkspace);
+mountWorkspaceOverview(forgeWorkspace);
+forgeWorkspace.bindProjectGestures = bindProjectGestures;
+forgeWorkspace.mountMoodboardChrome = mountMoodboardChrome;
+mountProjectPages(forgeWorkspace, mountMoodboard);
+mountProjectCodex(forgeWorkspace);
+mountWorkspaceEvents(forgeWorkspace);
+mountProjectRelations(forgeWorkspace);
+mountWorkspaceMotion(forgeWorkspace);
 `;
 }
 
@@ -98,13 +166,21 @@ export async function prepareWorkspace({ projectDir = project, thread, pluginRoo
   const assets = assetsDirFor(projectDir, canvasIdForThread(thread));
   const asset = name => '/assets/' + name + native.search;
   const attr = value => value.replaceAll('&', '&amp;').replaceAll('"','&quot;');
-  const names = ['workspace.css', 'workspace-skin.js', 'workspace-nav.css', 'workspace-nav.js', 'workspace-assets.css', 'workspace-assets.js',
-    'workspace-files.css', 'workspace-files.js', 'workspace-media.css', 'workspace-media.js', 'workspace-media-store.js', 'workspace-media-codec.js','workspace-media-handoff.js'];
+  const names = ['workspace-design-system.css','workspace.css', 'workspace-skin.js', 'workspace-nav.css', 'workspace-nav.js', 'workspace-assets.css', 'workspace-assets.js',
+    'workspace-files.css', 'workspace-files.js', 'workspace-media.css', 'workspace-media.js', 'workspace-media-store.js', 'workspace-media-codec.js','workspace-media-handoff.js',
+    'workspace-collection.js','workspace-collection.css','workspace-context.js','workspace-context.css',
+    'workspace-board-tools.js','workspace-board-tools.css','workspace-overview.js','workspace-overview.css','workspace-project.js','workspace-project.css',
+    'workspace-codex.js','workspace-codex.css','workspace-events.js','workspace-events.css',
+    'workspace-document-export.js','workspace-editor-tools.js','workspace-editor-tools.css',
+    'workspace-moodboard.js','workspace-moodboard-gestures.js','workspace-moodboard-chrome.js','workspace-assistant.js',
+    'workspace-moodboard.css','workspace-moodboard-fidelity.css','workspace-relations.css','workspace-relations.js','workspace-motion.js','workspace-motion.css','workspace-arcade.css'];
   const [index, app, license, ...pieces] = await Promise.all([
     readFile(join(plugin, 'public/index.html'), 'utf8'), readFile(join(plugin, 'public/app.js'), 'utf8'),
     readFile(join(plugin,'LICENSE'), 'utf8'), ...names.map(name => readFile(join(here, name), 'utf8'))
   ]);
-  const [bundle, seed] = await Promise.all([browserPsdBundle(plugin), mediaSeed(projectDir,thread,assets,asset)]);
+  const [bundle, seed, {tools}] = await Promise.all([
+    browserPsdBundle(plugin), mediaSeed(projectDir,thread,assets,asset), discoverLocalToolchain()
+  ]);
   const service = mediaService ? await (await import('./media-server.mjs')).ensureMediaServer({
     projectDir, thread, origin:native.origin
   }) : {baseUrl:'',token:''};
@@ -119,6 +195,21 @@ export async function prepareWorkspace({ projectDir = project, thread, pluginRoo
   if ((saved.threadId ?? saved.boardId) !== thread) throw new Error('The saved FORGE board belongs to another thread.');
   const pageLocale = boardLocale(saved,await readProjectLanguage(boards));
   let html = replaceNative(index, '<html lang="en">', '<html lang="' + pageLocale + '" data-forge-locale="' + pageLocale + '">');
+  // Resolve the saved finish before the browser paints the native canvas shell.
+  html = replaceNative(html, '<head>', `<head>
+<meta name="color-scheme" content="dark">
+<script>
+try {
+  const root=document.documentElement;
+  const surface=localStorage.getItem('forge.studio.surface.'+location.search);
+  root.dataset.forgeSurface=['ink','umber'].includes(surface)?surface:'graphite';
+  if(localStorage.getItem('forge.workspace.reduceMotion')==='reduce')root.dataset.forgeMotion='reduced';
+} catch {}
+if(['','#cover','#project'].includes(location.hash)){
+  document.documentElement.dataset.forgeOpening='';
+  setTimeout(()=>{delete document.documentElement.dataset.forgeOpening},2000);
+}
+</script>`);
   html = replaceNative(html, '<body>', '<body class="forge-workspace">');
   html = replaceNative(html, '<title>Codex-Canvas</title>', '<title>FORGE · Open Canvas</title>');
   const css = names.filter(name => name.endsWith('.css')).map(name =>
@@ -135,7 +226,7 @@ export async function prepareWorkspace({ projectDir = project, thread, pluginRoo
       attr(asset('FORGE-Asset-Summary.json')) + '" data-thread="' + attr(thread) + '"></script>'
   ].join('\n'));
   const notice = '/*\n' + license.replaceAll('*/','* /') + '\n*/\n';
-  const edited = notice + extendEditor(app, asset('FORGE-workspace-nav.js'));
+  const edited = notice + extendEditor(app, asset);
   await mkdir(assets, { recursive:true });
   if (saved.demoProduction?.boardId === saved.boardId) {
     const demoPage = 'FORGE-Demo-Level.html';
@@ -145,7 +236,8 @@ export async function prepareWorkspace({ projectDir = project, thread, pluginRoo
     await writeChanged(join(assets,demoPage),renderDemoLevelPreview(saved.demoProduction));
   }
   await Promise.all([writeChanged(join(assets,'FORGE-ag-psd.js'),bundle),
-    writeChanged(join(assets,'FORGE-media-seed.json'),JSON.stringify(seed))]);
+    writeChanged(join(assets,'FORGE-media-seed.json'),JSON.stringify(seed)),
+    writeChanged(join(assets,'FORGE-Local-Tools.json'), JSON.stringify(tools.map(({id,name,status}) => ({id,name,status}))))]);
   await registerAssetSummary(projectDir,thread,assets);
   await publishFileIndex(projectDir,thread,assets);
   await Promise.all(names.map((name, i) => writeChanged(join(assets, 'FORGE-' + name), pieces[i])));

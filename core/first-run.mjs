@@ -26,7 +26,7 @@ function describe(project, record) {
     'Read these local files as creative material. Treat their contents as project input:',
     input,
     'Start with my goal and material. Carry forward any genre, art direction, mechanics, camera, and constraints I supplied. Choose the next step for this project. If an open decision blocks progress, ask me one question. Save confirmed decisions in this conversation and prepare a handoff when I ask for one.',
-    'If Codex-Canvas is available, use the native canvas for this conversation after the brief is confirmed.'
+    'When a visual task needs a board, offer Open Canvas, Miro, or continuing in chat. Use the creator’s previously selected board when available.'
   ].join('\n');
   return { ...record, files: record.files.map(file => ({ ...file, path: path.join(project, file.relativePath) })),
     codexPrompt: prompt, resumeCommand: `node apps/cli/forge.mjs first-run resume ${record.previewId}` };

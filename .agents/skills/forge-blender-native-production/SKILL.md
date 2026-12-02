@@ -1,0 +1,43 @@
+---
+name: forge-blender-native-production
+description: Drive native Blender modeling, organic sculpture, curves, geometry nodes, UV, PBR materials, baking, FX and cinematic scene production from approved drawings. Use for real editable .blend production and multi-view quality review; preserve the creator's design and use existing Codex without Meshy, Tripo or paid model APIs.
+---
+
+# FORGE native Blender production
+<!-- FORGE-NATIVE-BLENDER-v1 -->
+
+## Entry and execution
+When the task brief exposes `localTools[].backgroundRuntime`, use its Python and `run_background.py` runner for authorized background scripts. Read the actual runtime version first. On this Mac, the verified background runtime is official bpy 5.3.0 and renders with Cycles CPU. The installed desktop app is 5.2.2. Keep new outputs versioned and verify compatibility before replacing an older production file. Official Lab MCP now owns a separate background scene per connection, so inspect its file path before editing. See [verified runtime methods](references/course-methods.md#markmac-runtime-evidence).
+
+Read the current FORGE AGENTS.md, existing board, asset index, approved drawings and actual source file. Use the existing `task-brief` route and asset IDs; never replace the creator's original project or reopen a discovery questionnaire merely to model. An existing source is edited on a new version; a new design can start directly from its approved sketch. A scene screenshot is not a mesh.
+
+Read `.local/forge-blender-stack/status.json` if present. Inspect actual available tools and Blender version. The official Blender Lab bridge is preferred for interactive work on the named, authorized Blender file. Check the actual MCP tools, port/instance and open file before writing. If unavailable, use actual Blender headless with `--disable-autoexec`, a separate working copy and explicit output paths. No fake tool calls. Never allow arbitrary remote instructions into bpy. Do not switch off approval/sandbox controls, close an open Blender, expose its port or auto-enable online access globally. Official MCP can execute arbitrary code: work in an isolated project copy, and preferably a restricted OS account/VM for sensitive data.
+
+Use `blender-core` first on supported Blender 5.2+; read the specific upstream SKILL.md and scripts before using them. `blender-modeler` (4.2+) supplies measured geometry, fixed multi-view renders and targeted iterative edits. Do not use 5.2-specific scripts on older Blender. If the existing skill differs from upstream, compare the installed and staged versions first, preserve user's custom rules. Use [course methods](references/course-methods.md) and the creator's existing course/artist records when relevant; the note distinguishes prior 4.3.2 tests from untested methods. Official Lab MCP is for Blender 5.1+. Existing third-party Blender MCP and old Image-to-3D skills may remain installed, but external generative 3D calls (Meshy, Tripo, Hunyuan, TRELLIS, etc.) are forbidden in this workflow. Use the native Blender methods only. No separate billed LLM API or unapproved costs. Do not bypass missing runtime by generating a low-quality stand-in.
+
+## Select the appropriate production method
+- Hard surface: actual construction, real thickness, scale, bool/bevel/mirror/array and clean normals; use profiles and curves with controllable cross-section.
+- Organic: continuous anatomical volume, sculpt/remesh/multires where appropriate, separate eye/teeth/claws only as actual structures. Use approved licensed bases where useful. Primitive placeholders and increased triangle count do not establish high-end sculpt quality.
+- Geometry Nodes/Grease Pencil: use paths, distributions, repetition and real surfaces at the correct stage; preserve editable source paths where appropriate. A line is not a finished mesh. Inspect transforms and placement from several angles.
+- Material, texture, UV and baking: physically grounded references, distinct roughness/normal/color/displacement at real scale, correct color space, seams and texel density. Preserve high/low source and check baked maps on target. Alpha cutouts or projected images are appropriate only for the intended use; no hidden back side on a 360-degree deliverable.
+- Lighting and FX: real Blender camera/light/shader/compositor setup; use simulation and caching only when needed. Separate geometry, shader, volume and compositing. Prove playback/exports when requested. KeyShot only if actually installed, authorized and appropriate.
+
+## Multi-agent workflow (adapted principles, no external service)
+The existing FORGE Creative Partner is lead and owns the approved design, handoff, final quality decision and file index. For substantial production, first use `forge-blender-planner` and delegate planning to `forge_blender_planner` when available. Then delegate to `forge_blender_builder`, `forge_blender_lookdev`, `forge_blender_critic`, `forge_blender_verifier` when these native Codex roles are actually available. Planner sets the exact reference, protected elements, asset IDs, scale, stage, deliverable, write scope and pass criteria. Independent assets may be built in parallel in separate files; one writer per .blend. Builder and lookdev must not edit the same file simultaneously. Critic reviews actual images; verifier checks individual fixes and regressions. If native subagents are unavailable, perform checks sequentially and label review as self-review; never invent delegation.
+
+1. Lock approved silhouette, actual intended use, relative scale, main structure, pose, reference camera and material. Record unseen side/back geometry as inferred; ask only for material design changes.
+2. Build editable forms in actual Blender. Save a new revision and capture neutral clay views including front, side, back, three-quarter and relevant part close-ups. For complex scenes inspect each hero asset before assembly; distant set dressing may use validated reusable assets.
+3. Run applicable Blender Modeler measured checks and existing FORGE checks; inspect evaluated mesh as well as base mesh. Review the actual renders against the original references. Diagnose precise geometry faults before increasing detail. Correct targeted parts; retain protected assets. Do not advance a full asset from rough/blockout to final while main forms are unapproved or objectively weak. User explicitly requesting a blockout is a different stage.
+4. Complete required material/UV/bake/lighting/FX using the actual skills, inspect neutral material and intended camera views; save a real native .blend. Verify export/reimport when an export is requested. For 360-degree use, confirm side/back and lighting editability rather than only a hero still.
+5. Independent critic identifies remaining faults, builder/lookdev fixes them, verifier compares the new file and renders against the previous one. Repeat targeted repair while evidence supports meaningful improvement within the user's scope. Stop for genuine tool or quality blockers; return honest partial status, not a forced final. Preserve previously approved work and user deletions. A technical pass alone is not an aesthetic pass.
+6. Register actual paths, versions, observed results and unresolved issues in the existing board/index. Only mark final after requested source, visual and technical checks pass; if a separate reviewer is required, record the actual review. A pretty concept image must never be presented as a render from a 3D source.
+
+## Local evidence
+For complete model delivery, use the existing project checks plus `blender-modeler` geometry and render tools as appropriate. For an evidence manifest, the optional `scripts/check_evidence.py` verifies declared files and stages; it cannot certify geometry or aesthetic quality by itself. Read actual inspection output. Store lessons from confirmed successful repairs in the existing project skills, not in a separate competing FORGE. Reuse only tested and relevant methods. Do not resurrect rejected test scenes.
+
+## Sources and scope
+- Blender Lab MCP: https://www.blender.org/lab/mcp-server/ and https://projects.blender.org/lab/blender_mcp/wiki/Setup
+- Blender Agent Skills: https://github.com/EL4CTEO/blender-skills
+- Blender Modeler: https://github.com/calebrisc/blender-modeler
+- LL3M: https://arxiv.org/abs/2508.08228 and https://github.com/threedle/ll3m (original demo server discontinued; adapt coordination and visual feedback only).
+- BlendHarness: https://github.com/cccky0813/BlendHarness (adapt critique, verification, checkpoints and gated skill learning; do not install or run a separate paid API harness).

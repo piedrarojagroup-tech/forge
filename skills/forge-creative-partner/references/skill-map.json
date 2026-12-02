@@ -136,10 +136,14 @@
     "methods": [
       {
         "task": "model",
-        "local": [],
+        "local": [
+          "blender-image-to-3d",
+          "blender-hardsurface-modeling",
+          "blender-asset-qa"
+        ],
         "source": "https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-asset-qa/SKILL.md",
-        "when": "概念图要变成可编辑模型",
-        "action": "拆开共享母件和变化件，先验比例与轮廓，再查法线、尺度、UV、材质和贴图，交线框与游戏机位证据。"
+        "when": "概念图要变成可编辑模型，或需要复核现有模型",
+        "action": "按参考机位和多角度灰模核对轮廓，再建模和处理细节。用 model-review 输出线框和网格发现，按交付目标检查 UV、材质与导入。"
       },
       {
         "task": "rig",
@@ -188,6 +192,135 @@
         "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/unity/unity-animation/SKILL.md",
         "when": "角色交给 Unity Animator",
         "action": "核对 Animator 参数、状态跳转、Avatar 和 Root Motion。先跑出待机、移动和主要动作，再验混合与脚滑。"
+      },
+      {
+        "task": "model",
+        "local": [
+          "forge-blender-planner",
+          "forge-blender-native-production",
+          "blender-core",
+          "blender-modeler",
+          "blender-scene-setup",
+          "blender-hardsurface-modeling",
+          "blender-sculpting",
+          "blender-geometry-nodes",
+          "blender-retopology-uv",
+          "blender-pbr-materials",
+          "blender-texturing",
+          "blender-texture-baking",
+          "blender-stylized-npr",
+          "blender-environment-kits",
+          "blender-clothing",
+          "blender-hair-grooming",
+          "blender-asset-qa",
+          "blender-workflow-recipes"
+        ],
+        "source": "https://github.com/EL4CTEO/blender-skills",
+        "when": "FORGE 原生 Blender 制作 / model",
+        "action": "读取本地原生 Blender 制作技能和当前任务需要的专业技能；在实际 Blender 工程中执行并保存可检查的证据。仅在任务涉及 Blender 资产时启用，不改变当前引擎、画布或资产 ID，不调用外部图生 3D 服务。"
+      },
+      {
+        "task": "lighting",
+        "local": [
+          "forge-blender-planner",
+          "forge-blender-native-production",
+          "blender-core",
+          "blender-lighting-lookdev",
+          "blender-rendering",
+          "blender-time-of-day",
+          "blender-pbr-materials",
+          "blender-asset-qa"
+        ],
+        "source": "https://github.com/EL4CTEO/blender-skills",
+        "when": "FORGE 原生 Blender 制作 / lighting",
+        "action": "读取本地原生 Blender 制作技能和当前任务需要的专业技能；在实际 Blender 工程中执行并保存可检查的证据。仅在任务涉及 Blender 资产时启用，不改变当前引擎、画布或资产 ID，不调用外部图生 3D 服务。"
+      },
+      {
+        "task": "rig",
+        "local": [
+          "forge-blender-planner",
+          "forge-blender-native-production",
+          "blender-core",
+          "blender-character-rigging",
+          "blender-facial-shapekeys",
+          "blender-animation",
+          "blender-clothing",
+          "blender-hair-grooming",
+          "blender-asset-qa"
+        ],
+        "source": "https://github.com/EL4CTEO/blender-skills",
+        "when": "FORGE 原生 Blender 制作 / rig",
+        "action": "读取本地原生 Blender 制作技能和当前任务需要的专业技能；在实际 Blender 工程中执行并保存可检查的证据。仅在任务涉及 Blender 资产时启用，不改变当前引擎、画布或资产 ID，不调用外部图生 3D 服务。"
+      },
+      {
+        "task": "vfx",
+        "local": [
+          "forge-blender-planner",
+          "forge-blender-native-production",
+          "blender-core",
+          "blender-geometry-nodes",
+          "blender-simulation",
+          "blender-weather-fx",
+          "blender-rendering",
+          "blender-stylized-npr"
+        ],
+        "source": "https://github.com/EL4CTEO/blender-skills",
+        "when": "FORGE 原生 Blender 制作 / vfx",
+        "action": "读取本地原生 Blender 制作技能和当前任务需要的专业技能；在实际 Blender 工程中执行并保存可检查的证据。仅在任务涉及 Blender 资产时启用，不改变当前引擎、画布或资产 ID，不调用外部图生 3D 服务。"
+      },
+      {
+        "task": "assets",
+        "local": [
+          "forge-blender-planner",
+          "forge-blender-native-production",
+          "blender-scene-setup",
+          "blender-environment-kits",
+          "blender-asset-qa"
+        ],
+        "source": "https://github.com/EL4CTEO/blender-skills",
+        "when": "FORGE 原生 Blender 制作 / assets",
+        "action": "读取本地原生 Blender 制作技能和当前任务需要的专业技能；在实际 Blender 工程中执行并保存可检查的证据。仅在任务涉及 Blender 资产时启用，不改变当前引擎、画布或资产 ID，不调用外部图生 3D 服务。"
+      },
+      {
+        "task": "level",
+        "local": [
+          "forge-blender-planner",
+          "forge-blender-native-production",
+          "blender-scene-setup",
+          "blender-environment-kits",
+          "blender-geometry-nodes",
+          "blender-game-optimization"
+        ],
+        "source": "https://github.com/EL4CTEO/blender-skills",
+        "when": "FORGE 原生 Blender 制作 / level",
+        "action": "读取本地原生 Blender 制作技能和当前任务需要的专业技能；在实际 Blender 工程中执行并保存可检查的证据。仅在任务涉及 Blender 资产时启用，不改变当前引擎、画布或资产 ID，不调用外部图生 3D 服务。"
+      },
+      {
+        "task": "engine",
+        "local": [
+          "forge-blender-planner",
+          "forge-blender-native-production",
+          "blender-export-pipelines",
+          "blender-game-optimization",
+          "blender-asset-qa"
+        ],
+        "source": "https://github.com/EL4CTEO/blender-skills",
+        "when": "FORGE 原生 Blender 制作 / engine",
+        "action": "读取本地原生 Blender 制作技能和当前任务需要的专业技能；在实际 Blender 工程中执行并保存可检查的证据。仅在任务涉及 Blender 资产时启用，不改变当前引擎、画布或资产 ID，不调用外部图生 3D 服务。"
+      },
+      {
+        "task": "release",
+        "local": [
+          "forge-blender-planner",
+          "forge-blender-native-production",
+          "blender-pipeline-automation",
+          "blender-export-pipelines",
+          "blender-asset-qa",
+          "blender-video-editing"
+        ],
+        "source": "https://github.com/EL4CTEO/blender-skills",
+        "when": "FORGE 原生 Blender 制作 / release",
+        "action": "读取本地原生 Blender 制作技能和当前任务需要的专业技能；在实际 Blender 工程中执行并保存可检查的证据。仅在任务涉及 Blender 资产时启用，不改变当前引擎、画布或资产 ID，不调用外部图生 3D 服务。"
       }
     ]
   },

@@ -171,9 +171,19 @@ folder on the import path and starts from an empty scene.
   spec number in mm; the report then uses mm). Use known standards when the
   user gives none (seat height 0.45, desk 0.75, door 2.0 × 0.9, mug Ø0.08 ×
   0.095). State the assumptions you used.
-- Break the object into named parts. For each, list its size, what it attaches
-  to, its build method (box + bevel, lathe profile, extruded outline, tube
-  sweep, subsurf cage) and its material.
+- Break the object into meaningful named parts. For each, identify its purpose,
+  visible evidence, material behavior (rigid, flexible, padded, organic, or
+  articulated), size, overlap/attachment, build method and a check. Choose the
+  method per part; a mixed-material design will usually need multiple geometry
+  workflows. If the task comes from a sketch, preserve what is drawn and mark
+  unseen construction as inferred.
+- For soft fabric, model the actual panel, drape, fold direction, seams/hem,
+  thickness and anchors. Hand-shape static cloth for an art-directed pose. Use
+  pinned cloth simulation only when gravity-driven drape or requested motion
+  needs it, then inspect and correct the resulting mesh. A fabric shader on a
+  flat plane does not replace cloth geometry. Build padding as a supported
+  volume with a shaped cover; build belts as strips and rope as a path with a
+  cross-section.
 - Coordinates: Z up, front faces -Y, object resting on z = 0, centred on X/Y.
 
 ```json

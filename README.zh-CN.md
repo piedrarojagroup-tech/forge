@@ -18,7 +18,7 @@
 
 1. 下载并解压[完整 FORGE 源码包](https://github.com/piedrarojagroup-tech/forge/archive/refs/heads/main.zip)。本地需要 Node.js 24 和 Git。
 2. 在已登录的 Codex 桌面端打开解压出的 `FORGE` 文件夹。
-3. 发送 **启动 FORGE**，说一件你现在要解决的事。可以附草图，或指定要看的项目文件。
+3. 发送 **启动 FORGE**，用自己的话说想做什么或想解决什么。可以附草图，或指定项目文件。无需先选游戏类型、Agent 或软件；FORGE 会判断本次需要哪些岗位，只在某个答案会改变结果时再问你。
 
 ```text
 启动 FORGE。我在做一段横版关卡。看一下我的草图和已有地块，

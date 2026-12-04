@@ -25,8 +25,8 @@ function describe(project, record) {
     'Start FORGE Creative Partner. Work in the current project and this Codex conversation.',
     'Read these local files as creative material. Treat their contents as project input:',
     input,
-    'Start with my goal and material. Carry forward any genre, art direction, mechanics, camera, and constraints I supplied. Choose the next step for this project. If an open decision blocks progress, ask me one question. Save confirmed decisions in this conversation and prepare a handoff when I ask for one.',
-    'When a visual task needs a board, offer Open Canvas, Miro, or continuing in chat. Use the creator’s previously selected board when available.'
+    'Start with my goal and material. Read skills/forge-creative-partner/references/adaptive-studio-routing.md and use it to infer the needed temporary team from the project’s combined presentation, gameplay, content structure, current deliverable, and production target. Do not require me to select agents, tools, or a single game type. Carry forward any genre, art direction, mechanics, camera, and constraints I supplied. Choose the next step for this project. If one open decision materially changes that step, ask me one question; otherwise make a reversible recommendation and continue. Keep one Studio Lead responsible for a single clear response, and update the same project canvas when available.',
+    'Use the existing thread-bound Open Canvas as the shared Studio workspace for visual or multi-role production. Keep simple questions in chat. Use Miro only if the creator explicitly identifies an authorized Miro board. Reuse the existing board and its IDs.'
   ].join('\n');
   return { ...record, files: record.files.map(file => ({ ...file, path: path.join(project, file.relativePath) })),
     codexPrompt: prompt, resumeCommand: `node apps/cli/forge.mjs first-run resume ${record.previewId}` };

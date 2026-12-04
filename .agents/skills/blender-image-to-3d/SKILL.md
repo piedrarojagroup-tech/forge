@@ -89,13 +89,15 @@ CATEGORY   character | creature | architecture | vehicle | prop | weapon | envir
 VIEWS      per image: view type (front, side, back, top, three-quarter, concept), estimated camera azimuth, elevation, lens (0 = orthographic), how much of the image height the subject fills, where the ground line sits
 SCALE      real size along each axis with the evidence (human height, door, wheel, brick course, weapon grip); state the number used
 PROPORTIONS 8 to 15 ratios measured in the image that the blockout gate will check (head heights, shoulder width to height, wheelbase to length, storey height to width)
-PARTS      every part in construction and overlap order; for each: separate object yes/no, rigid/deforming/simulated, attaches to, moves about (pivot)
+PARTS      every meaningful physical component in construction and overlap order; for each: separate object yes/no, purpose, observed evidence/confidence, rigid/flexible/padded/organic/articulated/simulated behavior, attaches to, moves about (pivot), proposed Blender construction method
 SILHOUETTE the 3 to 5 features that make it read at gameplay size
-MATERIALS  per part: role (skin, scales, worn leather, painted metal, carved stone, glass), colour, roughness range, wear pattern
+MATERIALS  per part: role, named material, physical behavior (for example flexible silk, padded cloth, rigid metal), colour, roughness range, wear pattern, geometry implications (for example panel folds, thickness, seams, shell, or joinery)
 ARTICULATION rig family, joints or pivots, sockets needed, animation needs (none / idle only / full library)
 INFERRED   every side, dimension or part the images do not show and the prior used to fill it
 TARGET     engine, export format, budget tier from the table, game camera (elevation, distance, lens), subject height in pixels at typical gameplay distance
 ```
+
+Before Phase 1, create a component-to-method map from `PARTS` and `MATERIALS`. Choose the geometry workflow separately for each component based on its construction and behavior, not just its color or label. For soft cloth, identify the panel outline, fold direction, tension, hems/seams and attachment points. Hand-shape a static art-directed drape by default; use pinned cloth simulation only when the requested drape or motion needs it, then inspect and correct the result. Create real thickness and edge construction where visible. A fabric shader on a flat plane is not a cloth model. Apply the same physical reasoning to straps, padded forms, rope, rigid plates, wood, and organic parts. Record why each method fits and how its result will be checked. If a side or connection is unseen, label the design inference in `INFERRED` and keep it consistent with the visible sketch.
 
 Ask the user only for what the images cannot tell: target engine and format, real size when no
 scale cue exists, budget tier, whether rigging and animation are needed, the game camera. Offer

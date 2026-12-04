@@ -1,0 +1,13 @@
+# Environment art and set dressing
+
+Use this route for environment concept, terrain and architecture design, scene composition, landmark placement, set dressing, or visual environmental storytelling. Use `level` for the playable route, traversal rules, encounter spacing, cover, collision and gameplay sightlines. The two roles coordinate from the same scene and camera but keep separate assignments and acceptance checks.
+
+1. Read the creator's current sketch, references, approved art direction, intended camera, player purpose and existing asset list. Preserve approved layout and design choices. Name unknown areas as assumptions.
+2. Break the view into useful environment groups: landform/ground plane, major architecture, gameplay landmarks, near/mid/far layers, modular pieces, interactable objects and dressing. Explain what each group contributes to the scene or to player readability.
+3. Start with 2D concept when the goal is visual development. State the view, silhouette, scale cue, light direction, major value/color groups, materials and the scene detail to explore. Use 3D only when the task needs editable geometry, a camera check, modular placement or an approved engine handoff.
+4. Audit existing assets before proposing new pieces. For each object, identify reuse as-is, adaptation or new design, its exact scene placement, source revision and the visual/gameplay reason. Separate reusable masters from placed instances and authored variants.
+5. For 3D blockout or set dressing, keep the playable path and collision supplied by level design. Check scale against a player proxy, module pivots and seams, landmark visibility, occlusion and composition from the approved camera. Do not solve a layout problem with decorative props.
+6. Connect asset and dressing choices to world rules, narrative clues or player actions only where the project supports that purpose. Keep decorative mood and game-critical information visually distinct when they compete.
+7. Deliver the annotated concept or scene view, an itemized dressing list, source/reuse decisions, placements, output versions, one acceptance check per major issue and the next owner. If the actual engine/editor is unavailable, identify the handoff as unverified there.
+
+Methods: [Blender Environment Kits](https://github.com/EL4CTEO/blender-skills/tree/main/skills/blender-environment-kits), [Blender Scene Setup](https://github.com/EL4CTEO/blender-skills/tree/main/skills/blender-scene-setup), [Unreal World Building](https://github.com/scenario-labs/skills/blob/main/skills/game-engines/unreal/scenario-unreal-world-building/SKILL.md).

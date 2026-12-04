@@ -135,6 +135,18 @@
     "capability": "制作专项",
     "methods": [
       {
+        "task": "environment",
+        "local": [
+          "blender-scene-setup",
+          "blender-environment-kits",
+          "blender-geometry-nodes",
+          "blender-game-optimization"
+        ],
+        "source": "https://github.com/EL4CTEO/blender-skills",
+        "when": "要设计地形、建筑、环境构图或布景，并与可玩路线配合",
+        "action": "先锁定玩家镜头和关卡设计的可走关系，再拆环境层级、地标、模块和布景。可先交 2D 场景概念；只有需要实际 3D 摆放或镜头验证时才进入 Blender。环境美术不代替关卡设计。"
+      },
+      {
         "task": "model",
         "local": [
           "blender-image-to-3d",

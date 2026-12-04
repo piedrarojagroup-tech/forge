@@ -7,11 +7,14 @@ release/templates/capabilities.md
 release/templates/capabilities.md -> skills/forge-creative-partner/references/capabilities.md
 skills/forge-creative-partner/references/skill-map.json
 skills/forge-creative-partner/references/design-purpose.md
+skills/forge-creative-partner/references/adaptive-studio-routing.md
+docs/product-map/FORGE-STUDIO-MODEL.md
 skills/forge-creative-partner/references/demo-workflow.md
 skills/forge-creative-partner/references/game-design.md
 skills/forge-creative-partner/references/narrative.md
 skills/forge-creative-partner/references/asset-planning.md
 skills/forge-creative-partner/references/concept-art.md
+skills/forge-creative-partner/references/environment-art.md
 skills/forge-creative-partner/references/modeling.md
 skills/forge-creative-partner/references/rigging.md
 skills/forge-creative-partner/references/level-building.md
@@ -216,6 +219,8 @@ release/templates/ENGINE_HANDOFF.md
 release/templates/gitignore -> .gitignore
 release/templates/AGENTS.md -> AGENTS.md
 release/templates/forge-creative-partner.toml -> .codex/agents/forge-creative-partner.toml
+.codex/agents/forge-concept-artist.toml
+.codex/agents/forge-environment-artist.toml
 release/templates/RELEASE-STATUS.md -> RELEASE-STATUS.md
 release/templates/gates.md -> evidence/public/gates.md
 release/templates/changan-index.html -> examples/changan-demo/index.html
@@ -450,6 +455,7 @@ Launch FORGE.command
 .agents/skills/forge-blender-native-production/scripts/check_evidence.py
 .agents/skills/forge-blender-native-production/scripts/smoke_native_blender.py
 .agents/skills/forge-blender-planner/SKILL.md
+.agents/skills/forge-blender-planner/references/sketch-to-method.md
 .codex/agents/forge-blender-builder.toml
 .codex/agents/forge-blender-critic.toml
 .codex/agents/forge-blender-lookdev.toml

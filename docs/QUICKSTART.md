@@ -104,7 +104,7 @@ On the configured Mac, open this FORGE folder as the project in a new Codex sess
 
 The **FORGE Blender Inspection** extension answers only read requests for a scene in this workspace. It uses local project files for communication, so Blender can stay offline. The project-level Codex configuration and its Python runtime are local to this Mac. A new conversation can reuse the saved project files and original board without starting another design or replacing a prior revision.
 
-Verified on the Rainpost test copy opened in Blender 5.2.2 LTS. The MCP returned the active file, scene, object counts, and a named object's dimensions and materials. Continue from the original project records when you open a fresh conversation.
+Verified on a local test copy opened in Blender 5.2.2 LTS. The MCP returned the active file, scene, object counts, and a named object's dimensions and materials. Continue from the original project records when you open a fresh conversation.
 
 ### Check executables and prepare engine files
 

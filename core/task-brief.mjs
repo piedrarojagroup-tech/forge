@@ -28,8 +28,15 @@ const disciplines = {
   },
   art: {
     skills: ['create-game-assets', 'visual-communication'],
-    specialist: 'concept-art',
+    specialist: 'concept-art', nativeRole: { id: 'forge_concept_artist', file: 'forge-concept-artist' },
     checks: ['Compare silhouette, scale, value and materials against approved references from the chosen gameplay camera.', 'Identify the reusable master and the smallest variant that communicates the new state.']
+  },
+  environment: {
+    skills: ['create-game-assets', 'blender-scene-setup', 'blender-environment-kits', 'blender-geometry-nodes', 'blender-game-optimization'],
+    specialist: 'environment-art', nativeRole: { id: 'forge_environment_artist', file: 'forge-environment-artist' },
+    checks: ['Separate playable route and encounter layout from terrain, architecture, composition and set dressing.',
+      'Check the approved environment concept from its intended camera; label actual reusable pieces, proposed changes and new work.',
+      'If 3D placement is in scope, reopen the saved scene and check scale, pivots, module joins, sightlines and player-readable landmarks.']
   },
   engine: {
     skills: [],
@@ -92,6 +99,13 @@ export const taskDisciplines = Object.freeze(Object.keys(disciplines));
 async function bundledWorkflow(name, reference = `skills/forge-creative-partner/references/${name}.md`) {
   const instructions = await readFile(new URL(`../${reference}`, import.meta.url), 'utf8');
   return { name, reference, instructions };
+}
+
+async function projectNativeRole(projectRoot, role) {
+  if (!role) return undefined;
+  const file = path.join(projectRoot, '.codex/agents', `${role.file}.toml`);
+  return { id: role.id, file, available: await isFile(file),
+    instructions: await isFile(file) ? await readFile(file, 'utf8') : null };
 }
 
 function assetProductionWorkflow() {
@@ -188,7 +202,7 @@ export async function taskBrief(board, canvas, discipline, engine, projectRoot, 
   const adapter = Object.hasOwn(engines, target) ? engines[target] : null;
   const route = disciplines[discipline];
   const skillMethods = skillMethodsForTask(discipline, target);
-  const relevantEngine = ['gameplay', 'engine', 'release', 'level', 'rig', 'lighting', 'vfx', 'playtest'].includes(discipline);
+  const relevantEngine = ['gameplay', 'engine', 'release', 'level', 'environment', 'rig', 'lighting', 'vfx', 'playtest'].includes(discipline);
   const files = [];
   for (const file of relevantEngine && adapter ? adapter.files : []) {
     if (await isFile(path.join(projectRoot, file))) files.push(file);
@@ -204,13 +218,14 @@ export async function taskBrief(board, canvas, discipline, engine, projectRoot, 
     }
   }
   const usesBlender = ['model-plan', 'model', 'rig', 'lighting', 'vfx'].includes(discipline);
-  const [specialistWorkflow, designPurposeWorkflow, assetProduction, gameStudios, localToolchain, modeling] = await Promise.all([
+  const [specialistWorkflow, designPurposeWorkflow, assetProduction, gameStudios, localToolchain, modeling, specialistRole] = await Promise.all([
     route.specialist ? bundledWorkflow(route.specialist) : null,
     route.specialist ? bundledWorkflow('design-purpose') : null,
     discipline === 'model' || discipline === 'lighting' ? assetProductionWorkflow() : null,
     route.workflows ? readGameStudios(route.workflows, installedSkills.find(skill => skill.name === 'game-studios')?.file, projectRoot) : null,
     usesBlender || (relevantEngine && adapter) ? discoverLocalToolchain() : null,
-    discipline === 'model' ? modelingMethods(installedSkills) : null
+    discipline === 'model' ? modelingMethods(installedSkills) : null,
+    projectNativeRole(projectRoot, route.nativeRole)
   ]);
   const blenderTeam = usesBlender ? await Promise.all(['planner', 'builder', 'lookdev', 'critic', 'verifier'].map(async role => {
     const file = path.join(projectRoot, '.codex/agents', `forge-blender-${role}.toml`);
@@ -221,6 +236,7 @@ export async function taskBrief(board, canvas, discipline, engine, projectRoot, 
   return {
     ...context, ...partnerContext(board, canvas, discipline, fileIndex), discipline, engine: target || null, installedSkills,
     specialistWorkflow, designPurposeWorkflow, skillMethods,
+    ...(specialistRole ? { specialistRole } : {}),
     ...(assetProduction ? { assetProductionWorkflow: assetProduction } : {}),
     ...(modeling ? { modeling } : {}),
     ...(blenderTeam ? { blenderTeam, blenderWorkflow, blendWritePolicy: "one writer per saved blend revision" } : {}),

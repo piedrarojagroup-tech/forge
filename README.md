@@ -18,7 +18,7 @@ Bring a concept sketch, a mechanic, or the project you already have. FORGE helps
 
 1. Download and extract the [full FORGE source ZIP](https://github.com/piedrarojagroup-tech/forge/archive/refs/heads/main.zip). Have Node.js 24 and Git installed.
 2. Open the extracted `FORGE` folder in the signed-in Codex desktop app.
-3. Send **Start FORGE** with a question from your project. You can attach a sketch or name the files you want it to inspect.
+3. Send **Start FORGE** and describe what you want to make or solve. Attach a sketch or name project files if useful. You do not need to choose a game type, agent, or software first; FORGE works out the relevant roles and asks only for a decision that changes the result.
 
 ```text
 Start FORGE. I'm blocking out a side-scrolling level. Use my current sketch
